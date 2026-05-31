@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0f0a">
+<title>История Далата — От племён горного плато до города вечной весны</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,500&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070d07;
+  --bg2:#0e160e;
+  --bg3:#162016;
+  --card:#121c12;
+  --text:#cdd8c8;
+  --text2:#8a9a85;
+  --text3:#5a6a55;
+  --accent:#2d7d46;
+  --accent2:#3cb371;
+  --gold:#c9a84c;
+  --gold2:#a08030;
+  --pine:#1a5c3a;
+  --pine2:#0d3320;
+  --mist:#7eb8a0;
+  --rose:#c06080;
+  --viet:#b8d4a0;
+  --border:rgba(255,255,255,.06);
+  --glow:rgba(45,125,70,.2);
+}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--accent) var(--bg)}
+body{font-family:'Nunito Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:16px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ═══ GRAPH NAV ═══ */
+.graph-nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:linear-gradient(180deg,var(--bg) 60%,transparent);
+  padding:12px 0 24px;transition:transform .3s ease;
+}
+.graph-nav.hidden{transform:translateY(-100%)}
+.graph-toggle{
+  position:fixed;top:12px;right:12px;z-index:200;
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--border);
+  background:var(--bg2);color:var(--mist);font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(0,0,0,.5);transition:all .2s;
+}
+.graph-toggle:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.graph-scroll{
+  overflow-x:auto;overflow-y:hidden;white-space:nowrap;
+  padding:8px 16px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.graph-scroll::-webkit-scrollbar{display:none}
+.graph-tree{display:inline-flex;align-items:flex-start;gap:0;padding:4px 40px 4px 16px;position:relative;min-width:max-content}
+.graph-era{display:inline-flex;flex-direction:column;align-items:center;position:relative;margin-right:4px}
+.era-label{font-family:'Space Mono',monospace;font-size:8px;text-transform:uppercase;letter-spacing:.12em;color:var(--mist);margin-bottom:6px;white-space:nowrap}
+.era-nodes{display:inline-flex;gap:4px;position:relative}
+.graph-node{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;position:relative;text-decoration:none;padding:4px 6px;border-radius:8px;transition:all .2s}
+.graph-node:hover,.graph-node.active{background:rgba(45,125,70,.15)}
+.node-dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--text3);background:var(--bg2);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:9px;color:var(--text2);transition:all .25s;position:relative}
+.graph-node:hover .node-dot,.graph-node.active .node-dot{border-color:var(--accent2);background:var(--accent);color:#fff;box-shadow:0 0 12px var(--glow);transform:scale(1.15)}
+.node-label{font-size:8px;color:var(--text3);white-space:nowrap;max-width:52px;overflow:hidden;text-overflow:ellipsis;text-align:center;line-height:1.2}
+.graph-node:hover .node-label,.graph-node.active .node-label{color:var(--text)}
+.era-line{position:absolute;top:19px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--text3),transparent);z-index:-1}
+.era-sep{display:inline-flex;align-items:center;justify-content:center;width:20px;margin-top:18px;color:var(--text3);font-size:10px}
+
+/* ═══ HERO ═══ */
+.hero{
+  min-height:80vh;display:flex;flex-direction:column;justify-content:center;
+  padding:100px 24px 60px;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 30% 40%,rgba(45,125,70,.1),transparent 60%),
+             radial-gradient(ellipse at 70% 80%,rgba(126,184,160,.06),transparent 50%),
+             var(--bg);
+}
+.hero-tag{font-family:'Space Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:var(--mist);margin-bottom:20px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,7vw,4rem);font-weight:700;line-height:1.1;color:#fff;margin-bottom:12px}
+.hero h1 em{font-style:italic;color:var(--accent2)}
+.hero-sub{font-size:1rem;color:var(--text2);max-width:540px;margin-bottom:32px;font-style:italic}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;max-width:560px}
+.hs{background:var(--bg2);padding:14px 12px;text-align:center}
+.hs-n{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--accent2);line-height:1}
+.hs-l{font-family:'Space Mono',monospace;font-size:8px;color:var(--text3);margin-top:4px;text-transform:uppercase;letter-spacing:.05em}
+.hero-scroll{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:var(--text3);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* ═══ CHAPTER ═══ */
+.chapter{padding:56px 20px 48px;border-top:1px solid var(--border);max-width:680px;margin:0 auto;scroll-margin-top:70px}
+.ch-head{margin-bottom:32px}
+.ch-age{font-family:'Space Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--accent2);margin-bottom:8px}
+.ch-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:#fff;line-height:1.2;margin-bottom:6px}
+.ch-viet{font-size:.85rem;color:var(--viet);font-style:italic;padding:6px 10px;background:rgba(184,212,160,.06);border-radius:6px;display:inline-block;margin-top:4px}
+
+/* ═══ TEXT ═══ */
+p{margin-bottom:16px;color:var(--text)}
+p:last-child{margin-bottom:0}
+.lead{font-size:1.05rem;color:var(--text);line-height:1.85}
+.lead::first-letter{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:var(--accent2);float:left;line-height:.85;margin:4px 10px 0 0}
+.vn{color:var(--viet);font-weight:600;font-style:normal}
+.em{color:var(--accent2);font-weight:600}
+strong{color:#d8e8d0;font-weight:600}
+
+/* ═══ BLOCKS ═══ */
+.aside{border-left:3px solid var(--accent);background:rgba(45,125,70,.06);padding:16px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+.aside-gold{border-left-color:var(--gold);background:rgba(201,168,76,.06)}
+.aside-rose{border-left-color:var(--rose);background:rgba(192,96,128,.06)}
+.aside-mist{border-left-color:var(--mist);background:rgba(126,184,160,.06)}
+.aside-tag{font-family:'Space Mono',monospace;font-size:8px;text-transform:uppercase;letter-spacing:.15em;color:var(--accent2);margin-bottom:8px;display:block}
+.aside-gold .aside-tag{color:var(--gold)}
+.aside-rose .aside-tag{color:var(--rose)}
+.aside-mist .aside-tag{color:var(--mist)}
+.aside p{font-size:.9rem;color:var(--text2);margin:0}
+
+.fact{display:flex;gap:10px;padding:12px 14px;background:rgba(126,184,160,.06);border:1px solid rgba(126,184,160,.12);border-radius:10px;margin:16px 0}
+.fact-icon{font-size:14px;flex-shrink:0;padding-top:2px}
+.fact p{font-size:.85rem;color:var(--text2);margin:0;line-height:1.6}
+.fact strong{color:var(--mist)}
+
+.quote{margin:24px 0;padding:20px;background:var(--bg2);border-radius:12px;border:1px solid var(--border);position:relative}
+.quote::before{content:'\201C';font-family:'Cormorant Garamond',serif;font-size:4rem;color:var(--accent);opacity:.2;position:absolute;top:-8px;left:12px;line-height:1}
+.quote-text{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:var(--text);line-height:1.6;position:relative}
+.quote-src{font-family:'Space Mono',monospace;font-size:9px;color:var(--text3);margin-top:8px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:20px 0}
+.stat{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--accent2);line-height:1}
+.stat-l{font-size:10px;color:var(--text3);margin-top:4px;line-height:1.3}
+
+.tl{padding-left:20px;margin:20px 0;position:relative}
+.tl::before{content:'';position:absolute;left:4px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--accent),var(--mist),transparent)}
+.tl-item{position:relative;margin-bottom:16px}
+.tl-item::before{content:'';position:absolute;left:-20px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.tl-time{font-family:'Space Mono',monospace;font-size:9px;color:var(--accent2);margin-bottom:2px;text-transform:uppercase;letter-spacing:.05em}
+.tl-title{font-weight:700;color:#fff;font-size:.9rem;margin-bottom:2px}
+.tl-text{font-size:.85rem;color:var(--text2);line-height:1.6}
+
+.steps{margin:20px 0;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.step{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border);background:var(--card);transition:background .15s}
+.step:last-child{border-bottom:none}
+.step:hover{background:var(--bg3)}
+.step-n{font-family:'Space Mono',monospace;font-size:9px;color:var(--accent2);flex-shrink:0;width:48px;padding-top:3px;text-transform:uppercase}
+.step-body{flex:1;min-width:0}
+.step-t{font-weight:700;color:#fff;font-size:.88rem;margin-bottom:3px}
+.step-d{font-size:.82rem;color:var(--text2);line-height:1.6}
+
+.legend{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px;margin:20px 0}
+.legend-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.legend-icon{width:28px;height:28px;background:rgba(126,184,160,.1);border:1px solid rgba(126,184,160,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px}
+.legend-title{font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:700;color:#fff}
+.legend p{font-size:.85rem;color:var(--text2);margin-bottom:8px;line-height:1.6}
+.legend p:last-child{margin:0}
+
+.img-links{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.img-link{display:inline-flex;align-items:center;gap:4px;font-family:'Space Mono',monospace;font-size:9px;color:var(--mist);text-decoration:none;border:1px solid rgba(126,184,160,.2);border-radius:5px;padding:3px 8px;background:rgba(126,184,160,.04);transition:all .2s}
+.img-link:hover{background:rgba(126,184,160,.12)}
+.img-link::before{content:'↗'}
+
+.slabel{font-family:'Space Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.15em;color:var(--accent2);margin:28px 0 10px;display:flex;align-items:center;gap:8px}
+.slabel::after{content:'';flex:1;height:1px;background:rgba(45,125,70,.2)}
+
+.epilog{padding:60px 20px;max-width:680px;margin:0 auto;text-align:center;background:radial-gradient(ellipse at center,rgba(45,125,70,.06),transparent 70%)}
+.epilog h2{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--accent2);margin-bottom:16px}
+.epilog p{color:var(--text2);font-style:italic;max-width:500px;margin:0 auto 12px}
+.epilog blockquote{border-left:2px solid var(--accent2);padding-left:16px;margin:20px auto;max-width:480px;text-align:left}
+.epilog blockquote p{color:var(--accent2);font-family:'Cormorant Garamond',serif;font-size:1.05rem}
+
+.progress{position:fixed;top:0;left:0;height:2px;background:var(--accent2);z-index:300;transition:width .1s;width:0}
+
+@media(max-width:600px){
+  body{font-size:15px}
+  .hero{padding:90px 18px 50px;min-height:70vh}
+  .hero h1{font-size:clamp(1.8rem,6vw,2.5rem)}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .chapter{padding:40px 16px 36px}
+  .ch-title{font-size:1.5rem}
+  .step{flex-direction:column;gap:4px}
+  .step-n{width:auto}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<button class="graph-toggle" id="graphToggle" aria-label="Навигация">⬡</button>
+<nav class="graph-nav" id="graphNav">
+<div class="graph-scroll" id="graphScroll">
+<div class="graph-tree">
+<div class="graph-era"><div class="era-label">Древность</div><div class="era-nodes"><div class="era-line"></div>
+<a class="graph-node" href="#ch1" data-ch="ch1"><div class="node-dot">01</div><div class="node-label">Племена</div></a>
+<a class="graph-node" href="#ch2" data-ch="ch2"><div class="node-dot">02</div><div class="node-label">Легенда</div></a>
+</div></div>
+<div class="era-sep">→</div>
+<div class="graph-era"><div class="era-label">Колониализм</div><div class="era-nodes"><div class="era-line"></div>
+<a class="graph-node" href="#ch3" data-ch="ch3"><div class="node-dot">03</div><div class="node-label">Йерсен</div></a>
+<a class="graph-node" href="#ch4" data-ch="ch4"><div class="node-dot">04</div><div class="node-label">Курорт</div></a>
+<a class="graph-node" href="#ch5" data-ch="ch5"><div class="node-dot">05</div><div class="node-label">Столица</div></a>
+</div></div>
+<div class="era-sep">→</div>
+<div class="graph-era"><div class="era-label">Империя</div><div class="era-nodes"><div class="era-line"></div>
+<a class="graph-node" href="#ch6" data-ch="ch6"><div class="node-dot">06</div><div class="node-label">Бао Дай</div></a>
+<a class="graph-node" href="#ch7" data-ch="ch7"><div class="node-dot">07</div><div class="node-label">Виллы</div></a>
+</div></div>
+<div class="era-sep">→</div>
+<div class="graph-era"><div class="era-label">Войны</div><div class="era-nodes"><div class="era-line"></div>
+<a class="graph-node" href="#ch8" data-ch="ch8"><div class="node-dot">08</div><div class="node-label">Война</div></a>
+<a class="graph-node" href="#ch9" data-ch="ch9"><div class="node-dot">09</div><div class="node-label">Тет 1968</div></a>
+</div></div>
+<div class="era-sep">→</div>
+<div class="graph-era"><div class="era-label">Новый Вьетнам</div><div class="era-nodes"><div class="era-line"></div>
+<a class="graph-node" href="#ch10" data-ch="ch10"><div class="node-dot">10</div><div class="node-label">1975</div></a>
+<a class="graph-node" href="#ch11" data-ch="ch11"><div class="node-dot">11</div><div class="node-label">Дой Мой</div></a>
+</div></div>
+<div class="era-sep">→</div>
+<div class="graph-era"><div class="era-label">Современность</div><div class="era-nodes"><div class="era-line"></div>
+<a class="graph-node" href="#ch12" data-ch="ch12"><div class="node-dot">12</div><div class="node-label">Туризм</div></a>
+<a class="graph-node" href="#ch13" data-ch="ch13"><div class="node-dot">13</div><div class="node-label">Кофе</div></a>
+<a class="graph-node" href="#ch14" data-ch="ch14"><div class="node-dot">14</div><div class="node-label">Сегодня</div></a>
+</div></div>
+</div></div></nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+<div class="hero-tag">История одного плато · От племён до мегаполиса</div>
+<h1>История <em>Далата</em></h1>
+<p class="hero-sub">Как затерянное плато в облаках стало городом вечной весны. От древних племён K'Ho до 7 миллионов туристов в год — полная хронология.</p>
+<div class="hero-stats">
+<div class="hs"><div class="hs-n">1 500 м</div><div class="hs-l">над уровнем моря</div></div>
+<div class="hs"><div class="hs-n">1893</div><div class="hs-l">год «открытия»</div></div>
+<div class="hs"><div class="hs-n">14–23°C</div><div class="hs-l">круглый год</div></div>
+<div class="hs"><div class="hs-n">6.7 млн</div><div class="hs-l">туристов/год</div></div>
+</div>
+<div class="hero-scroll">↓ листайте</div>
+</section>
+
+<!-- ═══════ ГЛАВА 1: ДРЕВНИЕ ПЛЕМЕНА ═══════ -->
+<section class="chapter" id="ch1">
+<div class="ch-head">
+<div class="ch-age">Тысячелетия до нашей эры → XIX век</div>
+<div class="ch-title">Народ плато Лангбианг</div>
+<div class="ch-viet">Người K'Ho (нгы́ой кхо) — хозяева горного леса</div>
+</div>
+
+<p class="lead">Задолго до того, как первый европеец ступил на это плато, здесь жили люди. Народ <span class="vn">K'Ho (кхо)</span> — собирательное название группы племён Центрального нагорья Вьетнама — обитал у подножия горы Лангбианг тысячелетиями. Они называли себя хозяевами леса, облаков и водопадов. И никому не были ничего должны.</p>
+
+<div class="aside">
+<span class="aside-tag">Кто такие K'Ho</span>
+<p>K'Ho — не единый народ, а система родственных племён: <strong>Lạch (ла́к)</strong>, <strong>Chil (чил)</strong>, <strong>Srê (сре)</strong>, <strong>Nộp (но́п)</strong> и <strong>Cơ Ho (ко хо)</strong>. Каждое племя говорило на своём диалекте, но все они принадлежали к мон-кхмерской языковой семье — древнейшей в Юго-Восточной Азии. Именно племя Lạch жило у подножия Лангбианга и вдоль ручья, который позже дал название городу.</p>
+</div>
+
+<p>Слово <span class="vn">Đà Lạt</span> происходит от <span class="vn">Dak Lạch</span> — «вода (ручей) народа Лạch» на языке K'Ho. <span class="vn">Da</span> или <span class="vn">Dak</span> означает воду, реку, ручей. <span class="vn">Lạch (Lat)</span> — название племени. Маленький ручей народа Lạch тёк через долину, где сейчас раскинулось озеро Суан Хыонг. Французы позже придумали красивую латинскую расшифровку-акроним: <span class="vn">«Dat Aliis Laetitiam Aliis Temperiem»</span> — «Дающий одним радость, другим прохладу». Но настоящее имя города — просто «ручей народа Лат».</p>
+
+<div class="slabel">Жизнь племён до прихода европейцев</div>
+
+<div class="steps">
+<div class="step"><div class="step-n">дома</div><div class="step-body"><div class="step-t">Nhà sàn — свайные дома в облаках</div><div class="step-d">K'Ho строили длинные свайные дома из бамбука и пальмовых листьев, поднятые на 1–2 метра над землёй. Защита от диких зверей — тигров, леопардов, слонов. Под домом — загон для животных. Внутри — единое пространство для всей расширенной семьи, с очагом в центре.</div></div></div>
+<div class="step"><div class="step-n">rẫy</div><div class="step-body"><div class="step-t">Подсечно-огневое земледелие</div><div class="step-d">Основной способ хозяйства — <span class="vn">rẫy (за́й)</span>: вырубка и выжигание участка леса, посев горного риса, бобов, кукурузы. Через 2–3 года земля истощалась, и семья переходила на новый участок. Лес восстанавливался за 15–20 лет. Система работала тысячелетиями — пока население оставалось малочисленным.</div></div></div>
+<div class="step"><div class="step-n">матриархат</div><div class="step-body"><div class="step-t">Женщины решают: матрилинейная система</div><div class="step-d">У K'Ho — редкая для Азии система: имущество и имя рода передавались по женской линии. Жених переходил в дом жены. Именно женщина делала предложение мужчине, а не наоборот. Старшая женщина рода принимала ключевые решения о браках, земле и обрядах.</div></div></div>
+<div class="step"><div class="step-n">гонги</div><div class="step-body"><div class="step-t">Cồng chiêng — священные гонги</div><div class="step-d">Бронзовые гонги — священные инструменты и одновременно валюта. Богатство семьи измерялось количеством гонгов. Их звук связывал мир живых с миром духов. Набор из 6–12 гонгов стоил несколько буйволов. В 2005 году ЮНЕСКО признала «пространство гонговой культуры» нематериальным наследием человечества.</div></div></div>
+<div class="step"><div class="step-n">духи</div><div class="step-body"><div class="step-t">Yàng — мир духов повсюду</div><div class="step-d"><span class="vn">Yàng (янг)</span> — духи, населяющие каждый камень, дерево, ручей, гору. Перед посевом — ритуал с жертвенным буйволом и рисовой водкой <span class="vn">rượu cần (зы́оу ка́н)</span>, которую пьют из общего кувшина через бамбуковые трубочки. Шаман <span class="vn">bòng (бо́нг)</span> — посредник между людьми и духами.</div></div></div>
+<div class="step"><div class="step-n">слоны</div><div class="step-body"><div class="step-t">Приручение слонов</div><div class="step-d">Некоторые племена K'Ho были искусными охотниками на слонов — ловили и приручали диких слонов для работы и транспорта. Слоновая кость и шкуры обменивались с прибрежными торговцами на соль, железо и ткани. Последние дикие слоны в окрестностях Далата исчезли к середине XX века.</div></div></div>
+</div>
+
+<div class="fact">
+<div class="fact-icon">🏔</div>
+<p><strong>Изоляция как защита.</strong> Горы, непроходимые джунгли и малярия тысячелетиями защищали K'Ho от внешнего мира. Ни китайские, ни вьетнамские, ни чамские империи не контролировали это плато. Кинь-вьетнамцы называли горные племена <span class="vn">mọi (мо́й)</span> — «дикари». K'Ho не знали об этом слове, и им было всё равно.</p>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=K%27Ho+tribe+Central+Highlands+Vietnam+traditional&tbm=isch" target="_blank">Племя K'Ho</a>
+<a class="img-link" href="https://www.google.com/search?q=cong+chieng+gong+culture+Central+Highlands+Vietnam&tbm=isch" target="_blank">Гонги Тэйнгуена</a>
+<a class="img-link" href="https://www.google.com/search?q=stilt+house+central+highlands+vietnam+traditional&tbm=isch" target="_blank">Свайные дома</a>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 2: ЛЕГЕНДА О ЛАНГБИАНГЕ ═══════ -->
+<section class="chapter" id="ch2">
+<div class="ch-head">
+<div class="ch-age">Вне времени · Устная традиция</div>
+<div class="ch-title">Легенда горы Лангбианг</div>
+<div class="ch-viet">K'Lang và H'Biang — любовь, объединившая народы</div>
+</div>
+
+<p class="lead">У каждого места во Вьетнаме есть легенда. У Далата она — о любви сильнее вражды. Гора Лангбианг, двуглавый силуэт которой виден из любой точки города, носит имена двух влюблённых — и хранит их историю в камне, тумане и ветре.</p>
+
+<div class="legend">
+<div class="legend-head"><div class="legend-icon">★</div><div class="legend-title">K'Lang и H'Biang</div></div>
+<p>В древние времена у подножия горы жили два враждующих племени: <strong>Lạch</strong> и <strong>Chil</strong>. Юноша <strong>K'Lang</strong> из племени Lạch был сильным охотником. Однажды в лесу он спас от волков девушку <strong>H'Biang</strong> — дочь вождя племени Chil. Они полюбили друг друга, но отец H'Biang запретил брак из-за старой вражды между племенами.</p>
+<p>Влюблённые тайно встречались на горе, поклявшись быть вместе навсегда. Когда H'Biang тяжело заболела, K'Lang спустился в деревню Chil за помощью. Но воины, помня ненависть, выпустили в него отравленную стрелу. H'Biang бросилась перед любимым и приняла стрелу на себя. Она погибла на его руках.</p>
+<p>K'Lang плакал так долго, что его слёзы образовали ручей <span class="vn">Da Nhim</span> — «Ручей слёз». Он умер от горя рядом с ней. Их могилы превратились в два пика горы — <strong>пик Бà</strong> (2 167 м) и <strong>пик Онг</strong> (2 124 м), стоящие друг напротив друга навечно.</p>
+<p>Отец H'Biang, осознав ужас содеянного, объединил все племена — Lạch, Chil, Srê — в единый народ <strong>K'Ho</strong>. С тех пор юноши и девушки из разных племён могли свободно любить друг друга.</p>
+</div>
+
+<div class="fact">
+<div class="fact-icon">⛰</div>
+<p><strong>Лангбианг сегодня</strong> — туристическая зона с джипами, кофейнями и сувенирными лавками на вершине. Но каждый год K'Ho проводят здесь церемонию памяти K'Lang и H'Biang с жертвенным буйволом, рисовой водкой и гонгами. Статуи влюблённых стоят на вершине горы.</p>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=Langbiang+mountain+Dalat+two+peaks+fog&tbm=isch" target="_blank">Гора Лангбианг</a>
+<a class="img-link" href="https://www.google.com/search?q=K%27Lang+H%27Biang+statue+Langbiang+peak&tbm=isch" target="_blank">Статуи K'Lang и H'Biang</a>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 3: ЙЕРСЕН ═══════ -->
+<section class="chapter" id="ch3">
+<div class="ch-head">
+<div class="ch-age">21 июня 1893 года</div>
+<div class="ch-title">Александр Йерсен и «открытие» плато</div>
+<div class="ch-viet">«Обширное пустынное плато с округлыми холмами» — запись в дневнике</div>
+</div>
+
+<p class="lead">Александр Йерсен был швейцарским бактериологом, учеником Луи Пастера. В 1893 году он совершал третью экспедицию по внутренним районам Аннама — не ради поиска курортного места, а для изучения ресурсов, лесов и месторождений металлов. 21 июня его дневник зафиксировал: «Обширное, пустынное плато с округлыми холмами». Йерсен набрёл на Лангбианг.</p>
+
+<div class="aside aside-mist">
+<span class="aside-tag">Кто такой Йерсен</span>
+<p>Александр Йерсен (1863–1943) — один из немногих колониалистов, которого одинаково уважают и французы, и вьетнамцы. Он открыл бактерию чумы (Yersinia pestis) в Гонконге в 1894 году. Основал институт Пастера в Нячанге. Завёз во Вьетнам каучук и хинин. Улицы его имени есть в большинстве вьетнамских городов. Но для истории Далата он важен другим — именно его дневники станут основой для решения о строительстве города.</p>
+</div>
+
+<div class="tl">
+<div class="tl-item"><div class="tl-time">1892 — первая экспедиция</div><div class="tl-text">Йерсен впервые углубился в горы Аннама, двигаясь от побережья к плато. Встретил сопротивление местных племён, которые не желали пускать чужаков.</div></div>
+<div class="tl-item"><div class="tl-time">июнь 1893 — второе плато</div><div class="tl-text">На второй экспедиции Йерсен увидел вершины Лангбианга 18 июня, а 21 июня вышел на само плато. Записал координаты, температуру, высоту — 1 500 м. Отметил прохладный климат, сосновые леса, обилие воды.</div></div>
+<div class="tl-item"><div class="tl-time">1894 — третья экспедиция</div><div class="tl-text">Йерсен вернулся с отрядом из 15 вооружённых солдат — после конфликтов с местными племенами на предыдущих маршрутах. В письме матери признался: «Я начинаю знать этих скверных дикарей».</div></div>
+<div class="tl-item"><div class="tl-time">1897 — письмо Думера</div><div class="tl-text">Генерал-губернатор Индокитая Поль Думер написал Йерсену с просьбой порекомендовать место для горного курорта. Условия: удобная высота, достаточная площадь, вода, мягкий климат, доступность. Йерсен предложил Данкия — деревню в 13 км к северо-западу от будущего Далата.</div></div>
+<div class="tl-item"><div class="tl-time">1899–1900 — выбор Далата</div><div class="tl-text">Первые экспериментальные базы поставили в Данкии. Но после дополнительного обследования Думер выбрал другое место — долину ниже, которую местные называли Да Лат. Будущий город определился.</div></div>
+</div>
+
+<div class="quote">
+<div class="quote-text">Климат Далата, его ландшафт и возможности для расширения делают его местом, с которым ничто не может сравниться. Далат может и должен стать курортом на Дальнем Востоке.</div>
+<div class="quote-src">Генерал-губернатор Поль Думер, 1899</div>
+</div>
+
+<div class="fact">
+<div class="fact-icon">🐅</div>
+<p><strong>Тигры Далата.</strong> В 1908 году путешественник Дюкло описывал Далат: «8–10 хижин, свайный дом для путников, маленький фонтан, рынок, почтовый пункт на холме среди сосен». И добавлял: тигры здесь чрезвычайно многочисленны, нападают на людей и скот. Идти в одиночку в сумерках — смертельно опасно.</p>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=Alexandre+Yersin+Vietnam+explorer+portrait&tbm=isch" target="_blank">Александр Йерсен</a>
+<a class="img-link" href="https://www.google.com/search?q=Dalat+early+1900s+colonial+postcards+French&tbm=isch" target="_blank">Ранний Далат: открытки</a>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 4: СТРОИТЕЛЬСТВО КУРОРТА ═══════ -->
+<section class="chapter" id="ch4">
+<div class="ch-head">
+<div class="ch-age">1900–1920-е годы</div>
+<div class="ch-title">Рождение города из сосновых лесов</div>
+<div class="ch-viet">Thành phố trong rừng thông — город в сосновом лесу</div>
+</div>
+
+<p class="lead">Первые два десятилетия Далат был не городом, а скоплением деревянных бараков посреди дикого леса. Но французские колонизаторы видели в нём нечто большее — азиатский аналог швейцарского курорта, где чиновники из удушающего Сайгона могли бы восстанавливать силы, не возвращаясь в метрополию.</p>
+
+<div class="tl">
+<div class="tl-item"><div class="tl-time">1907</div><div class="tl-text">Открылась первая гостиница — Hôtel du Lac. Позже она станет информационным бюро города. Это был скромный деревянный дом, но для горного плато с тиграми — роскошь.</div></div>
+<div class="tl-item"><div class="tl-time">1914</div><div class="tl-text">Открылась дорога из Фантхьета через перевал Джиринг. Впервые автомобили смогли добраться до Далата — за полдня пути. До этого путь верхом занимал несколько суток.</div></div>
+<div class="tl-item"><div class="tl-time">1918</div><div class="tl-text">Построена электростанция. Далат получил электричество — на 50 лет раньше большинства вьетнамских деревень.</div></div>
+<div class="tl-item"><div class="tl-time">1919</div><div class="tl-text">Французы построили плотину на ручье, создав искусственное озеро — будущее <span class="vn">Hồ Xuân Hương</span> (озеро Суан Хыонг), названное в честь знаменитой вьетнамской поэтессы XVIII века, воспевавшей свободную любовь. Озеро стало сердцем города.</div></div>
+<div class="tl-item"><div class="tl-time">1920</div><div class="tl-text">Завершена дорога из Фанранга (побережье) вверх на плато. Далат соединился с железнодорожной магистралью Индокитая. Построен водопроводный завод.</div></div>
+<div class="tl-item"><div class="tl-time">1923</div><div class="tl-text">Далат официально стал городом. Архитектор Эрнест Эбрар получил заказ на генеральный план. По его проекту, город мог вырасти до 300 000 жителей и стать столицей всего Индокитайского союза.</div></div>
+</div>
+
+<div class="aside aside-gold">
+<span class="aside-tag">План Эбрара — город без промышленности</span>
+<p>Архитектор Эбрар заложил в план Далата всё, что полагалось европейскому курорту: лечебный комплекс, гольф-клуб, парки, школы, резиденции — но <strong>ни одного промышленного предприятия</strong>. Далат с самого начала был задуман как город отдыха и управления, а не производства. Этот принцип определил его характер на столетие вперёд.</p>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=Dalat+1920s+French+colonial+early+construction&tbm=isch" target="_blank">Далат 1920-х</a>
+<a class="img-link" href="https://www.google.com/search?q=Xuan+Huong+lake+Dalat+old+photos+colonial&tbm=isch" target="_blank">Озеро Суан Хыонг</a>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 5: СТОЛИЦА ИНДОКИТАЯ ═══════ -->
+<section class="chapter" id="ch5">
+<div class="ch-head">
+<div class="ch-age">1920-е–1944</div>
+<div class="ch-title">Золотой век: почти столица Индокитая</div>
+<div class="ch-viet">Thủ đô mùa hè — «летняя столица»</div>
+</div>
+
+<p class="lead">В 1920-х и 1930-х годах звучали идеи сделать Далат «летней столицей», «административной столицей» и даже «федеральной столицей» всего Французского Индокитая. Город стремительно рос: виллы, бульвары, лицеи, церкви. Швейцарское очарование посреди тропических гор.</p>
+
+<div class="steps">
+<div class="step"><div class="step-n">1922</div><div class="step-body"><div class="step-t">Дворец Лангбианг (Dalat Palace Hotel)</div><div class="step-d">Монументальный отель на холме над озером. Нервный центр колониального общества. Бальный зал, террасы с видом на долину, ковровые коридоры с репродукциями импрессионистов. Чёрный Citroën 1955 года до сих пор стоит у подъезда.</div></div></div>
+<div class="step"><div class="step-n">1927</div><div class="step-body"><div class="step-t">Lycée Yersin — школа для всего Индокитая</div><div class="step-d">Строительство начато в 1926-м. Сюда отправляли детей со всего Индокитая — из Камбоджи, Лаоса, Южного Вьетнама. Мягкий климат, природа, французские священники и монахини. Школа работала до 1969 года.</div></div></div>
+<div class="step"><div class="step-n">1933</div><div class="step-body"><div class="step-t">Связь с побережьем по железной дороге</div><div class="step-d">Железнодорожная линия Далат — Тхапчам соединила горный город с прибрежной магистралью. Вокзал в стиле ар-деко, спроектированный Монсе и Реверон, стал символом города. Его высокие остроконечные крыши — стилизация общинных домов Центрального нагорья. В 2001 году признан национальным историческим памятником.</div></div></div>
+<div class="step"><div class="step-n">1938</div><div class="step-body"><div class="step-t">Церковь Домейн де Мари</div><div class="step-d">Монастырь и церковь римско-католических монахинь в стиле тех же остроконечных крыш. Розовые стены, черепичная кровля, сосновый лес вокруг. Монахини до сих пор живут здесь и делают варенье из клубники.</div></div></div>
+<div class="step"><div class="step-n">1942–44</div><div class="step-body"><div class="step-t">Далат = реальная столица</div><div class="step-d">При генерал-губернаторе Жане Деку (правительство Виши) Далат стал фактической столицей Индокитая. Полгода в году генерал-губернатор и все ключевые ведомства работали здесь. В апреле 1944 года в городе было 5 600 французов — рекордное число. Далат достиг пика колониального расцвета.</div></div></div>
+</div>
+
+<div class="stats">
+<div class="stat"><div class="stat-n">~400</div><div class="stat-l">вилл к 1930 году</div></div>
+<div class="stat"><div class="stat-n">1000+</div><div class="stat-l">вилл к 1953 году</div></div>
+<div class="stat"><div class="stat-n">5 600</div><div class="stat-l">французов (пик, 1944)</div></div>
+<div class="stat"><div class="stat-n">25 000</div><div class="stat-l">жителей всего (1944)</div></div>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=Dalat+Palace+Hotel+colonial+1930s+Lang+Bian&tbm=isch" target="_blank">Dalat Palace Hotel</a>
+<a class="img-link" href="https://www.google.com/search?q=Dalat+railway+station+art+deco+architecture&tbm=isch" target="_blank">Вокзал Далата</a>
+<a class="img-link" href="https://www.google.com/search?q=Lycee+Yersin+Dalat+old+photos+school&tbm=isch" target="_blank">Лицей Йерсена</a>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 6: БАО ДАЙ ═══════ -->
+<section class="chapter" id="ch6">
+<div class="ch-head">
+<div class="ch-age">1930-е–1954</div>
+<div class="ch-title">Бао Дай — последний император в горах</div>
+<div class="ch-viet">Dinh Bảo Đại — летние дворцы императора</div>
+</div>
+
+<p class="lead">Бао Дай, последний император династии Нгуен, превратил Далат в личную резиденцию. Три дворца — Диинь I, II и III — разбросаны по холмам города. Здесь он охотился на тигров и оленей, играл в гольф и принимал иностранных гостей. Его жена, императрица Нам Фыонг, предпочитала Далат Хюэ — за прохладу и европейский уклад.</p>
+
+<div class="steps">
+<div class="step"><div class="step-n">Диинь III</div><div class="step-body"><div class="step-t">Летний дворец Бао Дая</div><div class="step-d">Построен в 1933–1937 годах. 25 комнат в стиле ар-деко с вьетнамскими элементами. Рабочий кабинет с панорамным видом на сосновый лес. Внутри сохранились мебель, трофеи охоты и личные вещи. Сейчас — музей. Впечатление скромное: это не Версаль, а загородный дом аристократа-охотника.</div></div></div>
+<div class="step"><div class="step-n">охота</div><div class="step-body"><div class="step-t">Большая дичь в горах Далата</div><div class="step-d">В 1930–40-х годах окрестности Далата были раем для охотников: тигры, леопарды, слоны, олени, медведи. Бао Дай был страстным охотником. В его охотничьем домике (отдельная резиденция) — чучела и шкуры трофеев. К 1960-м крупная дичь была почти полностью истреблена.</div></div></div>
+<div class="step"><div class="step-n">Нам Фыонг</div><div class="step-body"><div class="step-t">Императрица из Далата</div><div class="step-d">Нам Фыонг — католичка из семьи крупного южновьетнамского землевладельца. Она предпочитала жить в Далате, а не во влажном Хюэ. Её дом на холме музея Лам Донг — типичная французская вилла в соснах. Сохранились письма Нам Фыонг к Бао Даю, отправленные из Франции, куда она эмигрировала после 1954 года.</div></div></div>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=Bao+Dai+summer+palace+Dalat+Dinh+III&tbm=isch" target="_blank">Дворец Бао Дая</a>
+<a class="img-link" href="https://www.google.com/search?q=Empress+Nam+Phuong+Dalat+villa+Nguyen+dynasty&tbm=isch" target="_blank">Дом Нам Фыонг</a>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 7: ВИЛЛЫ ═══════ -->
+<section class="chapter" id="ch7">
+<div class="ch-head">
+<div class="ch-age">1920-е–1950-е</div>
+<div class="ch-title">Город тысячи вилл</div>
+<div class="ch-viet">Thành phố ngàn biệt thự — архитектурное наследие колонии</div>
+</div>
+
+<p class="lead">К 1953 году в Далате насчитывалось более тысячи вилл — французских загородных домов, разбросанных по холмам среди сосен. Богатые французы бежали сюда от удушающего лета Сайгона. Далат стал «маленьким Парижем» — с булочными, кафе, виноградниками и настоящими каминами.</p>
+
+<p>Примечательно, что Далат — как и Хойан — почти не пострадал от войн. Его не бомбили, не минировали. Французская сантехника в некоторых виллах работает до сих пор. Самые престижные виллы расположены у бывшей резиденции генерал-губернатора, на южном берегу озера.</p>
+
+<div class="aside aside-rose">
+<span class="aside-tag">Crazy House — архитектурный протест</span>
+<p>В 1990 году архитектор <strong>Данг Вьет Нга</strong>, дочь генерального секретаря КПВ Чыонг Тиня, построила гостевой дом <span class="vn">Hằng Nga</span> — «Сумасшедший дом». Сюрреалистическое здание без единого прямого угла: бетонные деревья, паутина лестниц, комнаты внутри дупел. Протест против безликой социалистической архитектуры. Сейчас — один из самых фотографируемых объектов Вьетнама.</p>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=Dalat+French+villas+colonial+architecture+pine+trees&tbm=isch" target="_blank">Французские виллы</a>
+<a class="img-link" href="https://www.google.com/search?q=Hang+Nga+Crazy+House+Dalat+surreal+architecture&tbm=isch" target="_blank">Crazy House</a>
+<a class="img-link" href="https://www.google.com/search?q=Dalat+Domaine+de+Marie+church+pink&tbm=isch" target="_blank">Домейн де Мари</a>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 8: ЮЖНЫЙ ВЬЕТНАМ ═══════ -->
+<section class="chapter" id="ch8">
+<div class="ch-head">
+<div class="ch-age">1954–1967</div>
+<div class="ch-title">Далат при Южном Вьетнаме</div>
+<div class="ch-viet">Thời kỳ Việt Nam Cộng hòa — курорт, академия, тюрьма</div>
+</div>
+
+<p class="lead">После ухода французов в 1954 году Далат остался курортом — но уже для южновьетнамской элиты и американских военных. Прохладный климат, спа-центры и колониальные отели привлекали как гражданских, так и офицеров. Но за фасадом курорта скрывалось другое.</p>
+
+<div class="steps">
+<div class="step"><div class="step-n">академия</div><div class="step-body"><div class="step-t">Национальная военная академия</div><div class="step-d">В 1954 году южновьетнамская армия взяла под контроль бывшую академию Французского экспедиционного корпуса. Далат стал кузницей офицерских кадров Южного Вьетнама — самым престижным военным учебным заведением страны.</div></div></div>
+<div class="step"><div class="step-n">скауты</div><div class="step-body"><div class="step-t">Вьетнамские скауты</div><div class="step-d">В середине 1950-х Национальная скаутская ассоциация Вьетнама разместила в Далате свои тренировочные базы. Прохладный климат и природа были идеальны для лагерей на свежем воздухе.</div></div></div>
+<div class="step"><div class="step-n">тюрьма</div><div class="step-body"><div class="step-t">Единственная в стране детская политическая тюрьма</div><div class="step-d">Под вывеской «Далатский центр воспитания детей» режим Тхиеу содержал более 600 юных политических заключённых в возрасте от 12 до 17 лет. Их свозили из тюрем по всему Южному Вьетнаму. Дети были частью разведывательной сети Вьетконга. Город цветов хранил одну из самых мрачных тайн войны.</div></div></div>
+<div class="step"><div class="step-n">Мадам Ню</div><div class="step-body"><div class="step-t">Дворец Чан Ле Суан</div><div class="step-d">13 000 кв. метров — поместье семьи «Мадам Ню», одной из самых влиятельных и противоречивых женщин Южного Вьетнама. Она революционизировала крой аозай, ввела «законы о морали» и была вынуждена бежать после переворота 1963 года. Сейчас дворец — Национальный архивный центр IV.</div></div></div>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=Dalat+military+academy+South+Vietnam+1960s&tbm=isch" target="_blank">Военная академия</a>
+<a class="img-link" href="https://www.google.com/search?q=Dalat+youth+prison+political+war+Vietnam&tbm=isch" target="_blank">Детская тюрьма</a>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 9: ТЕТ 1968 ═══════ -->
+<section class="chapter" id="ch9">
+<div class="ch-head">
+<div class="ch-age">31 января — 9 февраля 1968</div>
+<div class="ch-title">Тетское наступление: война приходит в рай</div>
+<div class="ch-viet">Trận Đà Lạt 1968 — десять дней боёв в городе цветов</div>
+</div>
+
+<p class="lead">Далат почти не знал войны. Но 31 января 1968 года, в первый день лунного Нового года, Вьетконг нанёс удар по всему Южному Вьетнаму одновременно — включая горный курорт. Это было Тетское наступление, одна из крупнейших операций Вьетнамской войны.</p>
+
+<div class="steps">
+<div class="step"><div class="step-n">31 янв.</div><div class="step-body"><div class="step-t">Внезапный удар</div><div class="step-d">Силы Вьетконга атаковали ключевые объекты Далата: военную академию, институт Пастера, авиабазу, казармы американской военной полиции. Атака была частью скоординированного удара по 36 из 44 провинциальных столиц Южного Вьетнама.</div></div></div>
+<div class="step"><div class="step-n">бои</div><div class="step-body"><div class="step-t">Десять дней уличных боёв</div><div class="step-d">Бои сосредоточились вокруг авиабазы, института Пастера (который переходил из рук в руки) и центрального рынка. Южновьетнамская армия и американская военная полиция отражали атаки при поддержке авиации. Боеприпасы приходилось доставлять по воздуху.</div></div></div>
+<div class="step"><div class="step-n">9 февр.</div><div class="step-body"><div class="step-t">Отступление</div><div class="step-d">После прибытия подкреплений 5 февраля силы Вьетконга были оттеснены. 9 февраля бои в Далате прекратились. Более 200 бойцов Вьетконга погибли. Город остался цел — не был разрушен бомбардировками, как Хюэ.</div></div></div>
+</div>
+
+<div class="fact">
+<div class="fact-icon">🕊</div>
+<p><strong>Чудо Далата:</strong> в отличие от Хюэ, Сайгона и десятков других городов, Далат не был опустошён войной. Его не бомбили систематически, не минировали. Французские виллы уцелели. Это редкое исключение — курортный статус и отсутствие стратегической промышленности спасли город.</p>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 10: ОБЪЕДИНЕНИЕ ═══════ -->
+<section class="chapter" id="ch10">
+<div class="ch-head">
+<div class="ch-age">1975–1986</div>
+<div class="ch-title">После объединения: тишина и забвение</div>
+<div class="ch-viet">Sau giải phóng — когда город замер</div>
+</div>
+
+<p class="lead">30 апреля 1975 года Сайгон пал. Далат перешёл под контроль нового правительства тихо — без боёв, без разрушений. Но следующее десятилетие стало для города временем замирания. Виллы были национализированы и превращены в государственные учреждения или коммунальные квартиры. Туризм прекратился. Курорт превратился в провинциальный город.</p>
+
+<div class="steps">
+<div class="step"><div class="step-n">виллы</div><div class="step-body"><div class="step-t">Национализация и упадок</div><div class="step-d">Более тысячи французских вилл перешли государству. Часть стала кабинетами чиновников, часть — коммуналками для нескольких семей. Без ухода и ремонта колониальная архитектура ветшала. Сады зарастали. Камины больше не топились.</div></div></div>
+<div class="step"><div class="step-n">экономика</div><div class="step-body"><div class="step-t">Сельское хозяйство вместо туризма</div><div class="step-d">Далат переориентировался на сельское хозяйство: овощи, цветы, чай, кофе. Прохладный климат оставался преимуществом. Город снабжал весь юг Вьетнама капустой, цветной капустой, артишоками и клубникой.</div></div></div>
+<div class="step"><div class="step-n">население</div><div class="step-body"><div class="step-t">Переселенцы с равнин</div><div class="step-d">Правительство организовало программы переселения кинь-вьетнамцев с перенаселённых равнин на Центральное нагорье. Демографический баланс сместился: K'Ho стали меньшинством на собственной исторической земле.</div></div></div>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 11: ДОЙ МОЙ ═══════ -->
+<section class="chapter" id="ch11">
+<div class="ch-head">
+<div class="ch-age">1986–2000-е</div>
+<div class="ch-title">Đổi Mới и возрождение</div>
+<div class="ch-viet">Đổi Mới (до́й мо́й) — когда Далат проснулся заново</div>
+</div>
+
+<p class="lead">Экономические реформы 1986 года изменили всё. Частное предпринимательство стало легальным, иностранные инвестиции пришли, рынки наполнились. Далат медленно вспомнил, кем он был — курортом, городом цветов, местом, куда едут влюблённые.</p>
+
+<div class="steps">
+<div class="step"><div class="step-n">1990-е</div><div class="step-body"><div class="step-t">Реставрация Dalat Palace Hotel</div><div class="step-d">Sofitel взял в управление бывший Лангбианг Пэлас и провёл тщательную реставрацию. Отель вернул колониальный блеск: ковровые коридоры, репродукции импрессионистов, бронзовые скульптуры. Далат снова стал «адресом».</div></div></div>
+<div class="step"><div class="step-n">цветы</div><div class="step-body"><div class="step-t">Цветочная индустрия</div><div class="step-d">Далат стал «городом цветов» Вьетнама: гортензии, розы, хризантемы, вечноцветущие. Цветочные теплицы заняли долины вокруг города. Экспорт срезанных цветов в Японию, Корею, Австралию. Фестиваль цветов — главное событие года.</div></div></div>
+<div class="step"><div class="step-n">свадьбы</div><div class="step-body"><div class="step-t">Столица медовых месяцев</div><div class="step-d">Далат стал главным свадебным направлением Вьетнама. Пары приезжали на предсвадебные фотосессии: французские виллы, сосновые леса, туманные долины, озёра — идеальный фон. Индустрия свадебного туризма стала одним из драйверов экономики.</div></div></div>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=Dalat+flower+festival+hydrangea+roses&tbm=isch" target="_blank">Фестиваль цветов</a>
+<a class="img-link" href="https://www.google.com/search?q=Dalat+pre+wedding+photoshoot+pine+forest&tbm=isch" target="_blank">Свадебные фотосессии</a>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 12: ТУРИЗМ ═══════ -->
+<section class="chapter" id="ch12">
+<div class="ch-head">
+<div class="ch-age">2000-е–2020-е</div>
+<div class="ch-title">Туристический бум и его цена</div>
+<div class="ch-viet">Du lịch Đà Lạt — 7 миллионов в год</div>
+</div>
+
+<p class="lead">В 2023 году Далат принял 6,7 миллионов туристов — на 11,6% больше, чем годом ранее. Город, рассчитанный на 300 000 жителей по плану Эбрара, задыхается под натиском посетителей. Пробки из мотоциклов, бетонные отели вместо сосен, педальные лебеди на озере Суан Хыонг — Далат переживает кризис идентичности.</p>
+
+<div class="steps">
+<div class="step"><div class="step-n">кафе</div><div class="step-body"><div class="step-t">Столица кофеен Вьетнама</div><div class="step-d">Далат стал Меккой «третьей волны» кофе. Сотни кафе — от микроскопических до огромных — в каждом переулке. Фотогеничные интерьеры, вид на сосны, холод, туман. Далатское кафе — не про кофе, а про Instagram.</div></div></div>
+<div class="step"><div class="step-n">хостелы</div><div class="step-body"><div class="step-t">Рюкзаки и мотоциклы</div><div class="step-d">Бюджетный туризм взорвался в 2010-х. Тысячи молодых вьетнамцев арендуют мотоциклы в Хошимине и едут в Далат 300 км по серпантинам. Хостелы, кемпинги, палатки у водопадов. Далат стал антиподом пляжному Нячангу.</div></div></div>
+<div class="step"><div class="step-n">застройка</div><div class="step-body"><div class="step-t">Бетон vs. сосны</div><div class="step-d">Массовая застройка уничтожает сосновые леса — главное достояние города. Отели, теплицы, коттеджные посёлки вырастают на месте парков. Местные жители жалуются: «Далат теряет душу». Экологи бьют тревогу. Власти обещают новый генплан.</div></div></div>
+<div class="step"><div class="step-n">adventure</div><div class="step-body"><div class="step-t">Экстремальный туризм</div><div class="step-d">Каньонинг, горный велосипед, каякинг, рафтинг — Далат стал центром приключенческого туризма. Компании вроде Phat Tire Ventures предлагают многодневные маршруты по горам и водопадам. Новая аудитория — не свадебные пары, а адреналиновые искатели.</div></div></div>
+</div>
+
+<div class="stats">
+<div class="stat"><div class="stat-n">6.7</div><div class="stat-l">млн туристов (2023)</div></div>
+<div class="stat"><div class="stat-n">+11.6%</div><div class="stat-l">рост к 2022</div></div>
+<div class="stat"><div class="stat-n">~500</div><div class="stat-l">тыс. жителей</div></div>
+<div class="stat"><div class="stat-n">1 500</div><div class="stat-l">м над уровнем моря</div></div>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 13: КОФЕ ═══════ -->
+<section class="chapter" id="ch13">
+<div class="ch-head">
+<div class="ch-age">1875 → настоящее</div>
+<div class="ch-title">Кофе Далата: от колонии до specialty</div>
+<div class="ch-viet">Cà phê Cầu Đất — арабика на высоте 1 600 метров</div>
+</div>
+
+<p class="lead">Французы завезли арабику во Вьетнам в 1875 году. Сорт бурбон, маркированный как «Arabica du Tonkin», считался роскошью для элиты. В 1930-х годах на плато Кау Дат, в 25 км от Далата, заложили плантации сорта мока — и они растут там до сих пор.</p>
+
+<div class="steps">
+<div class="step"><div class="step-n">мока</div><div class="step-body"><div class="step-t">Moka Cầu Đất — «королева кофе»</div><div class="step-d">Мока — арабика сорта бурбон, посаженная французами в 1930-х. Деревья капризные: болеют, дают мало урожая, требуют внимания. Но вкус уникален — винные ноты, мягкость, ностальгическое послевкусие. Кто попробовал настоящую моку — запомнит навсегда.</div></div></div>
+<div class="step"><div class="step-n">Йерсен</div><div class="step-body"><div class="step-t">Йерсен — отец далатского кофе</div><div class="step-d">Именно Йерсен в 1896 году основал ферму на плато и начал завозить промышленные культуры: каучук, хинин, кофе. Его видение превратило горный курорт в сельскохозяйственный регион мирового класса.</div></div></div>
+<div class="step"><div class="step-n">сегодня</div><div class="step-body"><div class="step-t">Specialty-кофе и кофейный туризм</div><div class="step-d">Далат — единственное место во Вьетнаме, где растёт качественная арабика. Высота 1 500–1 600 м, вулканические почвы, туман, прохлада — идеальные условия. Молодые фермеры переходят на specialty: обжарка, каппинг, прямые поставки. Кофейные туры по плантациям — новый тренд.</div></div></div>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=Cau+Dat+coffee+plantation+Dalat+arabica+farm&tbm=isch" target="_blank">Плантации Кау Дат</a>
+<a class="img-link" href="https://www.google.com/search?q=Dalat+specialty+coffee+third+wave+cafe&tbm=isch" target="_blank">Specialty-кофе Далата</a>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 14: СЕГОДНЯ ═══════ -->
+<section class="chapter" id="ch14">
+<div class="ch-head">
+<div class="ch-age">2020-е и будущее</div>
+<div class="ch-title">Далат сегодня: между прошлым и будущим</div>
+<div class="ch-viet">Đà Lạt hôm nay — город, ищущий баланс</div>
+</div>
+
+<p class="lead">С 1 июля 2025 года Далат формально перестал существовать как самостоятельный муниципальный город — в рамках реформы по ликвидации районного уровня управления во Вьетнаме. Но для миллионов людей он остаётся тем же: городом вечной весны, запахом сосен, туманом в долинах и кофе на террасе.</p>
+
+<div class="steps">
+<div class="step"><div class="step-n">климат</div><div class="step-body"><div class="step-t">Четыре сезона в одном дне</div><div class="step-d">Весна утром, лето в полдень, осень после обеда, зима ночью — так описывают Далат. Средняя температура 14–23°C. Максимум за всю историю — 31,5°C, минимум — минус 0,6°C. Туман покрывает долины почти круглый год.</div></div></div>
+<div class="step"><div class="step-n">сельхоз</div><div class="step-body"><div class="step-t">Теплицы кормят весь юг</div><div class="step-d">Клубника, авокадо, артишоки, хурма, персики — далатский рынок выглядит как европейский. Цветочная индустрия производит три символа: гортензию, далатскую розу и бессмертник. Варенье <span class="vn">mứt</span> из клубники и шелковицы — сувенир номер один.</div></div></div>
+<div class="step"><div class="step-n">наука</div><div class="step-body"><div class="step-t">Ядерный реактор и биотехнологии</div><div class="step-d">Мало кто знает: в Далате работает ядерный исследовательский реактор (построен с помощью США в 1963 году, модернизирован с помощью СССР). Город — центр научных исследований в области биотехнологий и ядерной физики.</div></div></div>
+<div class="step"><div class="step-n">K'Ho</div><div class="step-body"><div class="step-t">Коренные народы сегодня</div><div class="step-d">Племена K'Ho по-прежнему живут у подножия Лангбианга, в посёлках вдоль дороги на Лак Зыонг. Они продают тканые изделия, рисовую водку и экскурсии по лесу. Гонговые церемонии проводят для туристов. Молодёжь уезжает в города. Традиции растворяются.</div></div></div>
+<div class="step"><div class="step-n">будущее</div><div class="step-body"><div class="step-t">Скоростная дорога из Хошимина</div><div class="step-d">Строится скоростная трасса Зау Зай — Далат (Dau Giay — Lien Khuong Expressway), которая сократит путь из Хошимина до 3 часов. Аэропорт Льен Кхыонг обслуживает ежедневные рейсы в Ханой, Хошимин и международные — в Куала-Лумпур. Далат становится ближе — но рискует потерять то, что сделало его особенным: тишину.</div></div></div>
+</div>
+
+<div class="fact">
+<div class="fact-icon">🌸</div>
+<p><strong>Bánh tráng nướng</strong> — «далатская пицца»: рисовая лепёшка, запечённая на углях с яйцом, зелёным луком, сушёными креветками и чили-соусом. Уличная еда, которую придумали именно здесь. Стоит 15–20 тысяч донгов. Продаётся на каждом углу ночного рынка.</p>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=Dalat+modern+city+pine+forest+fog+2024&tbm=isch" target="_blank">Современный Далат</a>
+<a class="img-link" href="https://www.google.com/search?q=Dalat+night+market+banh+trang+nuong+street+food&tbm=isch" target="_blank">Ночной рынок</a>
+<a class="img-link" href="https://www.google.com/search?q=Dalat+greenhouse+strawberry+farm+agriculture&tbm=isch" target="_blank">Теплицы Далата</a>
+<a class="img-link" href="https://www.google.com/search?q=Lien+Khuong+airport+Dalat+Vietnam&tbm=isch" target="_blank">Аэропорт Льен Кхыонг</a>
+</div>
+</section>
+
+<!-- ═══════ ЭПИЛОГ ═══════ -->
+<section class="epilog" id="epilog">
+<h2>Город, который не должен был существовать</h2>
+<p>Далат — случайность. Швейцарский бактериолог заблудился в горах и записал координаты. Французский губернатор искал место для отдыха. Архитектор нарисовал город без заводов. Последний император охотился на тигров. Война обошла его стороной. Коммунисты забыли о нём на десять лет. А потом пришли 7 миллионов туристов.</p>
+<p>Но прежде всех них были K'Ho — народ Lạch, живший у ручья, который дал городу имя. Da Lạch. Вода народа Лат. Ручей, который французы перегородили плотиной, превратив в озеро. Озеро, которое назвали именем поэтессы, воспевавшей свободную любовь.</p>
+<blockquote>
+<p>«Dat Aliis Laetitiam Aliis Temperiem»</p>
+<span>«Дающий одним радость, другим — прохладу»</span>
+</blockquote>
+<p>Туман опускается на долину. Сосны стоят. Гортензии цветут голубым. Кофе остывает в чашке на террасе. Это — Далат.</p>
+</section>
+
+<script>
+const progress=document.getElementById('progress');
+window.addEventListener('scroll',()=>{const h=document.documentElement;progress.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%'});
+
+const graphToggle=document.getElementById('graphToggle'),graphNav=document.getElementById('graphNav');
+let graphVisible=true,lastScroll=0;
+graphToggle.addEventListener('click',()=>{graphVisible=!graphVisible;graphNav.classList.toggle('hidden',!graphVisible);graphToggle.textContent=graphVisible?'⬡':'⬢'});
+window.addEventListener('scroll',()=>{const st=window.scrollY;if(st>lastScroll&&st>200)graphNav.classList.add('hidden');else if(graphVisible)graphNav.classList.remove('hidden');lastScroll=st},{passive:true});
+
+const chapters=document.querySelectorAll('.chapter'),nodes=document.querySelectorAll('.graph-node');
+const obs=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){const id=entry.target.id;nodes.forEach(n=>{const a=n.getAttribute('data-ch')===id;n.classList.toggle('active',a);if(a)n.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})})}})},{threshold:0.2,rootMargin:'-80px 0px -60% 0px'});
+chapters.forEach(ch=>obs.observe(ch));
+
+nodes.forEach(node=>{node.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(node.getAttribute('href'));if(t){t.scrollIntoView({behavior:'smooth',block:'start'});if(graphVisible)graphNav.classList.remove('hidden')}})});
+</script>
+</body>
+</html>

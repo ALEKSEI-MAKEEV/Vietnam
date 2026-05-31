@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>История Вьетнама — Хронология</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C8102E;
+    --gold: #DA9A22;
+    --dark: #0D0D0D;
+    --ink: #1A1008;
+    --paper: #F5EDD8;
+    --paper-dark: #E8DCBE;
+    --muted: #7A6845;
+    --light-gold: #F0D080;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    color: var(--paper);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    background: var(--red);
+    padding: 80px 40px 60px;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .hero::before {
+    content: '★';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 420px;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-flag-stripe {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 6px;
+    background: repeating-linear-gradient(90deg, var(--gold) 0, var(--gold) 60px, transparent 60px, transparent 80px);
+    opacity: 0.6;
+  }
+
+  .star-icon {
+    font-size: 48px;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 16px;
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.08); opacity: 0.85; }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 7vw, 80px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1;
+    color: #fff;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+    margin-bottom: 8px;
+  }
+
+  .hero h1 span { color: var(--gold); }
+
+  .hero-sub {
+    font-size: 15px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    margin-top: 14px;
+    font-weight: 300;
+  }
+
+  /* TIMELINE */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 48px;
+    text-align: center;
+    opacity: 0.8;
+  }
+
+  .timeline {
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--red), var(--gold), var(--red));
+    opacity: 0.4;
+  }
+
+  .period {
+    position: relative;
+    padding-left: 48px;
+    margin-bottom: 52px;
+    animation: fadeIn 0.6s ease both;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateX(-16px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .period:nth-child(1)  { animation-delay: 0.05s; }
+  .period:nth-child(2)  { animation-delay: 0.10s; }
+  .period:nth-child(3)  { animation-delay: 0.15s; }
+  .period:nth-child(4)  { animation-delay: 0.20s; }
+  .period:nth-child(5)  { animation-delay: 0.25s; }
+  .period:nth-child(6)  { animation-delay: 0.30s; }
+  .period:nth-child(7)  { animation-delay: 0.35s; }
+  .period:nth-child(8)  { animation-delay: 0.40s; }
+  .period:nth-child(9)  { animation-delay: 0.45s; }
+  .period:nth-child(10) { animation-delay: 0.50s; }
+  .period:nth-child(11) { animation-delay: 0.55s; }
+  .period:nth-child(12) { animation-delay: 0.60s; }
+  .period:nth-child(13) { animation-delay: 0.65s; }
+  .period:nth-child(14) { animation-delay: 0.70s; }
+  .period:nth-child(15) { animation-delay: 0.75s; }
+
+  .dot {
+    position: absolute;
+    left: -6px;
+    top: 8px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 2px solid var(--gold);
+    transition: transform 0.2s ease;
+  }
+
+  .period:hover .dot {
+    transform: scale(1.4);
+    background: var(--gold);
+  }
+
+  .date-tag {
+    display: inline-block;
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gold);
+    background: rgba(218, 154, 34, 0.1);
+    border: 1px solid rgba(218, 154, 34, 0.3);
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .period-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(19px, 3vw, 25px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+
+  .period:hover .period-title { color: var(--light-gold); }
+
+  .period-desc {
+    font-size: 15px;
+    line-height: 1.75;
+    color: rgba(245, 237, 216, 0.78);
+    font-weight: 300;
+    max-width: 680px;
+  }
+
+  .key-event {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-left: 3px solid var(--red);
+    background: rgba(200, 16, 46, 0.07);
+    font-size: 13.5px;
+    color: rgba(245, 237, 216, 0.65);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  /* DIVIDER */
+  .era-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 60px 0 48px 48px;
+  }
+
+  .era-divider span {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    white-space: nowrap;
+  }
+
+  .era-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(200,16,46,0.5), transparent);
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 24px;
+    border-top: 1px solid rgba(218,154,34,0.15);
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  footer .star { color: var(--gold); margin: 0 6px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="star-icon">★</span>
+  <h1>Вьет<span>нам</span></h1>
+  <div class="hero-sub">История &nbsp;·&nbsp; Хронология &nbsp;·&nbsp; Ключевые периоды</div>
+  <div class="hero-flag-stripe"></div>
+</div>
+
+<div class="container">
+  <p class="section-label">От древнейших времён до наших дней</p>
+
+  <div class="timeline">
+
+    <!-- ДРЕВНОСТЬ -->
+    <div class="era-divider"><span>Древность</span></div>
+
+    <div class="period">
+      <div class="dot"></div>
+      <div class="date-tag">~2879 — 258 до н.э.</div>
+      <div class="period-title">Государство Ванланг — Хồng Bàng</div>
+      <div class="period-desc">Легендарная первая вьетнамская цивилизация, основанная, по преданию, богом-драконом Лак Лонг Куаном и феей Ау Ко. Правили 18 поколений королей Хыонг Выонг. Зарождение рисоводства, культа предков и самобытной культуры народа вьет.</div>
+      <div class="key-event">Ключевой символ: барабаны донгшонской культуры — свидетельство высокоразвитой бронзовой цивилизации.</div>
+    </div>
+
+    <div class="period">
+      <div class="dot"></div>
+      <div class="date-tag">257 — 207 до н.э.</div>
+      <div class="period-title">Государство Аулак</div>
+      <div class="period-desc">Король Тхук Фан (Ан Зыонг Выонг) основал государство Аулак со столицей Колоа — одной из первых укреплённых столиц Юго-Восточной Азии. Улиткообразная крепость Колоа остаётся архитектурной загадкой по сей день.</div>
+    </div>
+
+    <!-- КИТАЙСКОЕ ГОСПОДСТВО -->
+    <div class="era-divider"><span>Северное господство</span></div>
+
+    <div class="period">
+      <div class="dot"></div>
+      <div class="date-tag">111 до н.э. — 938 н.э.</div>
+      <div class="period-title">Тысячелетие под властью Китая</div>
+      <div class="period-desc">Вьетнам (тогда — Nam Viet / Giao Chỉ) находился под контролем китайских династий Хань, Тан и других. Китай насаждал свой язык, конфуцианство и административную систему. Однако вьетнамцы сохранили самобытность и многократно восставали.</div>
+      <div class="key-event">40 г. н.э. — восстание сестёр Чынг: Чынг Чак и Чынг Ни изгнали китайских наместников и основали независимое государство на несколько лет. Национальные героини Вьетнама.</div>
+    </div>
+
+    <div class="period">
+      <div class="dot"></div>
+      <div class="date-tag">248 н.э.</div>
+      <div class="period-title">Восстание Леди Зиеу — Triệu Thị Trinh</div>
+      <div class="period-desc">Девятнадцатилетняя воительница подняла восстание против китайской династии У. Её слова стали легендой: «Я хочу ехать верхом на буре, ступать по акулам в открытом море, завоёвывать земли». После поражения предпочла смерть плену.</div>
+    </div>
+
+    <!-- НЕЗАВИСИМОСТЬ -->
+    <div class="era-divider"><span>Независимость и средневековье</span></div>
+
+    <div class="period">
+      <div class="dot"></div>
+      <div class="date-tag">938 н.э.</div>
+      <div class="period-title">Битва на реке Бạch Đằng — обретение независимости</div>
+      <div class="period-desc">Полководец Нго Куен разгромил китайский флот династии Южная Хань, вбив железные колья в устье реки Бах Данг. Окончание тысячелетнего китайского господства. Начало эры самостоятельных вьетнамских государств.</div>
+    </div>
+
+    <div class="period">
+      <div class="dot"></div>
+      <div class="date-tag">1009 — 1225</div>
+      <div class="period-title">Династия Лы — первая великая вьетнамская империя</div>
+      <div class="period-desc">При Ли Тхай То столица перенесена в Тханглонг (ныне Ханой). Основан Храм литературы — первый университет страны (1070). Расцвет буддизма, архитектуры и литературы. Государство получило название Дайвьет — «Великий Вьет».</div>
+    </div>
+
+    <div class="period">
+      <div class="dot"></div>
+      <div class="date-tag">1225 — 1400</div>
+      <div class="period-title">Династия Чан и отражение монголов</div>
+      <div class="period-desc">Трижды (1258, 1285, 1287–88) монгольские армии Хубилай-хана вторгались во Вьетнам и трижды были разгромлены. Полководец Чан Хынг Дао стал символом национальной воинской доблести. Вторая победа на Бах Данг (1288) — одна из величайших в истории.</div>
+      <div class="key-event">«Воззвание к военачальникам» Чан Хынг Дао — один из первых великих памятников вьетнамской литературы.</div>
+    </div>
+
+    <div class="period">
+      <div class="dot"></div>
+      <div class="date-tag">1428 — 1788</div>
+      <div class="period-title">Династия Поздняя Ле</div>
+      <div class="period-desc">После освобождения от 20-летней китайской оккупации (1407–1427) Ле Лой основал новую династию. Великий поэт Нгуен Чай создал «Провозглашение независимости Дайвьета» — вьетнамский аналог Magna Carta. Период активной экспансии на юг.</div>
+    </div>
+
+    <!-- РАЗДЕЛ И НГУЕНЫ -->
+    <div class="era-divider"><span>Раздел страны и династия Нгуен</span></div>
+
+    <div class="period">
+      <div class="dot"></div>
+      <div class="date-tag">1527 — 1802</div>
+      <div class="period-title">Раздел страны: Господа Чинь и Господа Нгуен</div>
+      <div class="period-desc">Формально единое государство фактически раскололось на два владения. На севере правили господа Чинь, контролируя слабых королей Ле. На юге господа Нгуен неуклонно расширяли свои владения, завоёвывая земли Чампы и кхмерские территории Меконгской дельты. Между двумя кланами воздвигнут укреплённый вал близ 17-й параллели — предтеча будущего раздела страны.</div>
+      <div class="key-event">В этот период Нгуены впервые установили контроль над Сайгоном (1698) и вышли к Меконгской дельте, заложив основу будущего Южного Вьетнама.</div>
+    </div>
+
+    <div class="period">
+      <div class="dot"></div>
+      <div class="date-tag">1771 — 1802</div>
+      <div class="period-title">Восстание Тэйшон</div>
+      <div class="period-desc">Три брата из деревни Тэйшон подняли крестьянское восстание, свергли и господ Чинь, и господ Нгуен, а затем разгромили вторгшееся 200-тысячное китайское войско в битве при Донг Да (1789). Лидер восстания Нгуен Хюэ провозгласил себя императором Куанг Чунгом. Короткое, но блистательное правление вошло в историю как период национального подъёма.</div>
+      <div class="key-event">Битва при Донг Да (1789) — молниеносный разгром цинской армии в ходе внезапного новогоднего наступления. Отмечается во Вьетнаме как один из великих военных триумфов.</div>
+    </div>
+
+    <div class="period">
+      <div class="dot"></div>
+      <div class="date-tag">1802 — 1883</div>
+      <div class="period-title">Династия Нгуен — последняя императорская династия Вьетнама</div>
+      <div class="period-desc">Нгуен Фук Ань, разгромив Тэйшонов при поддержке французского миссионера Пиньо де Беэна, объединил всю страну и принял тронное имя Зя Лонг. Столица перенесена в Хюэ, возведена величественная Цитадель. Впервые в истории государство официально стало называться «Вьетнам». Последующие императоры — Минь Манг, Тхиеу Чи, Ты Дык — укрепляли конфуцианский порядок, преследовали христиан и с нараставшей тревогой наблюдали за французской экспансией.</div>
+      <div class="key-event">Минь Манг (1820–1841) провёл масштабные административные реформы, унифицировал законодательство и распространил власть Вьетнама на Камбоджу и Лаос.</div>
+    </div>
+
+    <div class="period">
+      <div class="dot"></div>
+      <div class="date-tag">1883 — 1945</div>
+      <div class="period-title">Нгуены под французским протекторатом</div>
+      <div class="period-desc">После военного поражения императорский двор в Хюэ подписал Хюэские договоры 1883–1884 годов, превратившие Вьетнам во французский протекторат. Императоры формально царствовали, но реальная власть перешла к французским резидентам. Чряд императоров — Хам Нги, Тхань Тхай, Зюи Тан — тайно поддерживали движение сопротивления и были сосланы. Последний император Бао Дай отрёкся от престола 25 августа 1945 года, вручив власть Хо Ши Мину.</div>
+      <div class="key-event">Отречение Бао Дая: «Я предпочитаю быть гражданином свободного государства, нежели королём порабощённой страны» — слова, ставшие символом конца императорской эпохи.</div>
+    </div>
+
+    <!-- КОЛОНИАЛИЗМ -->
+    <div class="era-divider"><span>Колониальная эпоха</span></div>
+
+    <div class="period">
+      <div class="dot"></div>
+      <div class="date-tag">1859 — 1954</div>
+      <div class="period-title">Французская колонизация — Индокитай</div>
+      <div class="period-desc">Франция захватила Сайгон в 1859 году, к 1887-му оформив Французский Индокитай. Введена латинизированная письменность quốc ngữ, построены дороги, железные дороги, Ханойский университет. Однако жестокая эксплуатация породила мощное сопротивление.</div>
+      <div class="key-event">1930 — Хо Ши Мин основал Коммунистическую партию Индокитая, объединив разрозненные движения сопротивления.</div>
+    </div>
+
+    <div class="period">
+      <div class="dot"></div>
+      <div class="date-tag">1940 — 1945</div>
+      <div class="period-title">Японская оккупация</div>
+      <div class="period-desc">Япония оккупировала Индокитай, сохраняя французскую администрацию до марта 1945 года, затем установив прямой контроль. Вызванный политикой оккупантов голод 1944–45 годов унёс жизни от 0,4 до 2 млн вьетнамцев.</div>
+    </div>
+
+    <!-- СОВРЕМЕННОСТЬ -->
+    <div class="era-divider"><span>Современность</span></div>
+
+    <div class="period">
+      <div class="dot"></div>
+      <div class="date-tag">2 сентября 1945</div>
+      <div class="period-title">Провозглашение независимости — Демократическая Республика Вьетнам</div>
+      <div class="period-desc">Хо Ши Мин зачитал Декларацию независимости на площади Бадинь в Ханое, начав её словами из американской Декларации независимости 1776 года. Образована ДРВ — первое независимое вьетнамское государство XX века.</div>
+    </div>
+
+    <div class="period">
+      <div class="dot"></div>
+      <div class="date-tag">1946 — 1954</div>
+      <div class="period-title">Война Сопротивления (Первая Индокитайская война)</div>
+      <div class="period-desc">Война Вьетмина против Франции за независимость. Завершилась сокрушительным поражением французской армии при Дьенбьенфу (май 1954). Женевские соглашения разделили страну по 17-й параллели на Север (ДРВ) и Юг (Республика Вьетнам).</div>
+    </div>
+
+    <div class="period">
+      <div class="dot"></div>
+      <div class="date-tag">1955 — 1975</div>
+      <div class="period-title">Война во Вьетнаме</div>
+      <div class="period-desc">Война между Севером, поддержанным СССР и КНР, и Югом, поддержанным США. Американские войска (до 540 тысяч человек) так и не смогли переломить ход войны. Унесла жизни от 1,5 до 3,5 млн вьетнамцев. Мощнейшее антивоенное движение в мире.</div>
+      <div class="key-event">30 апреля 1975 — падение Сайгона. Танк Северного Вьетнама проламывает ворота президентского дворца. Война окончена.</div>
+    </div>
+
+    <div class="period">
+      <div class="dot"></div>
+      <div class="date-tag">2 июля 1976</div>
+      <div class="period-title">Объединение — Социалистическая Республика Вьетнам</div>
+      <div class="period-desc">Север и Юг официально объединились в единое государство. Сайгон переименован в Хошимин. Страна приступила к восстановлению после десятилетий войн, столкнувшись с международной изоляцией и экономическими санкциями США.</div>
+    </div>
+
+    <div class="period">
+      <div class="dot"></div>
+      <div class="date-tag">1986 — наши дни</div>
+      <div class="period-title">Дой Мой — «Обновление»</div>
+      <div class="period-desc">Эпохальные экономические реформы открыли страну для рыночной экономики, иностранных инвестиций и международной торговли. Вьетнам превратился из одной из беднейших стран в быстроразвивающуюся экономику. Нормализация отношений с США (1995), вступление в АСЕАН и ВТО.</div>
+      <div class="key-event">Сегодня Вьетнам — одна из самых динамично растущих экономик мира со 100-миллионным населением и статусом крупного регионального игрока.</div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <span class="star">★</span>
+  Việt Nam &nbsp;·&nbsp; 4000 лет истории
+  <span class="star">★</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f0808">
+<title>История Вьетнама — 4 000 лет от бронзовых барабанов до мировой фабрики</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,500&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f0808;--bg2:#1a1010;--bg3:#241818;--card:#1c1212;
+  --text:#d8ccc4;--text2:#9a8880;--text3:#6a5850;
+  --accent:#b22222;--accent2:#e04040;--gold:#d4a94e;--gold2:#a08030;
+  --jade:#2e8b57;--jade2:#1a5c3a;--viet:#e8c170;
+  --border:rgba(255,255,255,.06);--glow:rgba(178,34,34,.2);
+}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--accent) var(--bg)}
+body{font-family:'Nunito Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:16px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.graph-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:linear-gradient(180deg,var(--bg) 60%,transparent);padding:12px 0 24px;transition:transform .3s ease}
+.graph-nav.hidden{transform:translateY(-100%)}
+.graph-toggle{position:fixed;top:12px;right:12px;z-index:200;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--bg2);color:var(--gold);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,.5);transition:all .2s}
+.graph-toggle:hover{background:var(--accent);color:#fff}
+.graph-scroll{overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:8px 16px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.graph-scroll::-webkit-scrollbar{display:none}
+.graph-tree{display:inline-flex;align-items:flex-start;gap:0;padding:4px 40px 4px 16px;min-width:max-content}
+.graph-era{display:inline-flex;flex-direction:column;align-items:center;margin-right:4px}
+.era-label{font-family:'Space Mono',monospace;font-size:8px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);margin-bottom:6px;white-space:nowrap}
+.era-nodes{display:inline-flex;gap:4px;position:relative}
+.graph-node{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;text-decoration:none;padding:4px 6px;border-radius:8px;transition:all .2s}
+.graph-node:hover,.graph-node.active{background:rgba(178,34,34,.15)}
+.node-dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--text3);background:var(--bg2);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:9px;color:var(--text2);transition:all .25s}
+.graph-node:hover .node-dot,.graph-node.active .node-dot{border-color:var(--accent2);background:var(--accent);color:#fff;box-shadow:0 0 12px var(--glow);transform:scale(1.15)}
+.node-label{font-size:8px;color:var(--text3);white-space:nowrap;max-width:52px;overflow:hidden;text-overflow:ellipsis;text-align:center;line-height:1.2}
+.graph-node:hover .node-label,.graph-node.active .node-label{color:var(--text)}
+.era-line{position:absolute;top:19px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--text3),transparent);z-index:-1}
+.era-sep{display:inline-flex;align-items:center;justify-content:center;width:20px;margin-top:18px;color:var(--text3);font-size:10px}
+.hero{min-height:80vh;display:flex;flex-direction:column;justify-content:center;padding:100px 24px 60px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 20% 50%,rgba(178,34,34,.08),transparent 60%),radial-gradient(ellipse at 80% 80%,rgba(212,169,78,.05),transparent 50%),var(--bg)}
+.hero-tag{font-family:'Space Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:var(--gold);margin-bottom:20px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,7vw,4rem);font-weight:700;line-height:1.1;color:#fff;margin-bottom:12px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:1rem;color:var(--text2);max-width:560px;margin-bottom:32px;font-style:italic}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;max-width:560px}
+.hs{background:var(--bg2);padding:14px 12px;text-align:center}
+.hs-n{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--accent2);line-height:1}
+.hs-l{font-family:'Space Mono',monospace;font-size:8px;color:var(--text3);margin-top:4px;text-transform:uppercase;letter-spacing:.05em}
+.hero-scroll{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:var(--text3);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+.chapter{padding:56px 20px 48px;border-top:1px solid var(--border);max-width:680px;margin:0 auto;scroll-margin-top:70px}
+.ch-head{margin-bottom:32px}
+.ch-age{font-family:'Space Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--accent2);margin-bottom:8px}
+.ch-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:#fff;line-height:1.2;margin-bottom:6px}
+.ch-viet{font-size:.85rem;color:var(--viet);font-style:italic;padding:6px 10px;background:rgba(232,193,112,.06);border-radius:6px;display:inline-block;margin-top:4px}
+p{margin-bottom:16px;color:var(--text)}p:last-child{margin-bottom:0}
+.lead{font-size:1.05rem;line-height:1.85}
+.lead::first-letter{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:var(--accent2);float:left;line-height:.85;margin:4px 10px 0 0}
+.vn{color:var(--viet);font-weight:600;font-style:normal}
+strong{color:#e0d4cc;font-weight:600}
+.aside{border-left:3px solid var(--accent);background:rgba(178,34,34,.06);padding:16px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+.aside-gold{border-left-color:var(--gold);background:rgba(212,169,78,.06)}
+.aside-jade{border-left-color:var(--jade);background:rgba(46,139,87,.06)}
+.aside-tag{font-family:'Space Mono',monospace;font-size:8px;text-transform:uppercase;letter-spacing:.15em;color:var(--accent2);margin-bottom:8px;display:block}
+.aside-gold .aside-tag{color:var(--gold)}
+.aside-jade .aside-tag{color:var(--jade)}
+.aside p{font-size:.9rem;color:var(--text2);margin:0}
+.fact{display:flex;gap:10px;padding:12px 14px;background:rgba(212,169,78,.06);border:1px solid rgba(212,169,78,.12);border-radius:10px;margin:16px 0}
+.fact-icon{font-size:14px;flex-shrink:0;padding-top:2px}
+.fact p{font-size:.85rem;color:var(--text2);margin:0;line-height:1.6}
+.fact strong{color:var(--gold)}
+.quote{margin:24px 0;padding:20px;background:var(--bg2);border-radius:12px;border:1px solid var(--border);position:relative}
+.quote::before{content:'\201C';font-family:'Cormorant Garamond',serif;font-size:4rem;color:var(--accent);opacity:.2;position:absolute;top:-8px;left:12px;line-height:1}
+.quote-text{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:var(--text);line-height:1.6;position:relative}
+.quote-src{font-family:'Space Mono',monospace;font-size:9px;color:var(--text3);margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:20px 0}
+.stat{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--accent2);line-height:1}
+.stat-l{font-size:10px;color:var(--text3);margin-top:4px;line-height:1.3}
+.tl{padding-left:20px;margin:20px 0;position:relative}
+.tl::before{content:'';position:absolute;left:4px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--accent),var(--gold),transparent)}
+.tl-item{position:relative;margin-bottom:16px}
+.tl-item::before{content:'';position:absolute;left:-20px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.tl-time{font-family:'Space Mono',monospace;font-size:9px;color:var(--accent2);margin-bottom:2px;text-transform:uppercase;letter-spacing:.05em}
+.tl-title{font-weight:700;color:#fff;font-size:.9rem;margin-bottom:2px}
+.tl-text{font-size:.85rem;color:var(--text2);line-height:1.6}
+.steps{margin:20px 0;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.step{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border);background:var(--card);transition:background .15s}
+.step:last-child{border-bottom:none}
+.step:hover{background:var(--bg3)}
+.step-n{font-family:'Space Mono',monospace;font-size:9px;color:var(--accent2);flex-shrink:0;width:56px;padding-top:3px;text-transform:uppercase}
+.step-body{flex:1;min-width:0}
+.step-t{font-weight:700;color:#fff;font-size:.88rem;margin-bottom:3px}
+.step-d{font-size:.82rem;color:var(--text2);line-height:1.6}
+.legend{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px;margin:20px 0}
+.legend-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.legend-icon{width:28px;height:28px;background:rgba(212,169,78,.1);border:1px solid rgba(212,169,78,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px}
+.legend-title{font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:700;color:#fff}
+.legend p{font-size:.85rem;color:var(--text2);margin-bottom:8px;line-height:1.6}
+.legend p:last-child{margin:0}
+.slabel{font-family:'Space Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.15em;color:var(--accent2);margin:28px 0 10px;display:flex;align-items:center;gap:8px}
+.slabel::after{content:'';flex:1;height:1px;background:rgba(178,34,34,.2)}
+.img-links{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.img-link{display:inline-flex;align-items:center;gap:4px;font-family:'Space Mono',monospace;font-size:9px;color:var(--jade);text-decoration:none;border:1px solid rgba(46,139,87,.2);border-radius:5px;padding:3px 8px;background:rgba(46,139,87,.04);transition:all .2s}
+.img-link:hover{background:rgba(46,139,87,.12)}
+.img-link::before{content:'↗'}
+.epilog{padding:60px 20px;max-width:680px;margin:0 auto;text-align:center;background:radial-gradient(ellipse at center,rgba(178,34,34,.06),transparent 70%)}
+.epilog h2{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--accent2);margin-bottom:16px}
+.epilog p{color:var(--text2);font-style:italic;max-width:500px;margin:0 auto 12px}
+.epilog blockquote{border-left:2px solid var(--gold);padding-left:16px;margin:20px auto;max-width:480px;text-align:left}
+.epilog blockquote p{color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.05rem}
+.epilog blockquote span{font-size:.82rem;color:var(--text3)}
+.progress{position:fixed;top:0;left:0;height:2px;background:var(--accent2);z-index:300;transition:width .1s;width:0}
+@media(max-width:600px){body{font-size:15px}.hero{padding:90px 18px 50px;min-height:70vh}.hero h1{font-size:clamp(1.8rem,6vw,2.5rem)}.hero-stats{grid-template-columns:repeat(2,1fr)}.chapter{padding:40px 16px 36px}.ch-title{font-size:1.5rem}.step{flex-direction:column;gap:4px}.step-n{width:auto}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<button class="graph-toggle" id="graphToggle" aria-label="Навигация">⬡</button>
+<nav class="graph-nav" id="graphNav"><div class="graph-scroll" id="graphScroll"><div class="graph-tree">
+<div class="graph-era"><div class="era-label">Истоки</div><div class="era-nodes"><div class="era-line"></div>
+<a class="graph-node" href="#ch1" data-ch="ch1"><div class="node-dot">01</div><div class="node-label">Донг Шон</div></a>
+<a class="graph-node" href="#ch2" data-ch="ch2"><div class="node-dot">02</div><div class="node-label">Китай</div></a>
+</div></div><div class="era-sep">→</div>
+<div class="graph-era"><div class="era-label">Независимость</div><div class="era-nodes"><div class="era-line"></div>
+<a class="graph-node" href="#ch3" data-ch="ch3"><div class="node-dot">03</div><div class="node-label">938</div></a>
+<a class="graph-node" href="#ch4" data-ch="ch4"><div class="node-dot">04</div><div class="node-label">Золотой</div></a>
+<a class="graph-node" href="#ch5" data-ch="ch5"><div class="node-dot">05</div><div class="node-label">Юг</div></a>
+</div></div><div class="era-sep">→</div>
+<div class="graph-era"><div class="era-label">Раскол</div><div class="era-nodes"><div class="era-line"></div>
+<a class="graph-node" href="#ch6" data-ch="ch6"><div class="node-dot">06</div><div class="node-label">Чини</div></a>
+<a class="graph-node" href="#ch7" data-ch="ch7"><div class="node-dot">07</div><div class="node-label">Тэйшон</div></a>
+<a class="graph-node" href="#ch8" data-ch="ch8"><div class="node-dot">08</div><div class="node-label">Нгуен</div></a>
+</div></div><div class="era-sep">→</div>
+<div class="graph-era"><div class="era-label">Колония</div><div class="era-nodes"><div class="era-line"></div>
+<a class="graph-node" href="#ch9" data-ch="ch9"><div class="node-dot">09</div><div class="node-label">Франция</div></a>
+<a class="graph-node" href="#ch10" data-ch="ch10"><div class="node-dot">10</div><div class="node-label">Хо Ши Мин</div></a>
+</div></div><div class="era-sep">→</div>
+<div class="graph-era"><div class="era-label">Войны</div><div class="era-nodes"><div class="era-line"></div>
+<a class="graph-node" href="#ch11" data-ch="ch11"><div class="node-dot">11</div><div class="node-label">Франция</div></a>
+<a class="graph-node" href="#ch12" data-ch="ch12"><div class="node-dot">12</div><div class="node-label">США</div></a>
+<a class="graph-node" href="#ch13" data-ch="ch13"><div class="node-dot">13</div><div class="node-label">1975</div></a>
+</div></div><div class="era-sep">→</div>
+<div class="graph-era"><div class="era-label">Подъём</div><div class="era-nodes"><div class="era-line"></div>
+<a class="graph-node" href="#ch14" data-ch="ch14"><div class="node-dot">14</div><div class="node-label">Дой Мой</div></a>
+<a class="graph-node" href="#ch15" data-ch="ch15"><div class="node-dot">15</div><div class="node-label">Сегодня</div></a>
+</div></div>
+</div></div></nav>
+
+<section class="hero" id="top">
+<div class="hero-tag">4 000 лет в 15 главах</div>
+<h1>История <em>Вьетнама</em></h1>
+<p class="hero-sub">От бронзовых барабанов Донг Шон до мировой фабрики смартфонов. Тысяча лет под Китаем, сто лет под Францией, тридцать лет войн — и стремительный подъём.</p>
+<div class="hero-stats">
+<div class="hs"><div class="hs-n">4 000</div><div class="hs-l">лет цивилизации</div></div>
+<div class="hs"><div class="hs-n">1 000</div><div class="hs-l">лет под Китаем</div></div>
+<div class="hs"><div class="hs-n">97 млн</div><div class="hs-l">население</div></div>
+<div class="hs"><div class="hs-n">7%</div><div class="hs-l">рост ВВП/год</div></div>
+</div>
+<div class="hero-scroll">↓ листайте</div>
+</section>
+
+<!-- ═══ ГЛАВА 1 ═══ -->
+<section class="chapter" id="ch1">
+<div class="ch-head">
+<div class="ch-age">~2000 до н.э. — III век до н.э.</div>
+<div class="ch-title">Дети дракона: Донг Шон и первые государства</div>
+<div class="ch-viet">Văn Lang (ван ланг) — «Страна татуированных людей»</div>
+</div>
+
+<p class="lead">Всё началось в дельте Красной реки. Около 2000 года до нашей эры на севере современного Вьетнама сложилась культура Фунг Нгуен — одна из древнейших в Юго-Восточной Азии. К 1000 году до н.э. она переросла в цивилизацию Донг Шон — бронзовый век, отмеченный искусством литья металла, заливным рисоводством и строительством ирригационных систем.</p>
+
+<div class="aside aside-gold">
+<span class="aside-tag">Бронзовые барабаны Донг Шон</span>
+<p>Бронзовые барабаны — визитная карточка культуры Донг Шон. Огромные, богато украшенные литые котлы высотой до метра. На их поверхности — воины в лодках, музыканты, олени, птицы, сцены обработки риса. Барабаны использовались для призыва на войну, оплакивания мёртвых и праздничных пиров. Их находят по всей Юго-Восточной Азии — от Малайзии до Бали.</p>
+</div>
+
+<p>По легенде, первым государством вьетнамцев было <span class="vn">Văn Lang</span> — «Страна татуированных людей», управлявшаяся 18 поколениями королей <span class="vn">Hùng Vương (Хунг Выонг)</span>. Их рисовые поля назывались Лак, и <span class="vn">Lạc (ла́к)</span> — древнейшее записанное имя вьетнамского народа.</p>
+
+<div class="legend">
+<div class="legend-head"><div class="legend-icon">★</div><div class="legend-title">Лак Лонг Куан и Эу Ко — миф о сотне яиц</div></div>
+<p>Дракон-Повелитель морей <span class="vn">Lạc Long Quân</span> женился на горной фее <span class="vn">Âu Cơ</span>. Она снесла мешок со ста яйцами, из которых вылупились сто сыновей. 50 ушли с отцом к морю (предки равнинных народов), 50 — с матерью в горы (предки горцев). Старший сын стал первым королём Хунг Выонгом.</p>
+<p>Именно поэтому вьетнамцы называют себя <span class="vn">con Rồng cháu Tiên</span> — «дети дракона, внуки феи», а слово «соотечественник» — <span class="vn">đồng bào (до́нг ба́о)</span> — буквально значит «из одного чрева».</p>
+</div>
+
+<p>В 258 году до н.э. вождь Тхук Фан завоевал Ван Ланг и создал государство <span class="vn">Âu Lạc (Эу Лак)</span> со столицей <span class="vn">Cổ Loa (Ко Лоа)</span> — крепостью в форме спиральной раковины. Он был последним независимым правителем — прежде чем пришёл Китай.</p>
+
+<div class="fact">
+<div class="fact-icon">🥁</div>
+<p><strong>День Хунг Выонга</strong> — 10-й день 3-го лунного месяца — государственный выходной. Вьетнамцы поминают легендарных королей-основателей у храма на горе Нгиа Линь в провинции Фу Тхо. Это единственный праздник, посвящённый мифическим правителям.</p>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=Dong+Son+bronze+drum+Vietnam+ancient+artifact&tbm=isch" target="_blank">Барабаны Донг Шон</a>
+<a class="img-link" href="https://www.google.com/search?q=Co+Loa+citadel+ancient+Vietnam+spiral+fortress&tbm=isch" target="_blank">Крепость Ко Лоа</a>
+<a class="img-link" href="https://www.google.com/search?q=Hung+Kings+Temple+Phu+Tho+Vietnam&tbm=isch" target="_blank">Храм королей Хунг</a>
+</div>
+</section>
+
+<!-- ═══ ГЛАВА 2 ═══ -->
+<section class="chapter" id="ch2">
+<div class="ch-head">
+<div class="ch-age">111 до н.э. — 938 н.э.</div>
+<div class="ch-title">Тысяча лет под Китаем</div>
+<div class="ch-viet">Bắc thuộc (ба́к тхуо́к) — «северная зависимость»</div>
+</div>
+
+<p class="lead">В 111 году до нашей эры армия китайской династии Хань завоевала территорию Вьетнама и разделила её на провинции. Началась тысячелетняя эпоха, которую вьетнамцы называют <span class="vn">Bắc thuộc</span> — «северная зависимость». Китайцы принесли конфуцианство, буддизм, иероглифы и административную систему. Но вьетнамцы никогда не смирились.</p>
+
+<div class="tl">
+<div class="tl-item"><div class="tl-time">40 н.э. — Сёстры Чынг</div><div class="tl-text">Первое великое восстание. <span class="vn">Hai Bà Trưng</span> — две сестры, дочери лакского вождя, подняли мятеж после убийства мужа старшей. Отвоевали 65 городов, включая территорию современного Гуанси. Правили 3 года, пока Китай не прислал армию. Предпочли смерть плену — по преданию, утопились в реке. Национальные героини.</div></div>
+<div class="tl-item"><div class="tl-time">248 н.э. — Госпожа Чьеу</div><div class="tl-text"><span class="vn">Bà Triệu (Ба Чьеу)</span> — «вьетнамская Жанна д'Арк». В 19 лет собрала армию из тысячи человек. Воевала верхом на боевом слоне. Когда спросили, почему не выйдет замуж, ответила: «Я хочу оседлать бурю, убить китов в море, очистить границы — зачем мне склоняться перед мужчиной?» Погибла в 23 года.</div></div>
+<div class="tl-item"><div class="tl-time">544 — Ли Бон</div><div class="tl-text">Основал недолговечное государство <span class="vn">Vạn Xuân</span> — «Десять тысяч вёсен». Продержался 60 лет, пока Китай не восстановил контроль.</div></div>
+<div class="tl-item"><div class="tl-time">VI–IX вв.</div><div class="tl-text">Вьетнамцы впитывали китайскую культуру, но сохраняли собственную идентичность. Развивался буддизм — но вьетнамский буддизм смешался с культом предков и народными верованиями. Создавалась письменность <span class="vn">chữ Nôm</span> — адаптация китайских иероглифов для вьетнамского языка.</div></div>
+</div>
+
+<div class="aside">
+<span class="aside-tag">Что Китай дал Вьетнаму</span>
+<p>Конфуцианство как основа государственного управления. Экзаменационную систему для чиновников. Иероглифическое письмо. Технологии ирригации. Буддизм (через Китай из Индии). Палочки для еды. Чай. — Но <strong>не покорность</strong>. За тысячу лет вьетнамцы восставали десятки раз.</p>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=Trung+Sisters+Vietnam+painting+statue+Hai+Ba+Trung&tbm=isch" target="_blank">Сёстры Чынг</a>
+<a class="img-link" href="https://www.google.com/search?q=Ba+Trieu+Lady+Trieu+Vietnam+warrior+elephant&tbm=isch" target="_blank">Госпожа Чьеу</a>
+</div>
+</section>
+
+<!-- ═══ ГЛАВА 3 ═══ -->
+<section class="chapter" id="ch3">
+<div class="ch-head">
+<div class="ch-age">938 год</div>
+<div class="ch-title">Битва на реке Батьданг: конец тысячелетия</div>
+<div class="ch-viet">Ngô Quyền (нго куйе́н) — человек, который сломал Китай</div>
+</div>
+
+<p class="lead">В 938 году полководец <span class="vn">Ngô Quyền (Нго Куйен)</span> вбил в дно реки Батьданг тысячи железных кольев с заострёнными концами. Когда китайский флот вошёл в реку при приливе, колья были скрыты водой. При отливе корабли оказались нанизаны на колья, и вьетнамская армия уничтожила их. Китайский флот был разгромлен. Тысяча лет зависимости закончилась.</p>
+
+<p>Эта победа открыла новую эру — эру независимого вьетнамского государства. За ней последовали короткие династии <span class="vn">Ngô (938–965)</span>, <span class="vn">Đinh (969–979)</span> и <span class="vn">Tiền Lê (980–1009)</span>, которые заложили основу централизованного государства.</p>
+
+<div class="fact">
+<div class="fact-icon">⚔</div>
+<p><strong>Трюк с кольями на Батьданге</strong> был настолько эффективен, что его повторили ещё раз — в 1288 году, когда полководец Чан Хынг Дао разгромил флот монголов тем же способом на той же реке. Вьетнамцы учатся на своих победах.</p>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=Bach+Dang+river+battle+938+Vietnam+stakes&tbm=isch" target="_blank">Битва на Батьданге</a>
+<a class="img-link" href="https://www.google.com/search?q=Ngo+Quyen+Vietnam+national+hero+statue&tbm=isch" target="_blank">Нго Куйен</a>
+</div>
+</section>
+
+<!-- ═══ ГЛАВА 4 ═══ -->
+<section class="chapter" id="ch4">
+<div class="ch-head">
+<div class="ch-age">1009–1400</div>
+<div class="ch-title">Золотой век: Ли, Чан и монголы</div>
+<div class="ch-viet">Đại Việt (да́й вие́т) — «Великий Вьет»</div>
+</div>
+
+<p class="lead">В 1010 году император <span class="vn">Lý Thái Tổ (Ли Тхай То)</span> перенёс столицу в <span class="vn">Thăng Long (Тханг Лонг)</span> — «Взлетающий дракон». Это будущий Ханой. Начался золотой век вьетнамской цивилизации — четыреста лет расцвета культуры, буддизма, образования и военной мощи.</p>
+
+<div class="tl">
+<div class="tl-item"><div class="tl-time">1010 — Столица Тханг Лонг</div><div class="tl-text">Ли Тхай То увидел золотого дракона, взлетающего из реки — и назвал столицу «Взлетающий дракон». Так родился Ханой.</div></div>
+<div class="tl-item"><div class="tl-time">1070 — Ван Мьеу</div><div class="tl-text">Основан <span class="vn">Văn Miếu (Ван Мьеу)</span> — Храм литературы, первый университет Вьетнама. Конфуцианское образование стало фундаментом государственного управления.</div></div>
+<div class="tl-item"><div class="tl-time">1225 — Династия Чан</div><div class="tl-text">Чаны сменили Ли и столкнулись с величайшим испытанием — монголами.</div></div>
+<div class="tl-item"><div class="tl-time">1258, 1285, 1288 — Три монгольских вторжения</div><div class="tl-text">Монгольская империя Хубилай-хана трижды вторгалась в Дай Вьет. Трижды была разбита. Полководец <span class="vn">Trần Hưng Đạo (Чан Хынг Дао)</span> стал национальным героем. В 1288 году он повторил трюк Нго Куйена — колья на реке Батьданг уничтожили монгольский флот. Вьетнам — одна из немногих стран, отбивших монголов.</div></div>
+</div>
+
+<div class="aside aside-gold">
+<span class="aside-tag">Что создали Ли и Чан</span>
+<p>Первый университет (1070). Дамба Красной реки — крупнейший ирригационный проект Азии. Письменность <span class="vn">chữ Nôm</span> — «вьетнамизация» китайских иероглифов. Водяные кукольные театры. Буддизм как государственная религия. Кодекс законов. Полная летопись <span class="vn">Đại Việt sử ký toàn thư</span>. Этот период называют «Цивилизованным веком Дай Вьета».</p>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=Van+Mieu+Temple+Literature+Hanoi+Vietnam&tbm=isch" target="_blank">Храм литературы</a>
+<a class="img-link" href="https://www.google.com/search?q=Tran+Hung+Dao+statue+Vietnam+hero&tbm=isch" target="_blank">Чан Хынг Дао</a>
+<a class="img-link" href="https://www.google.com/search?q=water+puppet+theatre+Vietnam+traditional&tbm=isch" target="_blank">Водяные куклы</a>
+</div>
+</section>
+
+<!-- ═══ ГЛАВА 5 ═══ -->
+<section class="chapter" id="ch5">
+<div class="ch-head">
+<div class="ch-age">1400–1527</div>
+<div class="ch-title">Ле Лой и марш на юг</div>
+<div class="ch-viet">Nam tiến (нам тие́н) — «движение на юг»</div>
+</div>
+
+<p class="lead">В 1407 году Китай (династия Мин) вновь оккупировал Вьетнам. Но через 20 лет партизанский лидер <span class="vn">Lê Lợi (Ле Лой)</span> поднял восстание и в 1428 году изгнал оккупантов. Он основал династию <span class="vn">Hậu Lê (Хау Ле)</span> — Позднюю Ле, правившую формально до 1789 года.</p>
+
+<p>При Ле началась эпоха <span class="vn">Nam tiến (Нам тие́н)</span> — «движения на юг». Веками вьетнамцы расширяли территорию, поглощая государство Тямпа (Чампа) и южные земли Камбоджи. К XVIII веку Вьетнам вытянулся в форму буквы S — от китайской границы до дельты Меконга.</p>
+
+<div class="aside">
+<span class="aside-tag">Кодекс Хонг Дык</span>
+<p>При императоре Ле Тхань Тонге (правил 1460–1497) был создан <span class="vn">Luật Hồng Đức</span> — один из самых прогрессивных сводов законов в средневековой Азии. Он защищал права женщин на наследство и развод, регулировал налоги и наказания. По нему Вьетнам жил три столетия.</p>
+</div>
+
+<div class="legend">
+<div class="legend-head"><div class="legend-icon">★</div><div class="legend-title">Легенда о мече в озере</div></div>
+<p>По преданию, золотая черепаха из озера <span class="vn">Hồ Hoàn Kiếm (Хо Хоан Кием)</span> в центре Ханоя дала Ле Лою волшебный меч для победы над Китаем. После победы черепаха забрала меч обратно. Озеро называется «Озеро возвращённого меча» — оно в самом центре Ханоя, и вьетнамцы до сих пор рассказывают эту историю как живую.</p>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=Hoan+Kiem+lake+turtle+tower+Hanoi+night&tbm=isch" target="_blank">Озеро Хоан Кием</a>
+<a class="img-link" href="https://www.google.com/search?q=Champa+ruins+My+Son+Vietnam+Hindu+temple&tbm=isch" target="_blank">Руины Тямпы — Мишон</a>
+</div>
+</section>
+
+<!-- ═══ ГЛАВА 6 ═══ -->
+<section class="chapter" id="ch6">
+<div class="ch-head">
+<div class="ch-age">XVI–XVIII века</div>
+<div class="ch-title">Раскол: Чини и Нгуены</div>
+<div class="ch-viet">Trịnh–Nguyễn phân tranh — когда страна разделилась надвое</div>
+</div>
+
+<p class="lead">С XVI века вьетнамское государство фактически раскололось. На севере правили клановые военачальники <span class="vn">Trịnh (Чинь)</span>, на юге — <span class="vn">Nguyễn (Нгуен)</span>. Императоры Ле оставались формальными правителями, но реальная власть принадлежала двум враждующим кланам. Это разделение продолжалось более 200 лет и заложило культурный раскол между Севером и Югом, который ощущается до сих пор.</p>
+
+<p>Именно в этот период на вьетнамских берегах появились первые европейцы. Португальские и голландские торговцы привозили огнестрельное оружие. Французские и итальянские миссионеры — христианство. Священник <strong>Александр де Род</strong> в XVII веке создал <span class="vn">quốc ngữ (куо́к ны)</span> — латинизированную письменность для вьетнамского языка. Она заменит иероглифы только в XX веке, но её изобретение — поворотный момент.</p>
+
+<div class="fact">
+<div class="fact-icon">✍</div>
+<p><strong>Quốc ngữ</strong> — латинский алфавит с тональными знаками — был создан миссионерами для облегчения проповеди. Сегодня это официальная письменность Вьетнама. Ирония: инструмент колонизации стал инструментом массовой грамотности и национальной гордости.</p>
+</div>
+</section>
+
+<!-- ═══ ГЛАВА 7 ═══ -->
+<section class="chapter" id="ch7">
+<div class="ch-head">
+<div class="ch-age">1771–1802</div>
+<div class="ch-title">Восстание Тэйшон: крестьяне против всех</div>
+<div class="ch-viet">Nhà Tây Sơn — когда три брата перевернули Вьетнам</div>
+</div>
+
+<p class="lead">В 1771 году три брата из деревни Тэйшон — <span class="vn">Nguyễn Nhạc, Nguyễn Huệ</span> и <span class="vn">Nguyễn Lữ</span> — подняли крестьянское восстание. За 15 лет они уничтожили обе династии — и северных Чиней, и южных Нгуенов, — объединили страну и отразили китайское вторжение. Нгуен Хюэ провозгласил себя императором <span class="vn">Quang Trung (Куанг Чунг)</span>.</p>
+
+<p>Куанг Чунг — военный гений. В 1789 году он совершил молниеносный марш из центрального Вьетнама к Ханою, преодолев 600 км за 40 дней, и разгромил 200-тысячную китайскую армию в пятидневном сражении во время Тета. Но в 1792 году он умер в 40 лет — и его династия не пережила его.</p>
+
+<div class="fact">
+<div class="fact-icon">⚡</div>
+<p><strong>Новогодняя битва 1789 года.</strong> Куанг Чунг атаковал китайцев в первый день Тета — когда те праздновали. Пятидневное сражение закончилось полным разгромом. Это единственный случай в истории, когда Тетское наступление увенчалось абсолютной победой (в отличие от 1968-го).</p>
+</div>
+</section>
+
+<!-- ═══ ГЛАВА 8 ═══ -->
+<section class="chapter" id="ch8">
+<div class="ch-head">
+<div class="ch-age">1802–1858</div>
+<div class="ch-title">Династия Нгуен: последние императоры</div>
+<div class="ch-viet">Nhà Nguyễn — Хюэ как столица единого Вьетнама</div>
+</div>
+
+<p class="lead">Нгуен Ань — потомок южных Нгуенов, бежавший от Тэйшонов, — вернулся с французской военной помощью и в 1802 году объединил Вьетнам. Он стал императором <span class="vn">Gia Long (Зя Лонг)</span> и перенёс столицу в <span class="vn">Huế (Хюэ)</span>. Впервые страна получила название <span class="vn">Việt Nam</span>.</p>
+
+<p>Нгуены построили Запретный город в Хюэ по образцу пекинского, ввели конфуцианскую бюрократию по китайской модели и начали преследовать христиан. Это дало Франции повод для вмешательства. В 1858 году французские корабли обстреляли Дананг. Началась колонизация.</p>
+
+<div class="stats">
+<div class="stat"><div class="stat-n">13</div><div class="stat-l">императоров Нгуен (1802–1945)</div></div>
+<div class="stat"><div class="stat-n">1802</div><div class="stat-l">объединение страны</div></div>
+<div class="stat"><div class="stat-n">1858</div><div class="stat-l">французское вторжение</div></div>
+<div class="stat"><div class="stat-n">1945</div><div class="stat-l">отречение Бао Дая</div></div>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=Hue+Imperial+City+Forbidden+Purple+Citadel&tbm=isch" target="_blank">Цитадель Хюэ</a>
+<a class="img-link" href="https://www.google.com/search?q=Nguyen+dynasty+Hue+royal+tomb+Vietnam&tbm=isch" target="_blank">Гробницы Нгуенов</a>
+</div>
+</section>
+
+<!-- ═══ ГЛАВА 9 ═══ -->
+<section class="chapter" id="ch9">
+<div class="ch-head">
+<div class="ch-age">1858–1945</div>
+<div class="ch-title">Французский Индокитай: 80 лет колонии</div>
+<div class="ch-viet">Đông Dương thuộc Pháp — каучук, рис и сопротивление</div>
+</div>
+
+<p class="lead">Франция захватывала Вьетнам постепенно: юг (Кохинхина) стал колонией в 1862 году, центр и север — протекторатами к 1884-му. Вьетнам, Камбоджа и Лаос образовали Французский Индокитай со столицей в Ханое. Императоры Нгуен остались марионетками.</p>
+
+<div class="steps">
+<div class="step"><div class="step-n">эксплуатация</div><div class="step-body"><div class="step-t">Каучук, рис, уголь — для Франции</div><div class="step-d">Плантации каучука в южном Вьетнаме работали на принудительном труде. Условия были настолько чудовищны, что каучуковые плантации называли «белыми кладбищами». Рис экспортировался, пока вьетнамские крестьяне голодали. Голод 1945 года унёс жизни 1–2 миллионов человек.</div></div></div>
+<div class="step"><div class="step-n">quốc ngữ</div><div class="step-body"><div class="step-t">Латинская письменность стала официальной</div><div class="step-d">Французы сделали quốc ngữ официальным шрифтом — для удобства управления. Побочный эффект: грамотность резко выросла. Вьетнамцы получили инструмент, который позже используют для антиколониальной агитации.</div></div></div>
+<div class="step"><div class="step-n">сопротивление</div><div class="step-body"><div class="step-t">Восстания и новые лидеры</div><div class="step-d">Движения <span class="vn">Cần Vương (Кан Выонг)</span> и <span class="vn">Văn Thân (Ван Тхан)</span> — вооружённое сопротивление. Фан Бой Тяу и Фан Тю Чинь — первые модернисты, искавшие новые пути к независимости. К 1920-м появилось поколение, которое хотело свободы — но не возврата к феодализму.</div></div></div>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=French+Indochina+Hanoi+colonial+opera+house&tbm=isch" target="_blank">Колониальный Ханой</a>
+<a class="img-link" href="https://www.google.com/search?q=rubber+plantation+Vietnam+French+colonial+workers&tbm=isch" target="_blank">Каучуковые плантации</a>
+</div>
+</section>
+
+<!-- ═══ ГЛАВА 10 ═══ -->
+<section class="chapter" id="ch10">
+<div class="ch-head">
+<div class="ch-age">1890–1945</div>
+<div class="ch-title">Хо Ши Мин: путь к независимости</div>
+<div class="ch-viet">Bác Hồ (ба́к хо) — «Дядюшка Хо»</div>
+</div>
+
+<p class="lead">Нгуен Шинь Кунг родился в 1890 году в провинции Нгеан. В 21 год уехал из Вьетнама — и 30 лет скитался по миру: Франция, Англия, США, СССР, Китай. Работал поваром, фотографом, журналистом. Выучил французский, английский, русский, китайский. Стал коммунистом. И вернулся как <span class="vn">Hồ Chí Minh (Хо Ши Мин)</span> — «Несущий свет».</p>
+
+<div class="tl">
+<div class="tl-item"><div class="tl-time">1919 — Версаль</div><div class="tl-text">Молодой Нгуен Ай Куок (будущий Хо Ши Мин) пытался подать петицию о правах вьетнамцев на Версальской мирной конференции. Его проигнорировали. Это определило его путь.</div></div>
+<div class="tl-item"><div class="tl-time">1930 — Коммунистическая партия</div><div class="tl-text">Хо Ши Мин основал Коммунистическую партию Индокитая. Цель — независимость через революцию.</div></div>
+<div class="tl-item"><div class="tl-time">1941 — Вьетминь</div><div class="tl-text">Вернулся во Вьетнам после 30 лет отсутствия. Создал <span class="vn">Việt Minh</span> — Лигу за независимость Вьетнама. Организовал партизанскую борьбу в горах.</div></div>
+<div class="tl-item"><div class="tl-time">2 сентября 1945</div><div class="tl-text">На площади Бадинь в Ханое Хо Ши Мин провозгласил независимость. Его речь начиналась словами из Декларации независимости США: «Все люди созданы равными». Последний император Бао Дай отрёкся. Родилась Демократическая Республика Вьетнам.</div></div>
+</div>
+
+<div class="quote">
+<div class="quote-text">Все люди созданы равными. Создатель наделил их неотъемлемыми правами, среди которых — право на жизнь, свободу и стремление к счастью.</div>
+<div class="quote-src">Хо Ши Мин, Декларация независимости Вьетнама, 2 сентября 1945</div>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=Ho+Chi+Minh+independence+declaration+1945+Ba+Dinh&tbm=isch" target="_blank">Провозглашение независимости</a>
+<a class="img-link" href="https://www.google.com/search?q=Ho+Chi+Minh+mausoleum+Hanoi&tbm=isch" target="_blank">Мавзолей Хо Ши Мина</a>
+</div>
+</section>
+
+<!-- ═══ ГЛАВА 11 ═══ -->
+<section class="chapter" id="ch11">
+<div class="ch-head">
+<div class="ch-age">1946–1954</div>
+<div class="ch-title">Первая Индокитайская война: Дьенбьенфу</div>
+<div class="ch-viet">Điện Biên Phủ (дие́н биэ́н фу) — могила французского колониализма</div>
+</div>
+
+<p class="lead">Франция не признала независимость. В декабре 1946 года началась Первая Индокитайская война. Восемь лет партизанской борьбы в джунглях, горах и рисовых полях. Генерал <span class="vn">Võ Nguyên Giáp (Во Нгуен Зяп)</span> — математик, ставший полководцем, — создал армию из крестьян и одержал победу, изменившую мир.</p>
+
+<p>В 1954 году французы укрепились в долине Дьенбьенфу, уверенные, что вьетнамцы не смогут доставить тяжёлую артиллерию через горы. Зяп доказал обратное: тысячи носильщиков и велосипедов протащили пушки по горным тропам. 56 дней осады. 7 мая 1954 года — капитуляция. Конец французского колониализма в Азии.</p>
+
+<div class="aside">
+<span class="aside-tag">Женевские соглашения 1954</span>
+<p>Вьетнам разделён по 17-й параллели на два государства: коммунистический Север (ДРВ) и прозападный Юг (Республика Вьетнам). Предполагались общенациональные выборы в 1956 году. Они так и не состоялись.</p>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=Dien+Bien+Phu+battle+1954+Vietnam+France&tbm=isch" target="_blank">Дьенбьенфу</a>
+<a class="img-link" href="https://www.google.com/search?q=Vo+Nguyen+Giap+general+Vietnam&tbm=isch" target="_blank">Генерал Зяп</a>
+</div>
+</section>
+
+<!-- ═══ ГЛАВА 12 ═══ -->
+<section class="chapter" id="ch12">
+<div class="ch-head">
+<div class="ch-age">1955–1975</div>
+<div class="ch-title">Вьетнамская война: 20 лет огня</div>
+<div class="ch-viet">Chiến tranh chống Mỹ (чие́н чань чо́нг мы) — «Война сопротивления американцам»</div>
+</div>
+
+<p class="lead">Для американцев — «Вьетнамская война». Для вьетнамцев — <span class="vn">chiến tranh chống Mỹ</span>, «Война сопротивления американцам». Двадцать лет, 3 миллиона погибших вьетнамцев, 58 000 погибших американцев, 7 миллионов тонн бомб — вдвое больше, чем все стороны сбросили во Второй мировой.</p>
+
+<div class="steps">
+<div class="step"><div class="step-n">1964</div><div class="step-body"><div class="step-t">Тонкинский инцидент</div><div class="step-d">Предлог для прямого вмешательства США. Конгресс дал президенту Джонсону полномочия на военные действия. Начались бомбардировки Севера.</div></div></div>
+<div class="step"><div class="step-n">1965</div><div class="step-body"><div class="step-t">Первые наземные войска</div><div class="step-d">Морские пехотинцы высадились в Дананге. К 1969 году во Вьетнаме находилось 543 000 американских военных.</div></div></div>
+<div class="step"><div class="step-n">1968</div><div class="step-body"><div class="step-t">Тетское наступление</div><div class="step-d">85 000 бойцов Вьетконга и северовьетнамской армии одновременно атаковали 36 провинциальных столиц, включая Сайгон и Хюэ. Военное поражение — но политическая победа: американское общество повернулось против войны.</div></div></div>
+<div class="step"><div class="step-n">1969</div><div class="step-body"><div class="step-t">Смерть Хо Ши Мина</div><div class="step-d">2 сентября — Хо Ши Мин умер, не дожив до объединения страны. Его тело забальзамировали (вопреки его воле) и поместили в мавзолей на площади Бадинь.</div></div></div>
+<div class="step"><div class="step-n">1973</div><div class="step-body"><div class="step-t">Парижское соглашение</div><div class="step-d">США и Северный Вьетнам подписали мирное соглашение. Американские войска ушли. Война продолжилась — уже без американцев.</div></div></div>
+</div>
+
+<div class="fact">
+<div class="fact-icon">☠</div>
+<p><strong>Agent Orange.</strong> США распылили 80 миллионов литров гербицидов (включая Agent Orange с диоксином) над 10% территории Южного Вьетнама. Последствия — рак, врождённые дефекты — ощущаются до сих пор, через три поколения. Около 3 миллионов вьетнамцев стали жертвами.</p>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=Vietnam+War+iconic+photos+historical&tbm=isch" target="_blank">Фотографии войны</a>
+<a class="img-link" href="https://www.google.com/search?q=Cu+Chi+tunnels+Vietnam+War+underground&tbm=isch" target="_blank">Тоннели Кути</a>
+</div>
+</section>
+
+<!-- ═══ ГЛАВА 13 ═══ -->
+<section class="chapter" id="ch13">
+<div class="ch-head">
+<div class="ch-age">30 апреля 1975 — 1986</div>
+<div class="ch-title">Объединение и изоляция</div>
+<div class="ch-viet">Giải phóng miền Nam (за́й фо́нг миэ́н нам) — «Освобождение Юга»</div>
+</div>
+
+<p class="lead">30 апреля 1975 года танк Т-54 с номером 843 протаранил ворота Дворца Независимости в Сайгоне. Война закончилась. Вьетнам объединился — но мир не наступил.</p>
+
+<div class="steps">
+<div class="step"><div class="step-n">1975</div><div class="step-body"><div class="step-t">Падение Сайгона</div><div class="step-d">Вертолёты эвакуировали последних американцев с крыши посольства. Сайгон переименован в Хошимин. Сотни тысяч южновьетнамцев бежали на лодках — «boat people».</div></div></div>
+<div class="step"><div class="step-n">1976–85</div><div class="step-body"><div class="step-t">Лагеря перевоспитания и экономический кризис</div><div class="step-d">Победители отправили около 300 000 южновьетнамских чиновников и военных в лагеря «перевоспитания». Коллективизация сельского хозяйства привела к дефициту продовольствия. Экономика рухнула. Инфляция достигала 700% в год.</div></div></div>
+<div class="step"><div class="step-n">1978–79</div><div class="step-body"><div class="step-t">Войны с соседями</div><div class="step-d">1978 — Вьетнам вторгся в Камбоджу, сверг режим Красных кхмеров. 1979 — Китай вторгся во Вьетнам (за Камбоджу), был отбит через 27 дней. Вьетнам оказался в изоляции: санкции США, разрыв с Китаем, зависимость от СССР.</div></div></div>
+</div>
+</section>
+
+<!-- ═══ ГЛАВА 14 ═══ -->
+<section class="chapter" id="ch14">
+<div class="ch-head">
+<div class="ch-age">1986–2010-е</div>
+<div class="ch-title">Đổi Mới: от краха к подъёму</div>
+<div class="ch-viet">Đổi Mới (до́й мо́й) — «Обновление», изменившее всё</div>
+</div>
+
+<p class="lead">В 1986 году, на грани экономического коллапса, VI съезд Коммунистической партии принял программу <span class="vn">Đổi Mới</span> — радикальных экономических реформ. Частное предпринимательство стало легальным. Иностранные инвестиции — разрешены. Рынки открылись. Вьетнам начал превращаться из одной из беднейших стран мира в «азиатского тигра».</p>
+
+<div class="tl">
+<div class="tl-item"><div class="tl-time">1986 — Đổi Mới</div><div class="tl-text">Рыночные реформы при сохранении однопартийной системы. Вьетнамская модель: «социалистически ориентированная рыночная экономика».</div></div>
+<div class="tl-item"><div class="tl-time">1994 — Снятие эмбарго</div><div class="tl-text">США сняли торговое эмбарго. Начался приток иностранных инвестиций.</div></div>
+<div class="tl-item"><div class="tl-time">1995 — Дипломатия</div><div class="tl-text">Вьетнам и США установили дипломатические отношения. Вьетнам вступил в АСЕАН.</div></div>
+<div class="tl-item"><div class="tl-time">2007 — ВТО</div><div class="tl-text">Вьетнам вступил во Всемирную торговую организацию. Экспорт взорвался.</div></div>
+<div class="tl-item"><div class="tl-time">2010-е — Фабрика мира</div><div class="tl-text">Samsung производит 50% смартфонов во Вьетнаме. Intel, LG, Foxconn — здесь. Торговая война США-Китай переместила тысячи заводов во Вьетнам.</div></div>
+</div>
+
+<div class="stats">
+<div class="stat"><div class="stat-n">от 6%</div><div class="stat-l">бедность (было 58%)</div></div>
+<div class="stat"><div class="stat-n">7%</div><div class="stat-l">средний рост ВВП</div></div>
+<div class="stat"><div class="stat-n">$4 100</div><div class="stat-l">ВВП на душу (2023)</div></div>
+<div class="stat"><div class="stat-n">97 млн</div><div class="stat-l">население</div></div>
+</div>
+</section>
+
+<!-- ═══ ГЛАВА 15 ═══ -->
+<section class="chapter" id="ch15">
+<div class="ch-head">
+<div class="ch-age">2020-е</div>
+<div class="ch-title">Вьетнам сегодня: бамбук гнётся, но не ломается</div>
+<div class="ch-viet">Ngoại giao cây tre — бамбуковая дипломатия</div>
+</div>
+
+<p class="lead">Вьетнам 2020-х — страна противоречий. Однопартийная система с жёстким политическим контролем — и один из самых открытых рынков Азии. Антикоррупционные чистки, сносящие президентов и министров. 97 миллионов человек, из которых 70% моложе 35 лет. Средний возраст — 31 год. Страна, которую невозможно остановить.</p>
+
+<div class="steps">
+<div class="step"><div class="step-n">дипломатия</div><div class="step-body"><div class="step-t">Бамбуковая дипломатия</div><div class="step-d"><span class="vn">Ngoại giao cây tre</span> — корни крепко в земле, ветви гибко качаются. Вьетнам балансирует между Китаем, США, Россией и АСЕАН. Ни к одному блоку не примыкает полностью. Прагматизм, отшлифованный 4 000 годами.</div></div></div>
+<div class="step"><div class="step-n">экономика</div><div class="step-body"><div class="step-t">Новая мастерская мира</div><div class="step-d">Экспорт электроники превысил экспорт риса и кофе вместе взятых. 2-е место в мире по экспорту кофе. 1-е — по кешью. 3-е — по рису. Плюс — смартфоны, текстиль, обувь. Всё это за 30 лет.</div></div></div>
+<div class="step"><div class="step-n">вызовы</div><div class="step-body"><div class="step-t">Коррупция, экология, свобода</div><div class="step-d">Антикоррупционная кампания «đốt lò» (раскалить печь) — сотни арестов, включая президентов. Дельта Меконга тонет из-за повышения уровня моря. Свобода прессы — 178-е место из 180 стран.</div></div></div>
+<div class="step"><div class="step-n">люди</div><div class="step-body"><div class="step-t">Молодая, голодная, цифровая нация</div><div class="step-d">70% населения младше 35. 78 миллионов пользователей интернета. TikTok — вторая по времени использования соцсеть. Стартапы, IT-аутсорсинг, specialty-кофе. Поколение, не знавшее войны, строит новую страну.</div></div></div>
+</div>
+
+<div class="quote">
+<div class="quote-text">Người Việt Nam kiên cường lắm — вьетнамцы очень стойкие. Страна выживала всегда.</div>
+<div class="quote-src">Нгуен Ван Нам — обычный вьетнамец</div>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=Ho+Chi+Minh+City+skyline+modern+2024&tbm=isch" target="_blank">Современный Хошимин</a>
+<a class="img-link" href="https://www.google.com/search?q=Samsung+factory+Vietnam+Thai+Nguyen&tbm=isch" target="_blank">Samsung во Вьетнаме</a>
+<a class="img-link" href="https://www.google.com/search?q=Hanoi+Old+Quarter+street+life+modern&tbm=isch" target="_blank">Старый Ханой</a>
+</div>
+</section>
+
+<!-- ═══ ЭПИЛОГ ═══ -->
+<section class="epilog" id="epilog">
+<h2>4 000 лет — одна формула</h2>
+<p>Бронзовые барабаны. Тысяча лет под Китаем. Колья на реке Батьданг. Три монгольских нашествия. Марш на юг. Колонизация. Две войны. Объединение. Голод. Реформы. Подъём.</p>
+<p>Вьетнам — страна, которая проиграла сотни битв, но не проиграла ни одной войны. Которая впитала культуру Китая, Франции и Америки — и переварила каждую на свой лад.</p>
+<blockquote>
+<p>«Con Rồng cháu Tiên — дети дракона, внуки феи»</p>
+<span>Так вьетнамцы называют себя уже 4 000 лет</span>
+</blockquote>
+<p>97 миллионов человек. Форма буквы S. Рис, кофе, смартфоны. Бамбук гнётся, но не ломается. Это — Вьетнам.</p>
+</section>
+
+<script>
+const progress=document.getElementById('progress');
+window.addEventListener('scroll',()=>{const h=document.documentElement;progress.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%'});
+const graphToggle=document.getElementById('graphToggle'),graphNav=document.getElementById('graphNav');
+let graphVisible=true,lastScroll=0;
+graphToggle.addEventListener('click',()=>{graphVisible=!graphVisible;graphNav.classList.toggle('hidden',!graphVisible);graphToggle.textContent=graphVisible?'⬡':'⬢'});
+window.addEventListener('scroll',()=>{const st=window.scrollY;if(st>lastScroll&&st>200)graphNav.classList.add('hidden');else if(graphVisible)graphNav.classList.remove('hidden');lastScroll=st},{passive:true});
+const chapters=document.querySelectorAll('.chapter'),nodes=document.querySelectorAll('.graph-node');
+const obs=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){const id=entry.target.id;nodes.forEach(n=>{const a=n.getAttribute('data-ch')===id;n.classList.toggle('active',a);if(a)n.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})})}})},{threshold:0.2,rootMargin:'-80px 0px -60% 0px'});
+chapters.forEach(ch=>obs.observe(ch));
+nodes.forEach(node=>{node.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(node.getAttribute('href'));if(t){t.scrollIntoView({behavior:'smooth',block:'start'});if(graphVisible)graphNav.classList.remove('hidden')}})});
+</script>
+</body>
+</html>

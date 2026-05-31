@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>НЯ ЧАН — Полный гид 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Unbounded:wght@300;400;700;900&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --cream: #f5efe3;
+    --warm: #e8dcc8;
+    --rust: #c4502a;
+    --moss: #4a5c3a;
+    --sand: #d4b896;
+    --coral: #e8735a;
+    --sage: #8fa882;
+    --ochre: #c9933a;
+    --night: #0f0d09;
+    --white: #fdfaf4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Fraunces', Georgia, serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--rust);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: multiply;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 2px solid var(--rust);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.25s ease;
+    opacity: 0.5;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--night);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 6rem 4rem 5rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(196,80,42,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 10% 80%, rgba(74,92,58,0.3) 0%, transparent 50%),
+      radial-gradient(ellipse 40% 40% at 90% 90%, rgba(201,147,58,0.15) 0%, transparent 50%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(245,239,227,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,239,227,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-number {
+    position: absolute;
+    top: 3rem; right: 4rem;
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(8rem, 20vw, 18rem);
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(245,239,227,0.08);
+    line-height: 1;
+    pointer-events: none;
+    letter-spacing: -0.05em;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--coral);
+    border: 1px solid var(--coral);
+    padding: 0.4rem 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(3.5rem, 10vw, 9rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-title span {
+    display: block;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--coral);
+  }
+
+  .hero-subtitle {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    color: var(--sand);
+    margin-top: 1.5rem;
+    max-width: 500px;
+    position: relative;
+    z-index: 2;
+    font-weight: 300;
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 5rem; right: 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    z-index: 2;
+  }
+
+  .stat {
+    text-align: right;
+  }
+
+  .stat-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--coral);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,239,227,0.4);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem; left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,239,227,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 2;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(245,239,227,0.3), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 0.8; transform: scaleY(1.2); }
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 500;
+    background: rgba(26,18,8,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(196,80,42,0.3);
+    padding: 0 3rem;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  nav::-webkit-scrollbar { display: none; }
+
+  .nav-logo {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--white);
+    white-space: nowrap;
+    padding: 1.2rem 2rem 1.2rem 0;
+    border-right: 1px solid rgba(245,239,227,0.15);
+    margin-right: 0;
+    letter-spacing: -0.03em;
+  }
+
+  nav a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(245,239,227,0.5);
+    text-decoration: none;
+    padding: 1.2rem 1.5rem;
+    white-space: nowrap;
+    transition: color 0.2s;
+    border-right: 1px solid rgba(245,239,227,0.08);
+  }
+
+  nav a:hover { color: var(--coral); }
+
+  /* SECTION HEADERS */
+  .section-header {
+    padding: 6rem 4rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-number {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(5rem, 12vw, 10rem);
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(26,18,8,0.08);
+    position: absolute;
+    top: 2rem; right: 2rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rust);
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 0;
+    border-top: 1px solid rgba(26,18,8,0.15);
+  }
+
+  .card {
+    border-right: 1px solid rgba(26,18,8,0.12);
+    border-bottom: 1px solid rgba(26,18,8,0.12);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s ease;
+    cursor: none;
+  }
+
+  .card:hover {
+    background: rgba(196,80,42,0.04);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--rust);
+    transition: height 0.3s ease;
+  }
+
+  .card:hover::before { height: 100%; }
+
+  .card-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--rust);
+    opacity: 0.6;
+    margin-bottom: 1rem;
+  }
+
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .card-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .card-subtitle {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    opacity: 0.8;
+  }
+
+  .card-desc {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: rgba(26,18,8,0.75);
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .card-meta-item {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+
+  .card-meta-item .label {
+    color: var(--rust);
+    opacity: 0.7;
+    white-space: nowrap;
+    min-width: 24px;
+  }
+
+  .card-meta-item .value {
+    color: rgba(26,18,8,0.8);
+  }
+
+  .card-tip {
+    background: rgba(196,80,42,0.06);
+    border-left: 2px solid var(--coral);
+    padding: 0.75rem 1rem;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: rgba(26,18,8,0.65);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-map {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--ink);
+    border: none;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: background 0.2s;
+  }
+
+  .btn-map:hover { background: var(--rust); }
+
+  .btn-photo {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid rgba(26,18,8,0.3);
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: all 0.2s;
+  }
+
+  .btn-photo:hover { border-color: var(--rust); color: var(--rust); }
+
+  /* REVIEWS */
+  .reviews {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid rgba(26,18,8,0.1);
+    margin-top: 1.5rem;
+  }
+
+  .review {
+    padding: 0.75rem 0;
+    border-bottom: 1px dashed rgba(26,18,8,0.12);
+  }
+
+  .review:last-child { border-bottom: none; }
+
+  .review-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.3rem;
+  }
+
+  .review-author {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--rust);
+  }
+
+  .stars {
+    font-size: 0.6rem;
+    color: var(--ochre);
+    letter-spacing: 0.05em;
+  }
+
+  .review-text {
+    font-size: 0.78rem;
+    font-style: italic;
+    color: rgba(26,18,8,0.6);
+    line-height: 1.5;
+  }
+
+  /* FEATURED CARD (large) */
+  .card-featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-right: none;
+  }
+
+  .card-featured .card-content { padding: 3rem; }
+  .card-featured .card-map-side {
+    background: var(--ink);
+    position: relative;
+    min-height: 300px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-featured .card-title { font-size: 1.8rem; }
+
+  /* BIG SECTION BLOCKS */
+  .section-block {
+    border-top: 3px solid var(--ink);
+    position: relative;
+  }
+
+  .section-block.dark {
+    background: var(--night);
+    color: var(--white);
+  }
+
+  .section-block.dark .card {
+    border-color: rgba(245,239,227,0.08);
+    color: var(--white);
+  }
+
+  .section-block.dark .card:hover { background: rgba(245,239,227,0.03); }
+  .section-block.dark .card-desc { color: rgba(245,239,227,0.6); }
+  .section-block.dark .card-meta-item .value { color: rgba(245,239,227,0.75); }
+  .section-block.dark .card-tip { background: rgba(232,115,90,0.1); color: rgba(245,239,227,0.6); }
+  .section-block.dark .section-number { -webkit-text-stroke-color: rgba(245,239,227,0.06); }
+  .section-block.dark .btn-map { background: rgba(245,239,227,0.1); color: var(--white); }
+  .section-block.dark .btn-map:hover { background: var(--rust); }
+  .section-block.dark .btn-photo { border-color: rgba(245,239,227,0.2); color: var(--white); }
+  .section-block.dark .cards-grid { border-color: rgba(245,239,227,0.08); }
+  .section-block.dark .review-text { color: rgba(245,239,227,0.5); }
+
+  .section-block.moss-bg {
+    background: var(--moss);
+    color: var(--white);
+  }
+
+  .section-block.moss-bg .card { border-color: rgba(245,239,227,0.1); color: var(--white); }
+  .section-block.moss-bg .card-desc { color: rgba(245,239,227,0.7); }
+  .section-block.moss-bg .card-meta-item .value { color: rgba(245,239,227,0.8); }
+  .section-block.moss-bg .cards-grid { border-color: rgba(245,239,227,0.1); }
+  .section-block.moss-bg .section-number { -webkit-text-stroke-color: rgba(245,239,227,0.07); }
+
+  /* MAP SECTION */
+  .map-section {
+    background: var(--ink);
+    border-top: 3px solid var(--rust);
+    padding: 0;
+  }
+
+  .map-header {
+    padding: 4rem 4rem 3rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .map-header-left {}
+
+  .map-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .map-title span { color: var(--coral); }
+
+  .map-desc {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: rgba(245,239,227,0.5);
+    margin-top: 1rem;
+    font-size: 1rem;
+    font-weight: 300;
+  }
+
+  .map-container {
+    width: 100%;
+    height: 600px;
+    position: relative;
+    border-top: 1px solid rgba(245,239,227,0.08);
+  }
+
+  .map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    filter: grayscale(0.3) contrast(1.1);
+  }
+
+  /* TIPS SECTION */
+  .tips-section {
+    background: var(--rust);
+    color: var(--white);
+    padding: 6rem 4rem;
+    position: relative;
+    overflow: hidden;
+    border-top: 3px solid var(--ink);
+  }
+
+  .tips-section::before {
+    content: 'TIPS';
+    position: absolute;
+    bottom: -2rem; right: -1rem;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 14rem;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(245,239,227,0.1);
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .tips-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    margin-bottom: 4rem;
+  }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2px;
+  }
+
+  .tip-card {
+    background: rgba(245,239,227,0.08);
+    padding: 2rem;
+    position: relative;
+    border: 1px solid rgba(245,239,227,0.1);
+  }
+
+  .tip-emoji { font-size: 2rem; display: block; margin-bottom: 1rem; }
+
+  .tip-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  .tip-text {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    opacity: 0.8;
+    font-weight: 300;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--night);
+    color: rgba(245,239,227,0.3);
+    padding: 4rem;
+    border-top: 1px solid rgba(245,239,227,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-brand {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .footer-brand span { color: var(--coral); }
+
+  .footer-info {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    line-height: 2;
+    letter-spacing: 0.05em;
+    text-align: right;
+  }
+
+  /* CATEGORY BADGE */
+  .cat-badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 0;
+    margin-bottom: 0.75rem;
+  }
+
+  .cat-history { background: rgba(196,80,42,0.15); color: var(--rust); border: 1px solid rgba(196,80,42,0.3); }
+  .cat-museum { background: rgba(74,92,58,0.15); color: var(--moss); border: 1px solid rgba(74,92,58,0.3); }
+  .cat-nature { background: rgba(143,168,130,0.2); color: var(--moss); border: 1px solid rgba(143,168,130,0.4); }
+  .cat-spa { background: rgba(201,147,58,0.15); color: var(--ochre); border: 1px solid rgba(201,147,58,0.3); }
+  .cat-fun { background: rgba(232,115,90,0.15); color: var(--coral); border: 1px solid rgba(232,115,90,0.3); }
+  .cat-shop { background: rgba(26,18,8,0.08); color: var(--ink); border: 1px solid rgba(26,18,8,0.2); }
+  .cat-dark { background: rgba(245,239,227,0.08); color: rgba(245,239,227,0.8); border: 1px solid rgba(245,239,227,0.15); }
+
+  /* HORIZONTAL RULE */
+  hr.brutalist {
+    border: none;
+    border-top: 1px solid rgba(26,18,8,0.1);
+    margin: 0;
+  }
+
+  /* PRICE TAG */
+  .price-tag {
+    display: inline-block;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--rust);
+    margin-top: 0.5rem;
+  }
+
+  /* FILTER BAR */
+  .filter-bar {
+    background: var(--warm);
+    border-bottom: 1px solid rgba(26,18,8,0.12);
+    padding: 1rem 4rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 48px;
+    z-index: 400;
+  }
+
+  .filter-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(26,18,8,0.4);
+    margin-right: 0.5rem;
+  }
+
+  .filter-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid rgba(26,18,8,0.2);
+    background: transparent;
+    color: rgba(26,18,8,0.6);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--rust);
+    color: var(--white);
+    border-color: var(--rust);
+  }
+
+  /* DIVIDER TEXT */
+  .section-divider {
+    text-align: center;
+    padding: 2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(26,18,8,0.25);
+    border-bottom: 1px solid rgba(26,18,8,0.08);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-divider::before, .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(26,18,8,0.1);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    animation: fadeUp 0.6s ease both;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero { padding: 4rem 2rem 4rem; }
+    .hero-stats { display: none; }
+    .section-header { padding: 4rem 2rem 2rem; }
+    nav { padding: 0 1rem; }
+    .filter-bar { padding: 1rem 2rem; top: 44px; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .card { border-right: none; }
+    .card-featured { grid-template-columns: 1fr; }
+    .card-featured .card-map-side { min-height: 200px; }
+    .map-header { flex-direction: column; padding: 3rem 2rem 2rem; }
+    .map-container { height: 400px; }
+    .tips-section { padding: 4rem 2rem; }
+    footer { padding: 3rem 2rem; }
+    .footer-info { text-align: left; }
+  }
+
+  /* Card hidden state for filter */
+  .card.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-number">НЧ</div>
+  
+  <div style="position:relative;z-index:2;">
+    <span class="hero-tag">📍 Вьетнам · Кхань-Хоа · Гид 2026</span>
+    <h1 class="hero-title">
+      НЯ
+      <span>ЧАН</span>
+    </h1>
+    <p class="hero-subtitle">Полный путеводитель по жемчужине Южного Вьетнама — от чамских башен до капибара-кафе</p>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">32+</div>
+      <div class="stat-label">локации</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">8</div>
+      <div class="stat-label">категорий</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2026</div>
+      <div class="stat-label">актуально</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- NAVIGATION -->
+<nav id="mainNav">
+  <div class="nav-logo">НЧ·2026</div>
+  <a href="#history">История</a>
+  <a href="#museums">Музеи</a>
+  <a href="#nature">Природа</a>
+  <a href="#spa">Спа</a>
+  <a href="#fun">Развлечения</a>
+  <a href="#markets">Рынки</a>
+  <a href="#malls">ТЦ</a>
+  <a href="#hidden">Тайные места</a>
+  <a href="#map">Карта</a>
+  <a href="#tips">Советы</a>
+</nav>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <span class="filter-label">Фильтр:</span>
+  <button class="filter-btn active" onclick="filterCards('all')">Все</button>
+  <button class="filter-btn" onclick="filterCards('free')">Бесплатно</button>
+  <button class="filter-btn" onclick="filterCards('cheap')">До 100₽</button>
+  <button class="filter-btn" onclick="filterCards('morning')">Утром</button>
+  <button class="filter-btn" onclick="filterCards('evening')">Вечером</button>
+</div>
+
+<!-- ===== ИСТОРИЧЕСКИЕ И РЕЛИГИОЗНЫЕ ===== -->
+<section class="section-block" id="history">
+  <div class="section-header">
+    <div class="section-number">01</div>
+    <span class="section-tag">— Категория 01</span>
+    <h2 class="section-title">Исторические<br>и религиозные</h2>
+  </div>
+
+  <div class="cards-grid">
+
+    <!-- По Нагар -->
+    <div class="card" data-tags="morning cheap">
+      <div class="card-num">01 · 001</div>
+      <span class="card-icon">🏛️</span>
+      <span class="cat-badge cat-history">История</span>
+      <h3 class="card-title">Башни По Нагар</h3>
+      <p class="card-subtitle">VII–XII вв. — Чамская архитектура</p>
+      <p class="card-desc">Комплекс на холме Ку Лао — одно из крупнейших чамских наследий Вьетнама. Из восьми башен сохранились четыре, выполненные из красного кирпича без раствора. Посвящены богине По Нагар, покровительнице земли и урожая. Отличный вид на реку Кай.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">6:00–17:30 · ежедневно</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">30 000 VND (~115 ₽)</span></div>
+        <div class="card-meta-item"><span class="label">👗</span><span class="value">Прикрыть плечи и колени, вход босиком</span></div>
+        <div class="card-meta-item"><span class="label">📍</span><span class="value">2 Tháng 4, Vĩnh Phước</span></div>
+      </div>
+      <div class="card-tip">💡 Приходите до 8:00 — к обеду наплыв туристических автобусов. Внутри главной башни — действующий алтарь.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author">Марина К.</span><span class="stars">★★★★★</span></div>
+          <p class="review-text">«Невероятная энергетика! Местные жители жгут благовония и молятся — это настоящее, не театральное. Вид на реку потрясающий.»</p>
+        </div>
+        <div class="review">
+          <div class="review-header"><span class="review-author">Алексей В.</span><span class="stars">★★★★☆</span></div>
+          <p class="review-text">«Обязательно посетить. Нашли кирпичи без цемента — до сих пор стоят 1000 лет. Ранним утром практически одни.»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://maps.google.com/?cid=1251841919817817468" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=башни+По+Нагар+Нячанг&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+    <!-- Лонг Шон -->
+    <div class="card" data-tags="free morning">
+      <div class="card-num">01 · 002</div>
+      <span class="card-icon">🛕</span>
+      <span class="cat-badge cat-history">Буддизм</span>
+      <h3 class="card-title">Пагода Лонг Шон</h3>
+      <p class="card-subtitle">1886 г. — Белый Будда 24 м</p>
+      <p class="card-desc">Главный буддийский храм провинции Кхань-Хоа. По лестнице с драконами (~144 ступени) — панорама на город и море. На полпути — статуя лежащего Будды. Сад у подножия с черепахами и прудами.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">Круглосуточно</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">Бесплатно</span></div>
+        <div class="card-meta-item"><span class="label">📍</span><span class="value">22 Đường 23 Tháng 10</span></div>
+      </div>
+      <div class="card-tip">💡 Лучшее время — ранее утро, когда монахи проводят службы и бьют в колокол.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author">Ольга Т.</span><span class="stars">★★★★★</span></div>
+          <p class="review-text">«Виды с вершины — must see! 144 ступеньки того стоят. Бесплатно, красиво, не туристический аттракцион.»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://maps.google.com/?cid=1964151982017053726" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=пагода+Лонг+Шон+Нячанг&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+    <!-- Каодай -->
+    <div class="card" data-tags="free morning evening">
+      <div class="card-num">01 · 003</div>
+      <span class="card-icon">🌈</span>
+      <span class="cat-badge cat-history">Религия</span>
+      <h3 class="card-title">Храм Каодай</h3>
+      <p class="card-subtitle">Синкретическая религия, 1920-е гг.</p>
+      <p class="card-desc">Необычная религия, объединяющая буддизм, христианство, конфуцианство и даосизм. Яркая многоцветная архитектура с колоннами-драконами и символом «Всевидящего Ока» — треугольником с глазом Бога.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">Службы в 6:00 и 18:00 · посещение в любое время</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">Бесплатно</span></div>
+        <div class="card-meta-item"><span class="label">📍</span><span class="value">88 Huỳnh Thúc Kháng</span></div>
+      </div>
+      <div class="card-tip">💡 Приходите на утреннюю или вечернюю службу — монахи в белых одеждах медитируют и поют молитвы. Фотографировать можно с разрешения.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author">Дмитрий Л.</span><span class="stars">★★★★★</span></div>
+          <p class="review-text">«Самое необычное место в Нячанге. Зашёл случайно — остался на час. Атмосфера другой планеты.»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://maps.google.com/?cid=6258044722353789212" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=храм+Каодай+Нячанг&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+    <!-- Собор -->
+    <div class="card" data-tags="cheap morning">
+      <div class="card-num">01 · 004</div>
+      <span class="card-icon">⛪</span>
+      <span class="cat-badge cat-history">Католицизм</span>
+      <h3 class="card-title">Собор Нячанга</h3>
+      <p class="card-subtitle">1928–1933 · Неоготика, «Горная церковь»</p>
+      <p class="card-desc">Католический собор на холме с витражами и колокольней, слышной по всему центру. Мозаичные окна, статуи Иисуса и Девы Марии. Мессы: будни 5:00/16:00, воскресенье 5:00/7:00/16:30.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">6:00–18:00 · внутри только во время месс</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">20 000 VND (~70 ₽)</span></div>
+        <div class="card-meta-item"><span class="label">📍</span><span class="value">31 Thái Nguyên</span></div>
+      </div>
+      <div class="card-tip">💡 Здание эффектно смотрится снаружи с любого ракурса. В воскресенье утром — живая атмосфера прихода.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author">Светлана М.</span><span class="stars">★★★★☆</span></div>
+          <p class="review-text">«Красивый снаружи. Витражи внутри просто завораживают. Советую попасть на вечернюю службу в воскресенье.»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://maps.google.com/?cid=11852596982362714246" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=собор+Нячанг+неоготика&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+    <!-- Церковь на севере -->
+    <div class="card" data-tags="free morning">
+      <div class="card-num">01 · 005</div>
+      <span class="card-icon">⛪</span>
+      <span class="cat-badge cat-history">Церковь</span>
+      <h3 class="card-title">Церковь Хы Чыонг (Bắc Nhà Thờ)</h3>
+      <p class="card-subtitle">Север Нячанга · Nhà Thờ Hứa Trường</p>
+      <p class="card-desc">Небольшая католическая церковь в северном районе города, вдали от туристических маршрутов. Живая местная атмосфера, нетронутая туризмом. Простая колониальная архитектура, во дворе растут старые деревья. Местные приходят на ежедневные службы.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">Открыто во время служб: 5:00 и 17:00</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">Бесплатно</span></div>
+        <div class="card-meta-item"><span class="label">📍</span><span class="value">Đường Hứa Trường, phía Bắc</span></div>
+      </div>
+      <div class="card-tip">💡 Подходите к утренней службе в 5:00 — уличные торговцы уже раскладывают завтраки, атмосфера настоящего Вьетнама.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author">Антон Р.</span><span class="stars">★★★★★</span></div>
+          <p class="review-text">«Туристов нет совсем. Местные, велосипеды, запах фо из соседних лавок. Вот это настоящий Нячанг.»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://www.google.com/maps/search/nhà+thờ+phía+bắc+nha+trang" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=church+north+nha+trang+catholic&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== МУЗЕИ ===== -->
+<section class="section-block dark" id="museums">
+  <div class="section-header">
+    <div class="section-number">02</div>
+    <span class="section-tag" style="color:var(--coral)">— Категория 02</span>
+    <h2 class="section-title" style="color:var(--white)">Музеи</h2>
+  </div>
+
+  <div class="cards-grid">
+
+    <!-- Йерсен -->
+    <div class="card" data-tags="cheap morning">
+      <div class="card-num">02 · 001</div>
+      <span class="card-icon">🔭</span>
+      <span class="cat-badge cat-dark">Наука</span>
+      <h3 class="card-title">Музей Александра Йерсена</h3>
+      <p class="card-subtitle">Открыватель возбудителя чумы</p>
+      <p class="card-desc">Швейцарско-французский микробиолог Йерсен открыл возбудителя чумы в 1894 году. Жил и работал в Нячанге более 50 лет. Оригинальное лабораторное оборудование, личные вещи, фотографии. Работает в том же здании института, где он трудился.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">Пн–Пт 7:30–11:30 и 14:00–17:00</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">20 000 VND (~70 ₽)</span></div>
+        <div class="card-meta-item"><span class="label">📍</span><span class="value">10 Trần Phú (Институт Пастера)</span></div>
+      </div>
+      <div class="card-tip">💡 Маленький, но очень душевный музей. Экспонаты — оригинальные, не репродукции. Гид говорит по-французски и по-английски.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author">Игорь Ф.</span><span class="stars">★★★★★</span></div>
+          <p class="review-text">«Маленький, но невероятно интересный. Микроскоп Йерсена стоит за стеклом — тот самый, которым он открыл чуму. Мурашки.»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://maps.google.com/?cid=2546960993042807407" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=музей+Йерсена+Нячанг&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+    <!-- Океанографии -->
+    <div class="card" data-tags="cheap morning">
+      <div class="card-num">02 · 002</div>
+      <span class="card-icon">🐋</span>
+      <span class="cat-badge cat-dark">Океанариум</span>
+      <h3 class="card-title">Музей океанографии</h3>
+      <p class="card-subtitle">С 1922 года — старейший в регионе</p>
+      <p class="card-desc">Один из старейших морских музеев Вьетнама. Скелет кита в полную величину, живые акулы, морские черепахи, крокодилы, экзотические рыбы. Функционирует как полноценный океанариум. Рядом — военно-морская база, красивый вид на бухту.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">6:00–18:00 · ежедневно</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">40 000 VND взрослый / 10 000 ребёнок / до 6 лет бесплатно</span></div>
+        <div class="card-meta-item"><span class="label">📍</span><span class="value">1 Cầu Đá, Vĩnh Nguyên</span></div>
+      </div>
+      <div class="card-tip">💡 В будни здесь почти нет туристов. Скелет кита — один из самых больших в Юго-Восточной Азии.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author">Наталья С.</span><span class="stars">★★★★☆</span></div>
+          <p class="review-text">«Дети в восторге! Акулы, морские коньки, осьминоги — всё в живых аквариумах. Старовато, но очень душевно.»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://maps.google.com/?cid=7835654791198200600" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=музей+океанографии+Нячанг&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+    <!-- Провинциальный музей -->
+    <div class="card" data-tags="cheap morning">
+      <div class="card-num">02 · 003</div>
+      <span class="card-icon">🏺</span>
+      <span class="cat-badge cat-dark">История</span>
+      <h3 class="card-title">Провинциальный музей Кхань-Хоа</h3>
+      <p class="card-subtitle">Khánh Hòa Provincial Museum</p>
+      <p class="card-desc">Постоянная экспозиция по истории провинции: чамские артефакты, период французской колонизации, война, природа региона. Небольшой, но содержательный. Есть зал с традиционными музыкальными инструментами и лодками рыбаков.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">7:00–11:30 и 13:30–17:00 · Пн–Пт</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">20 000 VND</span></div>
+        <div class="card-meta-item"><span class="label">📍</span><span class="value">16 Trần Phú</span></div>
+      </div>
+      <div class="card-tip">💡 Мало туристов — практически приватный визит. Смотрители охотно рассказывают истории на английском.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author">Владимир Д.</span><span class="stars">★★★★☆</span></div>
+          <p class="review-text">«Скромный, но интересный. Чамские украшения — настоящее золото. Контекст для понимания региона даёт хороший.»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://www.google.com/maps/search/Khánh+Hòa+Provincial+Museum" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=Khanh+Hoa+Provincial+Museum+Nha+Trang&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== ПРИРОДА ===== -->
+<section class="section-block moss-bg" id="nature">
+  <div class="section-header">
+    <div class="section-number">03</div>
+    <span class="section-tag" style="color:rgba(245,239,227,0.6)">— Категория 03</span>
+    <h2 class="section-title" style="color:var(--white)">Природа</h2>
+  </div>
+
+  <div class="cards-grid">
+
+    <!-- Хон Чонг -->
+    <div class="card" data-tags="cheap morning evening">
+      <div class="card-num">03 · 001</div>
+      <span class="card-icon">🪨</span>
+      <span class="cat-badge" style="background:rgba(245,239,227,0.15);color:rgba(245,239,227,0.9);border:1px solid rgba(245,239,227,0.2)">Природа</span>
+      <h3 class="card-title">Мыс Хон Чонг</h3>
+      <p class="card-subtitle">Гигантские валуны у моря</p>
+      <p class="card-desc">Природное нагромождение огромных гранитных валунов с панорамой на острова залива. На одном из камней — «след гигантской ладони» по местной легенде. Лучшее время — закат. Рядом кафе с видом, кофе 25 000 VND.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">6:00–18:00 · ежедневно</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">~25 000 VND (~90 ₽)</span></div>
+        <div class="card-meta-item"><span class="label">📍</span><span class="value">Đường Hòn Chồng, Vĩnh Phước</span></div>
+      </div>
+      <div class="card-tip">💡 На закате небо над морем окрашивается в оранжевый — фотографии получаются как открытки. Подходите за 30 мин до заката.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author">Катерина В.</span><span class="stars">★★★★★</span></div>
+          <p class="review-text">«На закате здесь магия. Сидишь на камне, волны бьют снизу, горизонт в огне. Ради этого стоит приехать в Нячанг.»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://maps.google.com/?cid=7390994488736129297" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=мыс+Хон+Чонг+Нячанг&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+    <!-- Ба Хо -->
+    <div class="card" data-tags="morning">
+      <div class="card-num">03 · 002</div>
+      <span class="card-icon">💧</span>
+      <span class="cat-badge" style="background:rgba(245,239,227,0.15);color:rgba(245,239,227,0.9);border:1px solid rgba(245,239,227,0.2)">Экотуризм</span>
+      <h3 class="card-title">Водопады Ба Хо</h3>
+      <p class="card-subtitle">Три каскада в джунглях · 25 км от центра</p>
+      <p class="card-desc">Экотропы сквозь леса, купание в пресноводных бассейнах с рыбками-чистильщиками. Последний участок к третьему водопаду — сложный скальный подъём. В билет включены каяк и скайвок.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">8:00–16:30 · ежедневно</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">185 000 VND (~670 ₽) — включает каяк и скайвок</span></div>
+        <div class="card-meta-item"><span class="label">🚗</span><span class="value">Grab до Ba Ho Waterfalls, ~15 мин</span></div>
+      </div>
+      <div class="card-tip">💡 Берите нескользящую обувь! На скальном подъёме к третьему бассейну без неё не обойтись. Рыбки-доктор щекотно чистят ноги.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author">Максим Г.</span><span class="stars">★★★★★</span></div>
+          <p class="review-text">«Три бассейна разной высоты. Вода прозрачная и холодная. Рыбки щекочут пятки. Каяк в подарок — бонус!»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://maps.google.com/?cid=7220517559864623835" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=водопады+Ба+Хо+Нячанг&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+    <!-- Нин Ван Бэй -->
+    <div class="card" data-tags="morning">
+      <div class="card-num">03 · 003</div>
+      <span class="card-icon">🏝️</span>
+      <span class="cat-badge" style="background:rgba(245,239,227,0.15);color:rgba(245,239,227,0.9);border:1px solid rgba(245,239,227,0.2)">Остров</span>
+      <h3 class="card-title">Залив Нин Ван Бэй</h3>
+      <p class="card-subtitle">Дикая бухта · 10 км к северу</p>
+      <p class="card-desc">Небольшой нетуристический залив с прозрачной водой, рыбацкими деревнями и горами вокруг. Добираться на лодке с северного пирса — 10–15 минут. Можно арендовать каяк и уплыть к скалам.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">Утро предпочтительнее (6:00–12:00)</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">Лодка туда-обратно ~200 000 VND</span></div>
+        <div class="card-meta-item"><span class="label">📍</span><span class="value">Bắc Đầm, к северу от центра</span></div>
+      </div>
+      <div class="card-tip">💡 Практически нет туристов. Местные рыбаки — красивый кадр. Вода в 2 раза чище, чем на городском пляже.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author">Юлия К.</span><span class="stars">★★★★★</span></div>
+          <p class="review-text">«Лучший пляж в окрестностях. Нашла его случайно на гугл-картах. Ни одного иностранца — только местные и горы.»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://www.google.com/maps/search/Ninh+Vân+Bay+Nha+Trang" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=Ninh+Van+Bay+Nha+Trang&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+    <!-- Горы Хон Там -->
+    <div class="card" data-tags="morning">
+      <div class="card-num">03 · 004</div>
+      <span class="card-icon">⛰️</span>
+      <span class="cat-badge" style="background:rgba(245,239,227,0.15);color:rgba(245,239,227,0.9);border:1px solid rgba(245,239,227,0.2)">Треккинг</span>
+      <h3 class="card-title">Гора Хон Тре</h3>
+      <p class="card-subtitle">Бамбуковый остров · пешие маршруты</p>
+      <p class="card-desc">Пешие маршруты по джунглям острова Хон Тре. Дикие участки вдали от VinWonders с буйной растительностью, тропическими птицами и видами на море. Добираться паромом или канаткой.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">Лучше утром до жары (6:00–10:00)</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">Паром ~50 000 VND</span></div>
+      </div>
+      <div class="card-tip">💡 Возьмите репеллент и воды. Вдоль южного берега острова — нетронутые пляжи без туристов.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author">Сергей П.</span><span class="stars">★★★★☆</span></div>
+          <p class="review-text">«Пошёл в сторону от парка VinWonders — и попал в настоящие джунгли. Тропические птицы, тишина, никого.»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://www.google.com/maps/search/Hon+Tre+Island+Nha+Trang" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=Hon+Tre+island+jungle+nha+trang&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== СПА И ГРЯЗЕВЫЕ ВАННЫ ===== -->
+<section class="section-block" id="spa">
+  <div class="section-header">
+    <div class="section-number">04</div>
+    <span class="section-tag">— Категория 04</span>
+    <h2 class="section-title">Грязевые<br>ванны и Спа</h2>
+  </div>
+
+  <div class="section-divider">Нячанг — единственный город во Вьетнаме с природными минеральными грязями прямо в черте города</div>
+
+  <div class="cards-grid">
+
+    <!-- Тхап Ба -->
+    <div class="card" data-tags="morning">
+      <div class="card-num">04 · 001</div>
+      <span class="card-icon">🛁</span>
+      <span class="cat-badge cat-spa">Старейший</span>
+      <h3 class="card-title">Грязевые ванны Тхап Ба</h3>
+      <p class="card-subtitle">С 1990-х · 6 км от центра</p>
+      <p class="card-desc">Старейший и наиболее известный грязевой курорт Нячанга. Общие и частные грязевые ванны, горячие и холодные минеральные бассейны, водопады, джакузи, сауна и гидромассаж.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">7:30–17:00 · ежедневно</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">120 000 VND (~430 ₽) общая / 500 000 на двоих частная</span></div>
+        <div class="card-meta-item"><span class="label">🚗</span><span class="value">Grab: ~15 мин, 40 000 VND</span></div>
+      </div>
+      <div class="card-tip">💡 Приходите в 7:30 открытия — очереди нет. После грязевой ванны кожа реально становится мягче. Полотенце дают, купальник возьмите свой.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author">Анна Б.</span><span class="stars">★★★★★</span></div>
+          <p class="review-text">«Обязательный ритуал в Нячанге. 15 минут в горячей грязи + бассейн с минеральной водой = абсолютный кайф. Кожа после — шёлк.»</p>
+        </div>
+        <div class="review">
+          <div class="review-header"><span class="review-author">Роман К.</span><span class="stars">★★★★☆</span></div>
+          <p class="review-text">«Взял частную на двоих — 500к донгов, но оно того стоит. Тихо, свой бассейн, никаких чужих.»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://maps.google.com/?cid=10245478832122355109" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=грязевые+ванны+Тхап+Ба+Нячанг&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+    <!-- I-Resort -->
+    <div class="card" data-tags="morning">
+      <div class="card-num">04 · 002</div>
+      <span class="card-icon">💎</span>
+      <span class="cat-badge cat-spa">Премиум</span>
+      <h3 class="card-title">I-Resort</h3>
+      <p class="card-subtitle">Современный спа-курорт у гор</p>
+      <p class="card-desc">Грязевые и травяные ванны, минеральные бассейны, джакузи, водный массаж. Комплекс у подножия гор среди пальм. Аквапарк для детей, частные бунгало с VIP-обслуживанием.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">8:00–17:30 · ежедневно</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">от 300 000 VND (~1 080 ₽)</span></div>
+        <div class="card-meta-item"><span class="label">📍</span><span class="value">Tắm Bùn I-Resort, Đường Xuân Ngọc</span></div>
+      </div>
+      <div class="card-tip">💡 Красивее Тхап Ба, дороже. Горы на заднем плане — идеальные фото. Детская зона с горками — лучшее в регионе.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author">Татьяна Л.</span><span class="stars">★★★★★</span></div>
+          <p class="review-text">«Самое красивое спа в Нячанге. Бассейны с термальной водой, горы вокруг, пальмы. Потратила день — не пожалела.»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://maps.google.com/?cid=16225829871338576213" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=I-Resort+Нячанг+грязевые+ванны&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+    <!-- Галина Мад -->
+    <div class="card" data-tags="morning">
+      <div class="card-num">04 · 003</div>
+      <span class="card-icon">🌿</span>
+      <span class="cat-badge cat-spa">Эконом</span>
+      <h3 class="card-title">Галина Мад Бат</h3>
+      <p class="card-subtitle">Galina Mud Bath & Spa · Бюджетный вариант</p>
+      <p class="card-desc">Менее известный, более бюджетный вариант грязевых ванн. Симпатично оформлен, без больших очередей. Есть бассейн с минеральной водой и кафе. Хороший выбор для тех, кто хочет попробовать грязевые ванны без переплаты.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">8:00–18:00 · ежедневно</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">от 100 000 VND (~360 ₽)</span></div>
+        <div class="card-meta-item"><span class="label">📍</span><span class="value">Đường Ngọc Hiệp</span></div>
+      </div>
+      <div class="card-tip">💡 В будни практически никого нет. Сотрудники говорят по-английски. Цена на 30–40% ниже I-Resort.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author">Алиса М.</span><span class="stars">★★★★☆</span></div>
+          <p class="review-text">«Не такое пафосное, как I-Resort, но отличное соотношение цена/качество. Пришли на 2 часа, остались на 4.»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://www.google.com/maps/search/Galina+Mud+Bath+Spa+Nha+Trang" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=Galina+Mud+Bath+Nha+Trang&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== РАЗВЛЕЧЕНИЯ ===== -->
+<section class="section-block dark" id="fun">
+  <div class="section-header">
+    <div class="section-number">05</div>
+    <span class="section-tag" style="color:var(--coral)">— Категория 05</span>
+    <h2 class="section-title" style="color:var(--white)">Развлечения</h2>
+  </div>
+
+  <div class="cards-grid">
+
+    <!-- VinWonders -->
+    <div class="card card-featured" data-tags="morning">
+      <div class="card-content">
+        <div class="card-num">05 · 001</div>
+        <span class="card-icon">🎢</span>
+        <span class="cat-badge cat-dark">Парк развлечений</span>
+        <h3 class="card-title">VinWonders (о-в Хон Тре)</h3>
+        <p class="card-subtitle">Крупнейший парк развлечений Нячанга</p>
+        <p class="card-desc">Канатная дорога 3 320 м — самая длинная над морем в мире. В один билет входят все аттракционы, аквапарк, зоопарк и тематические зоны. На полный осмотр нужно 5–7 часов.</p>
+        <div class="card-meta">
+          <div class="card-meta-item"><span class="label">⏰</span><span class="value">8:30–20:00 · ежедневно</span></div>
+          <div class="card-meta-item"><span class="label">💰</span><span class="value">950 000 VND (~3 325 ₽) · дети до 100 см бесплатно</span></div>
+        </div>
+        <div class="reviews" style="margin-top:1.5rem">
+          <div class="review">
+            <div class="review-header"><span class="review-author" style="color:var(--coral)">Семья Орлов</span><span class="stars">★★★★★</span></div>
+            <p class="review-text" style="color:rgba(245,239,227,0.5)">«Канатная дорога над морем — дух захватывает. Дети хотели остаться жить в аквапарке. Один из лучших парков Азии.»</p>
+          </div>
+        </div>
+        <div class="card-actions" style="margin-top:1.5rem">
+          <a href="https://maps.google.com/?cid=9397716162511889699" target="_blank" class="btn-map">📍 На карте</a>
+          <a href="https://www.google.com/search?q=VinWonders+Нячанг&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+        </div>
+      </div>
+      <div class="card-map-side" style="background:linear-gradient(135deg,#1a1208,#2d1f0e);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2rem">
+        <div style="font-size:5rem">🚡</div>
+        <div style="font-family:'Unbounded',sans-serif;font-size:0.7rem;letter-spacing:0.15em;color:var(--coral);text-transform:uppercase">3 320 м</div>
+        <div style="font-family:'Fraunces',serif;font-style:italic;font-size:0.85rem;color:rgba(245,239,227,0.5);text-align:center">Самая длинная<br>канатная дорога<br>над морем в мире</div>
+      </div>
+    </div>
+
+    <!-- Остров обезьян -->
+    <div class="card" data-tags="morning">
+      <div class="card-num">05 · 002</div>
+      <span class="card-icon">🐒</span>
+      <span class="cat-badge cat-dark">Остров</span>
+      <h3 class="card-title">Остров обезьян (Хон Лао)</h3>
+      <p class="card-subtitle">~1 500 макак на тропическом острове · 20 км</p>
+      <p class="card-desc">Около 1 500 макак свободно живут на острове. В билет — прогулка, пляж, цирковое шоу. Паром каждые 30 минут. ⚠️ Прячьте телефон, очки, не кормите с рук — макаки хватают вещи молниеносно.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">7:30–16:30 · ежедневно</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">220 000 VND (~790 ₽) включая паром</span></div>
+      </div>
+      <div class="card-tip">💡 Наденьте солнечные очки с крепкой дужкой и уберите все украшения. Макаки дерзкие, но фотогеничные!</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author" style="color:var(--coral)">Петр Н.</span><span class="stars">★★★★☆</span></div>
+          <p class="review-text" style="color:rgba(245,239,227,0.5)">«Макака стащила кепку в первые 5 минут. Потом сели под деревом — они чистили нам волосы. Незабываемо!»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://maps.google.com/?cid=11118247723553814495" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=остров+обезьян+Нячанг&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+    <!-- Капибара-кафе -->
+    <div class="card" data-tags="cheap morning evening">
+      <div class="card-num">05 · 003</div>
+      <span class="card-icon">🦫</span>
+      <span class="cat-badge cat-dark">Кафе с животными</span>
+      <h3 class="card-title">Capybara Coffee & Tea</h3>
+      <p class="card-subtitle">Единственное кафе с капибарами</p>
+      <p class="card-desc">Капибары, кролики, морские свинки, хомяки — всё в одном уютном кафе. Атмосфера инстаграмная. Стоимость включает напиток и корм для животных. Утром животные активнее и посетителей меньше.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">8:00–21:30 · ежедневно</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">80 000 VND (~285 ₽) — напиток + корм</span></div>
+        <div class="card-meta-item"><span class="label">📍</span><span class="value">34 Âu Cơ, Нячанг</span></div>
+      </div>
+      <div class="card-tip">💡 Капибары очень дружелюбные — позволяют себя гладить и фотографироваться. Отличный контент для соцсетей.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author" style="color:var(--coral)">Ксения Р.</span><span class="stars">★★★★★</span></div>
+          <p class="review-text" style="color:rgba(245,239,227,0.5)">«Капибары просто топ! Большие, добродушные, разрешают себя гладить. Кофе тоже хороший. Просидели 2 часа.»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://maps.google.com/?cid=14480646819410991946" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=Capybara+Coffee+Tea+Nha+Trang&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== РЫНКИ И ПРОГУЛКИ ===== -->
+<section class="section-block" id="markets">
+  <div class="section-header">
+    <div class="section-number">06</div>
+    <span class="section-tag">— Категория 06</span>
+    <h2 class="section-title">Рынки,<br>набережная</h2>
+  </div>
+
+  <div class="cards-grid">
+
+    <!-- Башня Трам Хыонг -->
+    <div class="card" data-tags="free evening">
+      <div class="card-num">06 · 001</div>
+      <span class="card-icon">🌸</span>
+      <span class="cat-badge cat-shop">Символ города</span>
+      <h3 class="card-title">Башня Трам Хыонг</h3>
+      <p class="card-subtitle">Лотос на набережной · Площадь 2 апреля</p>
+      <p class="card-desc">Башня в форме лотоса — символ Нячанга. Стоит прямо на побережье. Особенно красиво в золотой час и после заката с подсветкой. Внутри — мини-музей о городе и сувениры.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">Круглосуточно снаружи</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">Бесплатно</span></div>
+        <div class="card-meta-item"><span class="label">📍</span><span class="value">Trần Phú, рядом с набережной</span></div>
+      </div>
+      <div class="card-tip">💡 Подходите за 15 минут до заката — свет ложится на башню и море одновременно. Вечером включают цветную подсветку.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author">Нина В.</span><span class="stars">★★★★★</span></div>
+          <p class="review-text">«Каждый вечер гуляла мимо башни. На закате особенно хороша. Много местных семей, уличная еда рядом — атмосфера!»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://maps.google.com/?cid=8521768591869566214" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=башня+лотос+Трам+Хыонг+Нячанг&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+    <!-- Чо Дам -->
+    <div class="card" data-tags="free morning">
+      <div class="card-num">06 · 002</div>
+      <span class="card-icon">🛒</span>
+      <span class="cat-badge cat-shop">Рынок</span>
+      <h3 class="card-title">Рынок Чо Дам</h3>
+      <p class="card-subtitle">Главный рынок в купольном здании</p>
+      <p class="card-desc">Фрукты, морепродукты, вьетнамский кофе, специи, сувениры. Здание — круглая форма с куполом, архитектурная достопримечательность сама по себе. Цены выше, чем в окружающих рядах, торгуйтесь всегда.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">5:00–18:30 · ежедневно</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">Бесплатный вход, нужна наличка</span></div>
+        <div class="card-meta-item"><span class="label">📍</span><span class="value">Đường Phan Bội Châu</span></div>
+      </div>
+      <div class="card-tip">💡 Самые свежие морепродукты — в 5–7 утра, когда рыбаки привозят улов. Манго и рамбутан — покупайте на выходе, там дешевле.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author">Галина П.</span><span class="stars">★★★★☆</span></div>
+          <p class="review-text">«Торговаться обязательно! Первая цена x3. Но манго 5кг за 200р — это реальность. Лучшие специи города здесь.»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://maps.google.com/?cid=16690157337651283829" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=рынок+Чо+Дам+Нячанг&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+    <!-- Ночной рынок -->
+    <div class="card" data-tags="free evening">
+      <div class="card-num">06 · 003</div>
+      <span class="card-icon">🌙</span>
+      <span class="cat-badge cat-shop">Ночной рынок</span>
+      <h3 class="card-title">Ночной рынок</h3>
+      <p class="card-subtitle">Вечерний базар на набережной</p>
+      <p class="card-desc">Сувениры, одежда, аксессуары, фрукты. Торгуйтесь — первая цена завышена в 2–3 раза. Атмосфера живая и колоритная. Много уличной еды: барбекю, морепродукты на гриле.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">17:00–23:00 · ежедневно</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">Бесплатный вход</span></div>
+        <div class="card-meta-item"><span class="label">📍</span><span class="value">Trần Phú, рядом с набережной</span></div>
+      </div>
+      <div class="card-tip">💡 Хорошее место для поедания морепродуктов на гриле — 100–150г прямо перед собой. Кальмар на гриле ~80 000 VND.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author">Борис Е.</span><span class="stars">★★★★★</span></div>
+          <p class="review-text">«Вечерний рынок — это атмосфера! Гирлянды, кальмары на гриле, смех торговцев. Сувениры в итоге сторговал до 30% от первой цены.»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://maps.google.com/?cid=7686629254322174969" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=ночной+рынок+Нячанг&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+    <!-- Рыбный рынок -->
+    <div class="card" data-tags="free morning">
+      <div class="card-num">06 · 004</div>
+      <span class="card-icon">🦞</span>
+      <span class="cat-badge cat-shop">Оптовый рынок</span>
+      <h3 class="card-title">Рыбный рынок Вин Лыонг</h3>
+      <p class="card-subtitle">Vinh Lương Fish Market · Аутентично</p>
+      <p class="card-desc">Настоящий оптовый рыбный рынок в 8 км к северу от центра. Рыбаки разгружают лодки прямо на берег на рассвете. Никаких туристов, только жизнь. Лучший краб и омары города здесь — в 3–5 раз дешевле, чем в ресторанах набережной.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">4:00–8:00 — пик работы рынка</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">Бесплатный вход</span></div>
+        <div class="card-meta-item"><span class="label">📍</span><span class="value">Vĩnh Lương, север города</span></div>
+      </div>
+      <div class="card-tip">💡 Берите Grab в 4:30 утра и приходите к выгрузке. Рыбаки в конических шляпах разгружают корзины — лучшая фотография в городе.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author">Михаил Т.</span><span class="stars">★★★★★</span></div>
+          <p class="review-text">«Встал в 4 утра ради этого — не пожалел. Краб килограмм за 200р, свежайший. Рыбаки с фонариками на лодках — кино.»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://www.google.com/maps/search/Vinh+Luong+fish+market+Nha+Trang" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=Vinh+Luong+fish+market+Nha+Trang&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== ТОРГОВЫЕ ЦЕНТРЫ ===== -->
+<section class="section-block" id="malls" style="background:var(--warm)">
+  <div class="section-header">
+    <div class="section-number">07</div>
+    <span class="section-tag">— Категория 07</span>
+    <h2 class="section-title">Торговые<br>центры</h2>
+  </div>
+
+  <div class="cards-grid">
+
+    <div class="card" data-tags="morning evening">
+      <div class="card-num">07 · 001</div>
+      <span class="card-icon">🏬</span>
+      <span class="cat-badge cat-shop">Главный ТЦ</span>
+      <h3 class="card-title">Vincom Plaza Nha Trang</h3>
+      <p class="card-subtitle">Крупнейший торговый центр города</p>
+      <p class="card-desc">Крупнейший ТЦ города: международные бренды, супермаркет VinMart, кинотеатр CGV, фудкорт с вьетнамской и международной кухней, детские аттракционы. Отличное место в жару — везде кондиционеры.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">9:30–22:00 · ежедневно</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">Бесплатный вход</span></div>
+        <div class="card-meta-item"><span class="label">📍</span><span class="value">44 Lê Thánh Tôn</span></div>
+      </div>
+      <div class="card-tip">💡 Кинотеатр CGV показывает фильмы с вьетнамскими субтитрами. Билет ~80 000 VND. В будни — почти пустой зал.</div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://www.google.com/maps/search/Vincom+Plaza+Nha+Trang" target="_blank" class="btn-map">📍 На карте</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="morning evening">
+      <div class="card-num">07 · 002</div>
+      <span class="card-icon">🛍️</span>
+      <span class="cat-badge cat-shop">ТЦ</span>
+      <h3 class="card-title">Nha Trang Center</h3>
+      <p class="card-subtitle">В сердце туристического центра</p>
+      <p class="card-desc">Торговый центр прямо в центре города рядом с набережной. Магазины одежды, сувениры, рестораны, кофейни. Удобное расположение для шопинга между достопримечательностями.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">9:00–22:00 · ежедневно</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">Бесплатный вход</span></div>
+        <div class="card-meta-item"><span class="label">📍</span><span class="value">20 Trần Phú</span></div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://www.google.com/maps/search/Nha+Trang+Center+mall" target="_blank" class="btn-map">📍 На карте</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="morning evening">
+      <div class="card-num">07 · 003</div>
+      <span class="card-icon">🏪</span>
+      <span class="cat-badge cat-shop">Супермаркет</span>
+      <h3 class="card-title">BigC / Co.opmart</h3>
+      <p class="card-subtitle">Лучший супермаркет для туристов</p>
+      <p class="card-desc">Co.opmart — сеть вьетнамских супермаркетов с лучшим выбором местных продуктов, вьетнамского кофе, специй, сухофруктов, соусов. Идеально для закупки сувениров-продуктов по честным ценам.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">8:00–22:00 · ежедневно</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">Бесплатный вход</span></div>
+        <div class="card-meta-item"><span class="label">📍</span><span class="value">Несколько точек в городе</span></div>
+      </div>
+      <div class="card-tip">💡 Лучшие сувениры — кешью, кофе Trung Nguyên, сушёные морепродукты. Цены фиксированные, не надо торговаться.</div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://www.google.com/maps/search/Co.opmart+Nha+Trang" target="_blank" class="btn-map">📍 На карте</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== ТАЙНЫЕ И МЕНЕЕ ИЗВЕСТНЫЕ МЕСТА ===== -->
+<section class="section-block dark" id="hidden">
+  <div class="section-header">
+    <div class="section-number">08</div>
+    <span class="section-tag" style="color:var(--coral)">— Категория 08</span>
+    <h2 class="section-title" style="color:var(--white)">Тайные места<br>и жемчужины</h2>
+  </div>
+
+  <div class="section-divider" style="border-color:rgba(245,239,227,0.08);color:rgba(245,239,227,0.25)">Места, которых нет в большинстве путеводителей — для тех, кто ищет настоящий Нячанг</div>
+
+  <div class="cards-grid">
+
+    <!-- Резиденция Бао Дая -->
+    <div class="card" data-tags="cheap morning">
+      <div class="card-num">08 · 001</div>
+      <span class="card-icon">👑</span>
+      <span class="cat-badge cat-dark">Императорская вилла</span>
+      <h3 class="card-title">Резиденция Бао Дая</h3>
+      <p class="card-subtitle">Вилла последнего вьетнамского императора · 1923–1945</p>
+      <p class="card-desc">Три виллы последнего императора Вьетнама Бао Дая на холме с видом на море. Построены французами в колониальном стиле. Внутри — оригинальная мебель, фотографии семьи императора, личные вещи. Одно из самых недооценённых мест Нячанга. Вилла № 3 сохранилась лучше всего и открыта для посещения.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">7:00–17:00 · ежедневно</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">20 000 VND (~70 ₽)</span></div>
+        <div class="card-meta-item"><span class="label">📍</span><span class="value">Trần Phú, холм Cầu Đá, южная часть набережной</span></div>
+      </div>
+      <div class="card-tip">💡 Мало кто знает об этом месте. Вы, скорее всего, будете практически одни. Вид на море с холма — один из лучших в городе.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author" style="color:var(--coral)">Ирина Д.</span><span class="stars">★★★★★</span></div>
+          <p class="review-text" style="color:rgba(245,239,227,0.5)">«Случайно наткнулась на карте. Пришла — туристов не было вообще. Оригинальная кровать императора, его охотничьи трофеи. Кинофильм наяву.»</p>
+        </div>
+        <div class="review">
+          <div class="review-header"><span class="review-author" style="color:var(--coral)">Вадим С.</span><span class="stars">★★★★★</span></div>
+          <p class="review-text" style="color:rgba(245,239,227,0.5)">«Это лучшее, что я видел в Нячанге. Три виллы на холме с соснами, вид на остров. История Вьетнама в каждой комнате.»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://www.google.com/maps/search/Bao+Dai+Villa+Nha+Trang" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=Bao+Dai+Villa+Nha+Trang+imperial&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+    <!-- Остров Хон Ен -->
+    <div class="card" data-tags="morning">
+      <div class="card-num">08 · 002</div>
+      <span class="card-icon">🦅</span>
+      <span class="cat-badge cat-dark">Скрытый остров</span>
+      <h3 class="card-title">Остров Хон Ен</h3>
+      <p class="card-subtitle">Hon Yen — «Ласточкин остров»</p>
+      <p class="card-desc">Маленький скалистый остров в заливе, известный гнёздами ласточек — основой для знаменитого ласточкиного супа. Добраться можно с экскурсией или местной лодкой. Снорклинг здесь один из лучших в заливе — кораллы не убиты якорями.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">Лодки ходят 6:00–11:00</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">Договориться с рыбаком ~300 000 VND</span></div>
+      </div>
+      <div class="card-tip">💡 Приходите к рыбацкому причалу у пристани Cầu Đá и договоритесь с местными лодочниками — дешевле любой экскурсии.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author" style="color:var(--coral)">Павел О.</span><span class="stars">★★★★★</span></div>
+          <p class="review-text" style="color:rgba(245,239,227,0.5)">«Вода как стекло, кораллы живые и красочные. Ни одной туристической лодки. Это и есть настоящий Вьетнам.»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://www.google.com/maps/search/Hon+Yen+island+Nha+Trang" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=Hon+Yen+island+snorkeling+Nha+Trang&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+    <!-- Деревня Данг Лам -->
+    <div class="card" data-tags="free morning">
+      <div class="card-num">08 · 003</div>
+      <span class="card-icon">⛵</span>
+      <span class="cat-badge cat-dark">Рыбацкая деревня</span>
+      <h3 class="card-title">Плавучая деревня Вин Лыонг</h3>
+      <p class="card-subtitle">Рыбацкие корзинки-лодки на воде</p>
+      <p class="card-desc">Настоящая рыбацкая деревня с традиционными круглыми корзинами-лодками (thuyền thúng). На рассвете рыбаки выходят в море — зрелище незабываемое. Никаких туристических маршрутов, только жизнь.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">Лучше всего 5:00–7:00</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">Бесплатно</span></div>
+        <div class="card-meta-item"><span class="label">📍</span><span class="value">Vĩnh Lương, северный берег</span></div>
+      </div>
+      <div class="card-tip">💡 Возьмите Grab в 5 утра — к восходу солнца вы на месте. Рыбаки дружелюбны, часто разрешают покататься на thuyền thúng.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author" style="color:var(--coral)">Елена Ж.</span><span class="stars">★★★★★</span></div>
+          <p class="review-text" style="color:rgba(245,239,227,0.5)">«Это лучшее фото за всю поездку — рыбак в конической шляпе на круглой лодке на золотом рассвете. Не забуду никогда.»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://www.google.com/maps/search/fishing+village+Vinh+Luong+Nha+Trang" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=Vietnamese+basket+boat+fishing+village+Nha+Trang&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+    <!-- Буддийский монастырь Суой До -->
+    <div class="card" data-tags="free morning">
+      <div class="card-num">08 · 004</div>
+      <span class="card-icon">☸️</span>
+      <span class="cat-badge cat-dark">Монастырь</span>
+      <h3 class="card-title">Монастырь Суой До</h3>
+      <p class="card-subtitle">Suối Đổ — горный монастырь</p>
+      <p class="card-desc">Уединённый буддийский монастырь в 20 км от города в горах с водопадом прямо на территории. Монахи живут здесь постоянно. Медитативная атмосфера, сосновые леса, полное отсутствие туристов.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">7:00–16:00</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">Бесплатно (пожертвование приветствуется)</span></div>
+        <div class="card-meta-item"><span class="label">🚗</span><span class="value">Grab/мотобайк ~40 мин от центра</span></div>
+      </div>
+      <div class="card-tip">💡 Одевайтесь скромно. Монахи могут угостить чаем. Это тот Вьетнам, который исчезает.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author" style="color:var(--coral)">Андрей Н.</span><span class="stars">★★★★★</span></div>
+          <p class="review-text" style="color:rgba(245,239,227,0.5)">«Монах угостил зелёным чаем и ни слова по-английски — но мы прекрасно поняли друг друга. Водопад прямо у алтаря. Невероятно.»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://www.google.com/maps/search/Suối+Đổ+monastery+Nha+Trang+mountains" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=mountain+monastery+near+Nha+Trang+Vietnam&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+    <!-- Хон Мун / снорклинг -->
+    <div class="card" data-tags="morning">
+      <div class="card-num">08 · 005</div>
+      <span class="card-icon">🤿</span>
+      <span class="cat-badge cat-dark">Морской заповедник</span>
+      <h3 class="card-title">Морской заповедник Хон Мун</h3>
+      <p class="card-subtitle">Hon Mun Marine Reserve · Лучшие кораллы</p>
+      <p class="card-desc">Первый и единственный морской охраняемый заповедник Вьетнама. Лучший снорклинг и дайвинг в Нячанге — живые кораллы, черепахи, мурены, рифовые акулы. Добираться на лодке от пристани Cầu Đá (~45 мин).</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">Лодки 7:00–15:00</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">Дайвинг тур ~800 000–1 200 000 VND</span></div>
+        <div class="card-meta-item"><span class="label">📍</span><span class="value">Пристань Cầu Đá, юг Нячанга</span></div>
+      </div>
+      <div class="card-tip">💡 Лучший период — март–сентябрь, видимость до 15 метров. Ищите дайв-центры с сертификатом PADI на Bùi Thị Xuân.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author" style="color:var(--coral)">Кирилл Л.</span><span class="stars">★★★★★</span></div>
+          <p class="review-text" style="color:rgba(245,239,227,0.5)">«Черепаха проплыла в метре от меня. Риф живой и красочный. Лучший дайвинг в ЮВА на такой глубине.»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://www.google.com/maps/search/Hon+Mun+Marine+Reserve+Nha+Trang" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=Hon+Mun+coral+reef+snorkeling+Nha+Trang&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+    <!-- Башня Радиотелескоп Йерсена -->
+    <div class="card" data-tags="free morning">
+      <div class="card-num">08 · 006</div>
+      <span class="card-icon">🔭</span>
+      <span class="cat-badge cat-dark">Скрытая история</span>
+      <h3 class="card-title">Холм Хон Ба (Hòn Bà)</h3>
+      <p class="card-subtitle">Горная станция Йерсена · 1 578 м</p>
+      <p class="card-desc">Горная исследовательская станция Александра Йерсена на высоте 1 578 м — в 60 км от Нячанга. Он построил её в полной изоляции для астрономических и метеорологических наблюдений. Добираться ~2 ч, последние 8 км — только пешком или на мотобайке. Туман, орхидеи, хвойные леса — другая планета.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span class="label">⏰</span><span class="value">Весь день, лучше ранее утро</span></div>
+        <div class="card-meta-item"><span class="label">💰</span><span class="value">Бесплатно (транспорт на себе)</span></div>
+        <div class="card-meta-item"><span class="label">📍</span><span class="value">Núi Hòn Bà, 60 км от Нячанга</span></div>
+      </div>
+      <div class="card-tip">💡 Берите куртку — наверху +15°C даже в жару. Орхидеи на деревьях, туман в долине, тишина. Готовьтесь к trek-туру.</div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-header"><span class="review-author" style="color:var(--coral)">Наталья Е.</span><span class="stars">★★★★★</span></div>
+          <p class="review-text" style="color:rgba(245,239,227,0.5)">«Поехала ради Йерсена — осталась ради природы. Облака ниже тебя. Орхидеи прямо на деревьях. Другой мир.»</p>
+        </div>
+      </div>
+      <div class="card-actions" style="margin-top:1.5rem">
+        <a href="https://www.google.com/maps/search/Hon+Ba+Nature+Reserve+Nha+Trang" target="_blank" class="btn-map">📍 На карте</a>
+        <a href="https://www.google.com/search?q=Hon+Ba+mountain+Nha+Trang+Yersin+station&tbm=isch" target="_blank" class="btn-photo">📸 Фото</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== КАРТА ===== -->
+<section class="map-section" id="map">
+  <div class="map-header">
+    <div class="map-header-left">
+      <div style="font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--coral);margin-bottom:1rem">— Карта 2026</div>
+      <div class="map-title">Все места<br><span>на карте</span></div>
+      <p class="map-desc">32+ точки Нячанга — история, природа, спа, рынки, тайные места</p>
+    </div>
+    <div style="font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;color:rgba(245,239,227,0.3);text-align:right;line-height:2">
+      <div>Нячанг · Кхань-Хоа</div>
+      <div>12.2388° N, 109.1967° E</div>
+      <div>Вьетнам</div>
+    </div>
+  </div>
+  <div class="map-container">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62688.33879185887!2d109.16148915!3d12.24833865!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3170679b05d19c97%3A0x7a48c5b7c1fafb5c!2sNha%20Trang%2C%20Kh%C3%A1nh%20H%C3%B2a%2C%20Vietnam!5e0!3m2!1sru!2s!4v1716000000000!5m2!1sru!2s"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Карта Нячанга">
+    </iframe>
+  </div>
+
+  <!-- Quick map links -->
+  <div style="background:rgba(245,239,227,0.04);border-top:1px solid rgba(245,239,227,0.06);padding:2rem 4rem;display:flex;flex-wrap:wrap;gap:0.75rem">
+    <span style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,239,227,0.3);align-self:center;margin-right:0.5rem">Быстрые ссылки:</span>
+    <a href="https://www.google.com/maps/search/достопримечательности+Нячанг" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(245,239,227,0.5);text-decoration:none;border:1px solid rgba(245,239,227,0.1);padding:0.35rem 0.8rem;transition:all 0.2s" onmouseover="this.style.color='#e8735a';this.style.borderColor='#e8735a'" onmouseout="this.style.color='rgba(245,239,227,0.5)';this.style.borderColor='rgba(245,239,227,0.1)'">Все на Google Maps →</a>
+    <a href="https://maps.google.com/?cid=1251841919817817468" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(245,239,227,0.5);text-decoration:none;border:1px solid rgba(245,239,227,0.1);padding:0.35rem 0.8rem;transition:all 0.2s" onmouseover="this.style.color='#e8735a';this.style.borderColor='#e8735a'" onmouseout="this.style.color='rgba(245,239,227,0.5)';this.style.borderColor='rgba(245,239,227,0.1)'">Башни По Нагар →</a>
+    <a href="https://maps.google.com/?cid=9397716162511889699" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(245,239,227,0.5);text-decoration:none;border:1px solid rgba(245,239,227,0.1);padding:0.35rem 0.8rem;transition:all 0.2s" onmouseover="this.style.color='#e8735a';this.style.borderColor='#e8735a'" onmouseout="this.style.color='rgba(245,239,227,0.5)';this.style.borderColor='rgba(245,239,227,0.1)'">VinWonders →</a>
+    <a href="https://www.google.com/maps/search/Bao+Dai+Villa+Nha+Trang" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(245,239,227,0.5);text-decoration:none;border:1px solid rgba(245,239,227,0.1);padding:0.35rem 0.8rem;transition:all 0.2s" onmouseover="this.style.color='#e8735a';this.style.borderColor='#e8735a'" onmouseout="this.style.color='rgba(245,239,227,0.5)';this.style.borderColor='rgba(245,239,227,0.1)'">Резиденция Бао Дая →</a>
+    <a href="https://maps.google.com/?cid=10245478832122355109" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(245,239,227,0.5);text-decoration:none;border:1px solid rgba(245,239,227,0.1);padding:0.35rem 0.8rem;transition:all 0.2s" onmouseover="this.style.color='#e8735a';this.style.borderColor='#e8735a'" onmouseout="this.style.color='rgba(245,239,227,0.5)';this.style.borderColor='rgba(245,239,227,0.1)'">Грязевые ванны →</a>
+  </div>
+</section>
+
+<!-- ===== СОВЕТЫ ===== -->
+<section class="tips-section" id="tips">
+  <h2 class="tips-title">Советы<br>путешественнику</h2>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <span class="tip-emoji">💱</span>
+      <div class="tip-title">Деньги</div>
+      <p class="tip-text">Курс: 1 000 VND ≈ 3,5 ₽. На рынках — только наличные. Банкоматы Vietcombank берут меньше комиссии. Снимайте крупными суммами.</p>
+    </div>
+    <div class="tip-card">
+      <span class="tip-emoji">🚗</span>
+      <div class="tip-title">Транспорт</div>
+      <p class="tip-text">Grab (приложение) — аналог Яндекс.Такси. Город: 30–60 тыс. VND. Мотобайк аренда ~100–150 тыс./день. За город — договаривайтесь заранее.</p>
+    </div>
+    <div class="tip-card">
+      <span class="tip-emoji">👗</span>
+      <div class="tip-title">Одежда</div>
+      <p class="tip-text">В храмах закрытые плечи и колени. По Нагар — вход босиком. Лёгкая одежда из натуральных тканей — оптимально при +32°C.</p>
+    </div>
+    <div class="tip-card">
+      <span class="tip-emoji">🌦️</span>
+      <div class="tip-title">Сезон</div>
+      <p class="tip-text">Лучшее время — февраль–август. Окт–дек — сезон дождей, часть морских экскурсий отменяется. Апрель–июнь — идеальный баланс.</p>
+    </div>
+    <div class="tip-card">
+      <span class="tip-emoji">🦟</span>
+      <div class="tip-title">Здоровье</div>
+      <p class="tip-text">Репеллент обязателен для природных маршрутов. Кремы от солнца SPF50+. Вода — только из бутылок. Желудочные таблетки на всякий случай.</p>
+    </div>
+    <div class="tip-card">
+      <span class="tip-emoji">📱</span>
+      <div class="tip-title">Связь</div>
+      <p class="tip-text">SIM Viettel или Mobifone — 150 тыс. VND за неделю с 4G. Есть в аэропорту и в любом магазине. Google Translate с вьетнамским работает хорошо.</p>
+    </div>
+    <div class="tip-card">
+      <span class="tip-emoji">🍜</span>
+      <div class="tip-title">Еда</div>
+      <p class="tip-text">Bún bò Huế (суп с говядиной), bánh mì, bún chả — всё дешевле на рынках и у уличных торговцев. Тарелка фо — 40–60 тыс. VND.</p>
+    </div>
+    <div class="tip-card">
+      <span class="tip-emoji">⚠️</span>
+      <div class="tip-title">Безопасность</div>
+      <p class="tip-text">Не оставляйте вещи на пляже. На рынках держите телефон в кармане. Аренда мотобайка — шлем обязателен. Договоренности фиксируйте письменно.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">НЯ<span>ЧАН</span><br>2026</div>
+    <p style="font-family:'Fraunces',serif;font-style:italic;font-size:0.85rem;color:rgba(245,239,227,0.35);margin-top:0.75rem;font-weight:300">Полный путеводитель по жемчужине<br>Южного Вьетнама</p>
+  </div>
+  <div class="footer-info">
+    <div>32+ локации · 8 категорий</div>
+    <div>Актуально на 2026 год</div>
+    <div>Данные: Google Maps · Vietnam Tourism</div>
+    <div style="margin-top:0.5rem;color:rgba(245,239,227,0.15)">Курс: 1000 VND ≈ 3.5 ₽</div>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0;
+  let ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.style.transform = `translate(${mouseX - 6}px, ${mouseY - 6}px)`;
+  });
+
+  function animateRing() {
+    ringX += (mouseX - ringX - 18) * 0.12;
+    ringY += (mouseY - ringY - 18) * 0.12;
+    cursorRing.style.transform = `translate(${ringX}px, ${ringY}px)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform += ' scale(2)';
+      cursorRing.style.opacity = '1';
+      cursorRing.style.transform += ' scale(1.5)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursorRing.style.opacity = '0.5';
+    });
+  });
+
+  // Filter functionality
+  function filterCards(type) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+
+    document.querySelectorAll('.card').forEach(card => {
+      if (type === 'all') {
+        card.classList.remove('hidden');
+        return;
+      }
+      const tags = card.dataset.tags || '';
+      if (tags.includes(type)) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  }
+
+  // Intersection Observer for animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.animationDelay = `${(i % 6) * 0.08}s`;
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.card').forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(24px)';
+    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(card);
+  });
+
+  // Active nav highlighting
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 200;
+      if (window.scrollY >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+    navLinks.forEach(link => {
+      link.style.color = '';
+      if (link.getAttribute('href') === `#${current}`) {
+        link.style.color = 'var(--coral)';
+      }
+    });
+  });
+</script>
+</body>
+</html>

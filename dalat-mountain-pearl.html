@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>История Далата — Горная жемчужина Вьетнама</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0d0b;
+    --bg2: #161410;
+    --bg3: #1d1a16;
+    --gold: #c9a96e;
+    --gold-light: #e8cb96;
+    --gold-dim: #7a6542;
+    --cream: #f0e8d8;
+    --cream-dim: #b5a98c;
+    --text: #d8cfc0;
+    --text-dim: #8a8070;
+    --accent-teal: #5db8a0;
+    --accent-blue: #6b9cc9;
+    --accent-coral: #d47a5a;
+    --accent-purple: #9b80c4;
+    --accent-green: #7aad72;
+    --accent-amber: #d4a843;
+    --border: rgba(201,169,110,0.18);
+    --border-strong: rgba(201,169,110,0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* ========= HERO ========= */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, #1e1810 0%, var(--bg) 70%);
+  }
+
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(201,169,110,0.04) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(93,184,160,0.04) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,169,110,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,169,110,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+    padding: 3rem 2rem;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 300;
+    line-height: 0.95;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-subtitle {
+    font-size: 14px;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+    margin-bottom: 3rem;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--border);
+    padding-top: 2rem;
+    margin-top: 2rem;
+  }
+
+  .hero-stat { text-align: center; }
+  .hero-stat-n {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+    display: block;
+  }
+  .hero-stat-l {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-top: 4px;
+    display: block;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-dim);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    animation: fadeUpDown 2s ease-in-out infinite;
+  }
+  .scroll-hint-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold-dim), transparent);
+  }
+
+  @keyframes fadeUpDown {
+    0%, 100% { opacity: 0.4; transform: translateX(-50%) translateY(0); }
+    50% { opacity: 1; transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ========= INTRO STRIP ========= */
+  .intro-strip {
+    background: var(--bg3);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  .intro-strip p {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 16px;
+    color: var(--text-dim);
+    line-height: 1.8;
+  }
+
+  .intro-strip p strong {
+    color: var(--gold-light);
+    font-weight: 500;
+  }
+
+  /* ========= TIMELINE ========= */
+  .timeline-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-title {
+    text-align: center;
+    margin-bottom: 5rem;
+  }
+  .section-title h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--cream);
+  }
+  .section-title .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+  .section-title .divider-line { flex: 1; max-width: 80px; height: 1px; background: var(--border-strong); }
+  .section-title .divider-dot { width: 5px; height: 5px; background: var(--gold); border-radius: 50%; }
+
+  .decade-entry {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 0 2.5rem;
+    margin-bottom: 4rem;
+    position: relative;
+  }
+
+  .decade-entry::before {
+    content: '';
+    position: absolute;
+    left: 119px;
+    top: 56px;
+    bottom: -64px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--border-strong), transparent);
+    pointer-events: none;
+  }
+  .decade-entry:last-child::before { display: none; }
+
+  .decade-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 4px;
+  }
+
+  .decade-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: var(--bg);
+    flex-shrink: 0;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .decade-year-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .decade-sub-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-align: center;
+    margin-top: 4px;
+    letter-spacing: 0.06em;
+  }
+
+  .decade-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-color, var(--gold));
+    border-radius: 2px;
+    padding: 1.75rem 2rem 2rem;
+    transition: border-color 0.3s;
+  }
+
+  .decade-header {
+    margin-bottom: 1rem;
+  }
+
+  .decade-period-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+
+  .decade-theme {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-color, var(--gold));
+    font-weight: 500;
+  }
+
+  .decade-text {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .decade-text p + p { margin-top: 0.75rem; }
+
+  .builds-section { margin-bottom: 1.5rem; }
+
+  .builds-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 0.6rem;
+  }
+
+  .builds-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .build-chip {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border-strong);
+    color: var(--cream-dim);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  .impact-section {
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+  }
+
+  .impact-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-color, var(--gold));
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .impact-text {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  .impact-text strong {
+    color: var(--cream-dim);
+    font-weight: 500;
+  }
+
+  /* Decade colors */
+  .era-1 { --accent-color: #c9a96e; }
+  .era-2 { --accent-color: #6b9cc9; }
+  .era-3 { --accent-color: #7aad72; }
+  .era-4 { --accent-color: #d4a843; }
+  .era-5 { --accent-color: #9b80c4; }
+  .era-6 { --accent-color: #d47a5a; }
+  .era-7 { --accent-color: #5db8a0; }
+  .era-8 { --accent-color: #c97a7a; }
+  .era-9 { --accent-color: #7a9ec9; }
+  .era-10 { --accent-color: #5db8a0; }
+  .era-11 { --accent-color: #c9a96e; }
+  .era-12 { --accent-color: #9b80c4; }
+
+  .era-1 .decade-year-label { color: #c9a96e; }
+  .era-2 .decade-year-label { color: #6b9cc9; }
+  .era-3 .decade-year-label { color: #7aad72; }
+  .era-4 .decade-year-label { color: #d4a843; }
+  .era-5 .decade-year-label { color: #9b80c4; }
+  .era-6 .decade-year-label { color: #d47a5a; }
+  .era-7 .decade-year-label { color: #5db8a0; }
+  .era-8 .decade-year-label { color: #c97a7a; }
+  .era-9 .decade-year-label { color: #7a9ec9; }
+  .era-10 .decade-year-label { color: #5db8a0; }
+  .era-11 .decade-year-label { color: #c9a96e; }
+  .era-12 .decade-year-label { color: #9b80c4; }
+
+  .era-1 .decade-dot { border-color: #c9a96e; }
+  .era-2 .decade-dot { border-color: #6b9cc9; }
+  .era-3 .decade-dot { border-color: #7aad72; }
+  .era-4 .decade-dot { border-color: #d4a843; }
+  .era-5 .decade-dot { border-color: #9b80c4; }
+  .era-6 .decade-dot { border-color: #d47a5a; }
+  .era-7 .decade-dot { border-color: #5db8a0; }
+  .era-8 .decade-dot { border-color: #c97a7a; }
+  .era-9 .decade-dot { border-color: #7a9ec9; }
+  .era-10 .decade-dot { border-color: #5db8a0; }
+  .era-11 .decade-dot { border-color: #c9a96e; }
+  .era-12 .decade-dot { border-color: #9b80c4; }
+
+  /* ========= FOOTER ========= */
+  .page-footer {
+    background: var(--bg3);
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .page-footer p {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .page-footer .footer-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--cream-dim);
+    margin-bottom: 1rem;
+  }
+
+  /* ========= RESPONSIVE ========= */
+  @media (max-width: 640px) {
+    .decade-entry {
+      grid-template-columns: 72px 1fr;
+      gap: 0 1rem;
+    }
+    .decade-entry::before { left: 71px; }
+    .decade-year-label { font-size: 18px; }
+    .decade-card { padding: 1.25rem 1rem 1.25rem; }
+    .hero-stats { gap: 1.5rem; }
+    .hero h1 { font-size: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Вьетнам · Провинция Лам Донг · 1500 м над уровнем моря</p>
+    <h1>История<br><em>Далата</em></h1>
+    <p class="hero-subtitle">От первых экспедиций Ерсена до современного туристического центра — 130 лет горной жемчужины Вьетнама</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-n">1893</span>
+        <span class="hero-stat-l">Год открытия</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-n">1 500 м</span>
+        <span class="hero-stat-l">Высота</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-n">391 км²</span>
+        <span class="hero-stat-l">Площадь</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-n">~20°C</span>
+        <span class="hero-stat-l">Средняя t°</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-n">8+ млн</span>
+        <span class="hero-stat-l">Туристов в год</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-hint-line"></div>
+    <span>Листать</span>
+  </div>
+</section>
+
+<!-- INTRO -->
+<div class="intro-strip">
+  <p>Далат — единственный крупный город Вьетнама, <strong>целенаправленно спроектированный</strong> как колониальный горный курорт. Его история — редкий случай, когда климат определил судьбу целого города: прохлада плато Лангбианг привлекла французов, сохранила уникальную архитектуру через три войны и сделала возможной <strong>цветочную и овощную революцию</strong>, которой сегодня питается половина Южного Вьетнама.</p>
+</div>
+
+<!-- TIMELINE -->
+<div class="timeline-section">
+  <div class="section-title">
+    <h2>Хронология города</h2>
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-dot"></div>
+      <div class="divider-line"></div>
+    </div>
+  </div>
+
+  <!-- 1893–1900 -->
+  <div class="decade-entry era-1">
+    <div class="decade-left">
+      <div class="decade-dot"></div>
+      <div class="decade-year-label">1893</div>
+      <div class="decade-sub-label">–1900</div>
+    </div>
+    <div class="decade-card">
+      <div class="decade-header">
+        <div class="decade-period-title">Открытие и первые экспедиции</div>
+        <div class="decade-theme">Истоки · Исследование плато</div>
+      </div>
+      <div class="decade-text">
+        <p>21 июня 1893 года швейцарский врач Александр Ерсен (1863–1943), работавший в Пастеровском институте в Нха Транге, достиг плато Лангбианг через перевал Прен. В своём дневнике он записал: «Передо мной открылось нетронутое плато, напоминавшее волнующийся зелёный океан». Плато было населено народностью К'хо (ветви Лат, Чил и Сре), которые жили здесь с незапамятных времён. Ерсен немедленно сообщил в Пастеровский институт и французской администрации об исключительном климате этих мест.</p>
+        <p>Название «Да Лат» происходит от слов К'хо: «Дa» — земля/вода, «Лат» — народность Лат, то есть буквально «земля народа Лат». Чуть позже европейцы предложили красивую латинскую трактовку: «Dat Aliis Laetitiam Aliis Temperiem» — «Одним дарит радость, другим — прохладу». В конце 1893 года Ерсен совершил ещё одну экспедицию по нагорью. В 1899 году Ерсен написал доклад генерал-губернатору Индокитая Полю Думеру, рекомендуя плато как место для курортного города — с оговоркой, что оптимальное место для базирования он видит в Данкии (13 км к северо-западу от нынешнего центра). Думер в 1900 году выбрал более удобное место — собственно Далат.</p>
+      </div>
+      <div class="builds-section">
+        <div class="builds-label">Ключевые события</div>
+        <div class="builds-list">
+          <span class="build-chip">21 июня 1893 — дата открытия плато Ерсеном</span>
+          <span class="build-chip">Первые топографические карты плато</span>
+          <span class="build-chip">Доклад Думеру (1899)</span>
+          <span class="build-chip">Экспериментальный форпост в Данкии</span>
+        </div>
+      </div>
+      <div class="impact-section">
+        <div class="impact-label">Историческое значение</div>
+        <div class="impact-text">Экспедиция Ерсена заложила основу. Климат плато — прохладный и сухой при +15…+20°C круглый год — был официально признан исключительно благоприятным для европейцев. Это предрешило весь характер Далата как города-курорта и санатория, а не торгового или военного центра.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1900–1910 -->
+  <div class="decade-entry era-2">
+    <div class="decade-left">
+      <div class="decade-dot"></div>
+      <div class="decade-year-label">1900</div>
+      <div class="decade-sub-label">–1910</div>
+    </div>
+    <div class="decade-card">
+      <div class="decade-header">
+        <div class="decade-period-title">Проектирование горного курорта</div>
+        <div class="decade-theme">Основание · Первые постройки</div>
+      </div>
+      <div class="decade-text">
+        <p>В 1900 году генерал-губернатор Поль Думер официально выбрал Далат (а не Данкию) местом строительства горного курорта Индокитая. Начались работы по прокладке дорог от побережья. В 1905 году официально стартовало строительство города: разбита первая дорожная сеть, возведены первые административные бунгало. В 1907 году часть французской колониальной администрации переехала в Далат на летний период. Начались первые посадки европейских растений: рапс, клубника, артишоки, мимоза, роза — завезённые из Франции и Алжира.</p>
+        <p>В 1908 году по распоряжению Думера было принято решение о строительстве горной железной дороги Тхапчам–Далат (84 км) и начался первый этап её прокладки. Первый участок от Тхапчама до Сонг Фа (41 км по равнине) строился с 1908 по 1919 год. Одновременно велись работы по устройству водоснабжения и планированию городских кварталов.</p>
+      </div>
+      <div class="builds-section">
+        <div class="builds-label">Построено и основано</div>
+        <div class="builds-list">
+          <span class="build-chip">Первые административные бунгало (1905)</span>
+          <span class="build-chip">Грунтовая дорога к плато</span>
+          <span class="build-chip">Начало стр-ва ж/д Тхапчам–Далат (1908)</span>
+          <span class="build-chip">Первые европейские сады и огороды</span>
+          <span class="build-chip">Метеорологическая станция</span>
+        </div>
+      </div>
+      <div class="impact-section">
+        <div class="impact-label">Историческое значение</div>
+        <div class="impact-text">Решение Думера в 1900 году закрепило за Далатом статус запланированного города. Европейские растения, впервые высаженные в этот период, стали прародителями нынешней цветочной и овощной индустрии, которая кормит половину Южного Вьетнама.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1910–1920 -->
+  <div class="decade-entry era-3">
+    <div class="decade-left">
+      <div class="decade-dot"></div>
+      <div class="decade-year-label">1910</div>
+      <div class="decade-sub-label">–1922</div>
+    </div>
+    <div class="decade-card">
+      <div class="decade-header">
+        <div class="decade-period-title">Строительство инфраструктуры и план Эбрара</div>
+        <div class="decade-theme">Планирование · Архитектурная концепция</div>
+      </div>
+      <div class="decade-text">
+        <p>Ключевое десятилетие для физического оформления города. Около 1918 года была построена первая электростанция, в 1920 году — водопроводная станция. Архитектор Эрнест Эбрар разработал новый генеральный план (принятый в 1923 году), рассчитанный на 300 000 жителей, с бульварами, парками, административным центром вокруг искусственного озера Суан Хыонг. Эбрар создавал «индокитайский стиль» — сочетание французской классики с местными мотивами. В 1916 году началось строительство Langbian Palace Hotel (будущего Dalat Palace) — первого отеля высшего класса, призванного привлечь высшее общество Сайгона.</p>
+        <p>В 1919 году был завершён первый участок железной дороги Тхапчам–Сонг Фа (41 км). Параллельно высаживались тысячи сосен Pinus kesiya, которые стали символом и «торговой маркой» города. В 1916 году Хюэский двор официально провозгласил основание города Далат.</p>
+      </div>
+      <div class="builds-section">
+        <div class="builds-label">Построено и основано</div>
+        <div class="builds-list">
+          <span class="build-chip">Электростанция (~1918)</span>
+          <span class="build-chip">Водопроводная станция (1920)</span>
+          <span class="build-chip">Начало стр-ва Langbian Palace Hotel (1916)</span>
+          <span class="build-chip">Ж/д Тхапчам–Сонг Фа завершена (1919)</span>
+          <span class="build-chip">Первый участок центр. рынка</span>
+          <span class="build-chip">Хвойные плантации Pinus kesiya</span>
+          <span class="build-chip">Официальное основание города (1916)</span>
+        </div>
+      </div>
+      <div class="impact-section">
+        <div class="impact-label">Историческое значение</div>
+        <div class="impact-text">Водо- и электроснабжение сделали Далат городом круглогодичного проживания. Сосновые леса, высаженные в эти годы, сегодня являются охраняемым экологическим наследием и главным визуальным образом города. 1916 год — официальная дата основания Далата как административного образования.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1922–1932 -->
+  <div class="decade-entry era-4">
+    <div class="decade-left">
+      <div class="decade-dot"></div>
+      <div class="decade-year-label">1922</div>
+      <div class="decade-sub-label">–1932</div>
+    </div>
+    <div class="decade-card">
+      <div class="decade-header">
+        <div class="decade-period-title">Дворцы, лицей и горная дорога</div>
+        <div class="decade-theme">Расцвет · Символы колониального Далата</div>
+      </div>
+      <div class="decade-text">
+        <p>В 1922 году открылся Langbian Palace Hotel — крупнейшее здание в округе, ставшее центром европейской жизни. В том же году архитектор Эбрар приступил к реализации своего генерального плана: город обрёл регулярную планировку, центральное озеро Суан Хыонг (создано с помощью дамбы на реке Камли), административные кварталы. В 1926 году началось строительство двух школьных зданий: Petit Lycée завершили в 1927 году, Grand Lycée — в 1935-м. 16 июля 1927 года декретом официально основан Petit Lycée de Dalat — первая ступень того, что позже стало Lycée Yersin. Здание признано Международным союзом архитекторов одним из 1000 уникальных сооружений XX века.</p>
+        <p>В 1932 году линия горной зубчатой железной дороги (Crémaillère) наконец достигла Далата — через 24 года после начала строительства. Дорога длиной 84 км включала три участка зубчатого полотна и пять тоннелей. Станция Далат была спроектирована французскими архитекторами Монсе и Реверон по образцу южнофранцузских вокзалов, с тремя остроконечными шпилями в форме вершин Лангбианга. Полностью работы на станции завершились в 1938 году.</p>
+      </div>
+      <div class="builds-section">
+        <div class="builds-label">Построено и основано</div>
+        <div class="builds-list">
+          <span class="build-chip">Langbian Palace Hotel (открыт 1922)</span>
+          <span class="build-chip">Озеро Суан Хыонг — дамба и благоустройство</span>
+          <span class="build-chip">Petit Lycée de Dalat (1927)</span>
+          <span class="build-chip">Ж/д достигла Далата (1932)</span>
+          <span class="build-chip">Вокзал Далата (1932–1938)</span>
+          <span class="build-chip">Первое поле для гольфа (1927)</span>
+        </div>
+      </div>
+      <div class="impact-section">
+        <div class="impact-label">Историческое значение</div>
+        <div class="impact-text">Железная дорога сократила путь из Сайгона с нескольких дней до одного, открыв Далат массовому туризму. Вокзал признан национальным архитектурным памятником в 2001 году. Lycée Yersin воспитал поколения вьетнамской интеллигенции — от политиков до учёных. Оба здания сегодня являются главными туристическими достопримечательностями.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1930–1945 -->
+  <div class="decade-entry era-5">
+    <div class="decade-left">
+      <div class="decade-dot"></div>
+      <div class="decade-year-label">1930</div>
+      <div class="decade-sub-label">–1945</div>
+    </div>
+    <div class="decade-card">
+      <div class="decade-header">
+        <div class="decade-period-title">Золотой век и японская оккупация</div>
+        <div class="decade-theme">Зенит · Война · Первые знаки перемен</div>
+      </div>
+      <div class="decade-text">
+        <p>1930-е — пик колониального расцвета. Население достигло 10 000 человек, работало более 200 французских вилл. 19 июля 1931 года заложен первый камень Собора Святого Николая (местное название — «Кон Га», Церковь Петуха) — строительство завершилось 25 января 1942 года. Собор 47 м высотой с бронзовым петухом-флюгером на шпиле стал главной доминантой городского силуэта. В 1935 году два школьных здания получили единое название Lycée Yersin. Активно развивался экспорт клубники, артишоков и цветов в Сайгон, а затем — авиапочтой — во Францию.</p>
+        <p>В 1940 году японские войска вошли в Индокитай. Японские офицеры заняли французские виллы, однако сам город почти не пострадал. 9 марта 1945 года Япония провела военный переворот, полностью отстранив французскую администрацию. После капитуляции Японии в августе 1945 года Хо Ши Мин провозгласил независимость Вьетнама.</p>
+      </div>
+      <div class="builds-section">
+        <div class="builds-label">Построено и основано</div>
+        <div class="builds-list">
+          <span class="build-chip">Собор Святого Николая (1931–1942)</span>
+          <span class="build-chip">Grand Lycée — завершён (1935)</span>
+          <span class="build-chip">Lycée Yersin — единое название (1935)</span>
+          <span class="build-chip">Цветочный сад Далата (сер. 1930-х)</span>
+          <span class="build-chip">Первый экспорт цветов в Европу</span>
+        </div>
+      </div>
+      <div class="impact-section">
+        <div class="impact-label">Историческое значение</div>
+        <div class="impact-text">Собор Святого Николая — действующий до сих пор главный католический собор Далата и один из самых узнаваемых архитектурных символов города. Японская оккупация парадоксально сохранила большинство построек нетронутыми: удалённость плато делала его малоинтересным для военных операций.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1945–1954 -->
+  <div class="decade-entry era-6">
+    <div class="decade-left">
+      <div class="decade-dot"></div>
+      <div class="decade-year-label">1945</div>
+      <div class="decade-sub-label">–1954</div>
+    </div>
+    <div class="decade-card">
+      <div class="decade-header">
+        <div class="decade-period-title">Далатские конференции и Первая Индокитайская война</div>
+        <div class="decade-theme">Дипломатия · Война · Беженцы</div>
+      </div>
+      <div class="decade-text">
+        <p>В апреле–мае 1946 года в Далате прошла первая Далатская конференция — переговоры между представителями Демократической Республики Вьетнам и Францией. В августе 1946 года там же состоялась вторая конференция. Обе завершились безрезультатно, а в декабре 1946 года началась Первая Индокитайская война. Французы использовали Далат как стратегический горный опорный пункт и курортный тыл для офицерского корпуса. Боевые действия шли в низинах, Далат оставался относительно безопасным «островом».</p>
+        <p>Население резко выросло за счёт беженцев из охваченных боями прибрежных провинций. Центральный рынок расширялся стихийно. В 1949 году было провозглашено государство Вьетнам (при Бао Дае) — номинально независимое, ассоциированное с Францией. После Женевских соглашений 1954 года Далат отошёл к Республике Вьетнам (Южный Вьетнам).</p>
+      </div>
+      <div class="builds-section">
+        <div class="builds-label">Ключевые события</div>
+        <div class="builds-list">
+          <span class="build-chip">I и II Далатские конференции (1946)</span>
+          <span class="build-chip">Французские военные укрепления</span>
+          <span class="build-chip">Военный госпиталь</span>
+          <span class="build-chip">Стихийное расширение рынка</span>
+        </div>
+      </div>
+      <div class="impact-section">
+        <div class="impact-label">Историческое значение</div>
+        <div class="impact-text">Далатские конференции 1946 года — первые международные переговоры в истории независимого Вьетнама — вошли в учебники истории. Статус «безопасного острова» в годы войны сохранил колониальное архитектурное наследие почти нетронутым — факт, не имеющий аналогов в Индокитае.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1955–1963 -->
+  <div class="decade-entry era-7">
+    <div class="decade-left">
+      <div class="decade-dot"></div>
+      <div class="decade-year-label">1955</div>
+      <div class="decade-sub-label">–1963</div>
+    </div>
+    <div class="decade-card">
+      <div class="decade-header">
+        <div class="decade-period-title">Южный Вьетнам: университет и ядерный реактор</div>
+        <div class="decade-theme">Наука · Образование · Американский период</div>
+      </div>
+      <div class="decade-text">
+        <p>При президенте Нго Динь Зьеме Далат обрёл новый статус. В 1957 году основан Университет Далата (Viện Đại học Đà Lạt) — первый католический университет Вьетнама при поддержке епископа Симона Хоа Нгуен Ван Хиена. Одновременно открылось Военное училище (École Militaire Interarmes), готовившее офицеров южновьетнамской армии — за годы существования через него прошли тысячи кадровых военных. Расширился аэропорт Лиен Кхыонг, строились новые отели и виллы.</p>
+        <p>В 1963 году при поддержке США по программе «Атом для мира» (Atoms for Peace) запущен ядерный исследовательский реактор TRIGA Mark-II мощностью 250 кВт — первый в Юго-Восточной Азии. Реактор разместился в Институте атомных исследований Далата. 26 февраля 1963 года он достиг полной мощности, официальное начало работы — 3 марта 1963 года. В конце 1960-х реактор был остановлен (1968), а перед сдачей города в 1975 году американское ядерное топливо было вывезено обратно в США.</p>
+      </div>
+      <div class="builds-section">
+        <div class="builds-label">Построено и основано</div>
+        <div class="builds-list">
+          <span class="build-chip">Университет Далата (1957)</span>
+          <span class="build-chip">Военное училище</span>
+          <span class="build-chip">Ядерный реактор TRIGA Mark-II (1963)</span>
+          <span class="build-chip">Расширение аэропорта Лиен Кхыонг</span>
+          <span class="build-chip">Президентский дворец Dinh III</span>
+        </div>
+      </div>
+      <div class="impact-section">
+        <div class="impact-label">Историческое значение</div>
+        <div class="impact-text">Ядерный реактор Далата — первый в Юго-Восточной Азии — сделал город научным центром. Университет Далата заложил академическую традицию, существующую по сей день. Военное училище подготовило офицерский корпус, ставший ключевым участником событий Вьетнамской войны.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1963–1975 -->
+  <div class="decade-entry era-8">
+    <div class="decade-left">
+      <div class="decade-dot"></div>
+      <div class="decade-year-label">1963</div>
+      <div class="decade-sub-label">–1975</div>
+    </div>
+    <div class="decade-card">
+      <div class="decade-header">
+        <div class="decade-period-title">Вьетнамская война и освобождение</div>
+        <div class="decade-theme">Война · Тет · Мирная сдача</div>
+      </div>
+      <div class="decade-text">
+        <p>Война обходила Далат стороной: высокогорное расположение и статус «нейтрального» курорта делали его убежищем для богатых семей Сайгона и дипломатов. В январе 1968 года наступление Тет потрясло весь Вьетнам: в Далате произошли уличные бои, часть кварталов была занята силами ВПФ — однако через несколько дней город был отбит, потери архитектурного фонда оказались минимальными. С 1972 года железнодорожная линия была фактически выведена из строя боевыми действиями.</p>
+        <p>3 апреля 1975 года — за 27 дней до падения Сайгона — силы Северного Вьетнама без боя вошли в Далат. Местная администрация Южного Вьетнама капитулировала. Незадолго до этого, 31 марта 1975 года, ядерное топливо из реактора было вывезено в США — инфраструктура реактора осталась нетронутой.</p>
+      </div>
+      <div class="builds-section">
+        <div class="builds-label">Ключевые события</div>
+        <div class="builds-list">
+          <span class="build-chip">Наступление Тет в Далате (1968)</span>
+          <span class="build-chip">Ж/д разрушена (1972)</span>
+          <span class="build-chip">Реактор остановлен (1968); топливо вывезено (1975)</span>
+          <span class="build-chip">Мирная сдача города (3 апреля 1975)</span>
+        </div>
+      </div>
+      <div class="impact-section">
+        <div class="impact-label">Историческое значение</div>
+        <div class="impact-text">Сдача города без боёв 3 апреля 1975 года — уникальное событие в истории войны. Далат остался с нетронутым архитектурным наследием, в отличие от сотен других вьетнамских городов. Именно это решило его судьбу как туристического центра в последующие десятилетия.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1975–1986 -->
+  <div class="decade-entry era-9">
+    <div class="decade-left">
+      <div class="decade-dot"></div>
+      <div class="decade-year-label">1975</div>
+      <div class="decade-sub-label">–1986</div>
+    </div>
+    <div class="decade-card">
+      <div class="decade-header">
+        <div class="decade-period-title">Социалистический период: национализация и консервация</div>
+        <div class="decade-theme">Дефицит · Запустение · Невольное сохранение</div>
+      </div>
+      <div class="decade-text">
+        <p>После воссоединения Вьетнама Далат вошёл в состав новообразованной провинции Лам Донг (1976). Около 2 000 французских вилл были национализированы: часть превращена в государственные учреждения и пансионаты, часть брошена — без капитального ремонта они постепенно ветшали. Университет Далата был реорганизован в педагогический институт с ограниченным набором специальностей. Туризм практически прекратился: иностранцев не пускали, внутренние поездки были ограничены разрешительной системой.</p>
+        <p>В 1975–1981 годах реактор простаивал, охладитель в бассейне ухудшился. В 1982–1984 годах при помощи Советского Союза реактор был реконструирован и модернизирован: мощность увеличена до 500 кВт, установлено советское топливо на основе ВОУ (ВВР-М2). 20 марта 1984 года реконструированный реактор был официально запущен. Экономика держалась на сельском хозяйстве — цветы, овощи, чай и кофе — однако система колхозов снижала продуктивность.</p>
+      </div>
+      <div class="builds-section">
+        <div class="builds-label">Изменения периода</div>
+        <div class="builds-list">
+          <span class="build-chip">Национализация ~2 000 вилл (1976)</span>
+          <span class="build-chip">Реорганизация университета</span>
+          <span class="build-chip">Советская реконструкция реактора (1982–1984)</span>
+          <span class="build-chip">Реактор перезапущен на 500 кВт (20.03.1984)</span>
+        </div>
+      </div>
+      <div class="impact-section">
+        <div class="impact-label">Историческое значение</div>
+        <div class="impact-text"><strong>Парадокс запустения:</strong> отсутствие ресурсов для сноса и перестройки сохранило уникальный колониальный облик города. Когда в 1986 году начались реформы Дой Мой, Далат оказался с нетронутым архитектурным наследием, ставшим его главным конкурентным преимуществом. Реактор, перезапущенный в 1984 году, работает до сих пор — единственный действующий ядерный реактор Вьетнама.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1986–2000 -->
+  <div class="decade-entry era-10">
+    <div class="decade-left">
+      <div class="decade-dot"></div>
+      <div class="decade-year-label">1986</div>
+      <div class="decade-sub-lab">–2000</div>
+      <div class="decade-sub-label">–2000</div>
+    </div>
+    <div class="decade-card">
+      <div class="decade-header">
+        <div class="decade-period-title">Реформы Дой Мой: возрождение и цветочный бум</div>
+        <div class="decade-theme">Либерализация · Туризм · Цветочная экономика</div>
+      </div>
+      <div class="decade-text">
+        <p>Рыночные реформы Дой Мой радикально изменили Далат. Иностранцам открыли въезд — первыми потянулись туристы из Франции, СССР/России, Австралии. Частные теплицы появились повсеместно: к концу 1990-х Далат поставлял 70–80% всех срезанных цветов Южного Вьетнама. Это создало новый средний класс местных фермеров-цветоводов. Открылись частные рестораны, кафе, гостевые дома — возникла уникальная далатская кухня на стыке французской и вьетнамской традиций.</p>
+        <p>В 1991 году частично восстановлен 7-километровый туристический участок железной дороги Далат–Трай Мат. В 1993 году Langbian Palace Hotel прошёл масштабную реставрацию; в 1995 году он вновь открылся под названием Dalat Palace Heritage Hotel как отель 5 звёзд. В 1994 году отстроен новый Центральный рынок Далата. В 1994 году плато Лангбианг получило статус биосферного заповедника ЮНЕСКО. Университет Далата вернул полноценный академический статус.</p>
+      </div>
+      <div class="builds-section">
+        <div class="builds-label">Построено и восстановлено</div>
+        <div class="builds-list">
+          <span class="build-chip">Туристическая ж/д 7 км (1991)</span>
+          <span class="build-chip">Реставрация Dalat Palace Hotel (1993)</span>
+          <span class="build-chip">Открытие Dalat Palace (1995)</span>
+          <span class="build-chip">Новый Центральный рынок (1994)</span>
+          <span class="build-chip">Биосфера ЮНЕСКО Лангбианг (1994)</span>
+          <span class="build-chip">Массовые теплицы для цветов</span>
+        </div>
+      </div>
+      <div class="impact-section">
+        <div class="impact-label">Историческое значение</div>
+        <div class="impact-text">Дой Мой превратил Далат в витрину успеха реформ. Цветочная экономика создала устойчивую специализацию — сегодня Далат называют «Цветочной столицей Вьетнама». Открытие для иностранцев дало старт гастрономическому туризму и кофейной культуре, ставшей визитной карточкой города.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2000–2015 -->
+  <div class="decade-entry era-11">
+    <div class="decade-left">
+      <div class="decade-dot"></div>
+      <div class="decade-year-label">2000</div>
+      <div class="decade-sub-label">–2015</div>
+    </div>
+    <div class="decade-card">
+      <div class="decade-header">
+        <div class="decade-period-title">Туристический бум: Crazy House и кофейная революция</div>
+        <div class="decade-theme">Экотуризм · Икониченость · Рост</div>
+      </div>
+      <div class="decade-text">
+        <p>2000-е — стремительный рост туризма: с 1 миллиона туристов в год до более чем 5 миллионов к 2015 году. Построены десятки отелей всех категорий. Долина Любви (Thung Lũng Tình Yêu) благоустроена и стала одним из главных туристических комплексов. Главным архитектурным феноменом стал «Безумный дом» (Crazy House, Hang Nga) — биоморфная гостиница архитектора Данг Вьет Нга (дочери бывшего президента ДРВ Чыонг Тиня), строившаяся непрерывно с 1990 года. Проект вошёл во множество мировых рейтингов самых необычных зданий.</p>
+        <p>В 2001 году вокзал Далата признан национальным архитектурным памятником. В 2009 году реконструирован аэропорт Лиен Кхыонг с открытием международных рейсов. Расцвела сцена независимых кафе: сотни заведений в стиле ретро, в лесу, с видами на горы. Далат занял нишу «романтического, туманного города» на туристической карте Вьетнама.</p>
+      </div>
+      <div class="builds-section">
+        <div class="builds-label">Построено и открыто</div>
+        <div class="builds-list">
+          <span class="build-chip">Crazy House — активное строительство (с 1990)</span>
+          <span class="build-chip">Вокзал — нац. памятник (2001)</span>
+          <span class="build-chip">Реконструкция аэропорта (2009)</span>
+          <span class="build-chip">Благоустройство Долины Любви</span>
+          <span class="build-chip">500+ тематических кафе</span>
+          <span class="build-chip">Ночной рынок Далата</span>
+        </div>
+      </div>
+      <div class="impact-section">
+        <div class="impact-label">Историческое значение</div>
+        <div class="impact-text">Crazy House стал иконическим символом в мировом масштабе, появившись в сотнях изданий. Международный аэропорт открыл прямой доступ для туристов из Азии. Кофейная культура 2000-х сформировала новую молодёжную идентичность города — «далатский кофе» превратился в бренд.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2015–н.в. -->
+  <div class="decade-entry era-12">
+    <div class="decade-left">
+      <div class="decade-dot"></div>
+      <div class="decade-year-label">2015</div>
+      <div class="decade-sub-label">–2024</div>
+    </div>
+    <div class="decade-card">
+      <div class="decade-header">
+        <div class="decade-period-title">Мегарост, пандемия и поиск баланса</div>
+        <div class="decade-theme">8 млн туристов · Covid · Устойчивость</div>
+      </div>
+      <div class="decade-text">
+        <p>К 2019 году Далат принимал около 8,5 миллиона туристов в год — невероятная цифра для города с населением около 250 000 человек. Открылась современная канатная дорога на холм Робин (Robin Hill), торгово-гостиничный комплекс Lâm Viên Square. Однако быстрый рост обнажил серьёзные проблемы: вырублены значительные площади лесов под теплицы и застройку, участились оползни, загрязнена река Камли сельскохозяйственными стоками.</p>
+        <p>COVID-19 в 2020–2021 годах обнулил туристический поток. Однако Далат восстановился быстрее прочих: вьетнамцы, лишённые заграничного отдыха, открыли для себя «внутреннее путешествие», и Далат стал главным его центром. В 2022–2024 годах провинция Лам Донг приняла план «умного города» до 2030 года: зелёные технологии в тепличном хозяйстве, велосипедная инфраструктура, ограничение высотного строительства в историческом центре. Ведётся реставрация более 100 исторических вилл.</p>
+      </div>
+      <div class="builds-section">
+        <div class="builds-label">Построено и открыто</div>
+        <div class="builds-list">
+          <span class="build-chip">Канатная дорога Robin Hill (2016)</span>
+          <span class="build-chip">Lâm Viên Square (2018–2019)</span>
+          <span class="build-chip">Программа Smart City (с 2022)</span>
+          <span class="build-chip">Велосипедная инфраструктура</span>
+          <span class="build-chip">Реставрация 100+ исторических вилл</span>
+          <span class="build-chip">Конференц-центр (2022)</span>
+        </div>
+      </div>
+      <div class="impact-section">
+        <div class="impact-label">Историческое значение</div>
+        <div class="impact-text">Далат стоит на перекрёстке: массовый туризм против сохранения идентичности. Ограничения высотного строительства в историческом центре — попытка сохранить облик, созданный французскими архитекторами более 100 лет назад. Переход к органическому тепличному хозяйству способен вернуть экологическое равновесие, утраченное в 2010-е.</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /timeline-section -->
+
+<!-- FOOTER -->
+<footer class="page-footer">
+  <div class="footer-title">Далат сегодня</div>
+  <p>Единственный крупный город Вьетнама, сохранивший более 1 500 французских колониальных вилл в живом состоянии. Плато Лангбианг — биосферный резерват ЮНЕСКО с 1994 года. Население города — около 280 000 человек (2024). Высота над уровнем моря: 1 500 м. Nicknames: «Город тысячи цветов», «Вечная весна», «Маленький Париж», «Город в тумане».</p>
+  <p style="margin-top: 1rem; font-size: 11px; opacity: 0.5;">Факты проверены по: Wikipedia, dalat.vn, dalatpalacehotel.com, vietnamheritage.com.vn, vietnamplus.vn, vinpearl.com, academia.edu. Составлено 2024.</p>
+</footer>
+
+</body>
+</html>

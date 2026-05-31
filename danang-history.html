@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>История Дананга — от Чампы до мегаполиса</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold:       #c9a84c;
+    --gold-light: #e8c97a;
+    --red:        #8b1a1a;
+    --ink:        #1a1208;
+    --parchment:  #f5ead6;
+    --sand:       #e8d9b8;
+    --sea:        #1b4f72;
+    --sea-light:  #2980b9;
+    --jade:       #1a6b4a;
+    --smoke:      #4a3f2f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Crimson Pro', Georgia, serif;
+    background: var(--ink);
+    color: var(--parchment);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+    opacity: .025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 4rem 2rem;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 110%, rgba(139,26,26,.45) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 50% 0%,   rgba(27,79,114,.5) 0%, transparent 65%),
+      linear-gradient(160deg, #0d0b06 0%, #1a1208 50%, #0a1520 100%);
+    position: relative; overflow: hidden;
+  }
+
+  .hero-map {
+    position: absolute; inset: 0; opacity: .07;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(201,168,76,.4) 60px),
+                      repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(201,168,76,.4) 60px);
+  }
+
+  .hero-dragon {
+    font-size: clamp(5rem, 15vw, 12rem);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 0 40px rgba(201,168,76,.6));
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(.65rem, 1.5vw, .85rem);
+    letter-spacing: .35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 1.05;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 40%, #a07830 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-style: italic;
+    color: rgba(245,234,214,.65);
+    max-width: 600px;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-scroll {
+    font-family: 'Cinzel', serif;
+    font-size: .75rem;
+    letter-spacing: .25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    opacity: .7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,9,5,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,.2);
+    padding: .75rem 2rem;
+    display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center;
+  }
+
+  nav a {
+    font-family: 'Cinzel', serif;
+    font-size: .7rem;
+    letter-spacing: .15em;
+    color: rgba(245,234,214,.55);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color .3s;
+  }
+
+  nav a:hover { color: var(--gold); }
+
+  /* ── MAIN LAYOUT ── */
+  main { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem 6rem; }
+
+  /* ── CHAPTER ── */
+  .chapter {
+    margin: 5rem 0 0;
+  }
+
+  .chapter-header {
+    display: flex; align-items: flex-start; gap: 2rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(201,168,76,.2);
+  }
+
+  .chapter-num {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 700;
+    color: rgba(201,168,76,.12);
+    line-height: 1;
+    min-width: 1ch;
+    flex-shrink: 0;
+  }
+
+  .chapter-meta { flex: 1; }
+
+  .chapter-era {
+    font-family: 'Cinzel', serif;
+    font-size: .7rem;
+    letter-spacing: .3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: .4rem;
+  }
+
+  .chapter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--parchment);
+  }
+
+  /* ── PROSE ── */
+  .prose {
+    font-size: clamp(1rem, 2vw, 1.18rem);
+    line-height: 1.85;
+    color: rgba(245,234,214,.82);
+    columns: 2 420px; column-gap: 3rem;
+  }
+
+  .prose p { margin-bottom: 1.2em; break-inside: avoid; }
+
+  .prose p:first-child::first-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 4em;
+    font-weight: 900;
+    float: left;
+    line-height: .75;
+    margin: .05em .12em 0 0;
+    color: var(--gold);
+  }
+
+  /* ── ACTORS GRID ── */
+  .actors {
+    margin: 3rem 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .actor-card {
+    background: linear-gradient(135deg, rgba(201,168,76,.06) 0%, rgba(255,255,255,.02) 100%);
+    border: 1px solid rgba(201,168,76,.18);
+    border-radius: 2px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s, border-color .3s;
+  }
+
+  .actor-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--gold);
+  }
+
+  .actor-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(201,168,76,.45);
+  }
+
+  .actor-icon { font-size: 2rem; margin-bottom: .6rem; }
+
+  .actor-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: .3rem;
+  }
+
+  .actor-role {
+    font-family: 'Cinzel', serif;
+    font-size: .62rem;
+    letter-spacing: .2em;
+    color: rgba(201,168,76,.55);
+    text-transform: uppercase;
+    margin-bottom: .7rem;
+  }
+
+  .actor-desc {
+    font-size: .95rem;
+    line-height: 1.65;
+    color: rgba(245,234,214,.7);
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { margin: 3rem 0; position: relative; }
+
+  .timeline::before {
+    content: '';
+    position: absolute; top: 0; bottom: 0; left: 120px;
+    width: 1px; background: rgba(201,168,76,.25);
+  }
+
+  .tl-item {
+    display: flex; gap: 2rem;
+    margin-bottom: 1.8rem;
+    align-items: flex-start;
+  }
+
+  .tl-year {
+    min-width: 110px; text-align: right;
+    font-family: 'Cinzel', serif;
+    font-size: .8rem;
+    letter-spacing: .1em;
+    color: var(--gold);
+    padding-top: .2rem;
+    flex-shrink: 0;
+  }
+
+  .tl-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--ink);
+    flex-shrink: 0; margin-top: .35rem;
+    position: relative; z-index: 1;
+    box-shadow: 0 0 8px rgba(201,168,76,.5);
+  }
+
+  .tl-text {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgba(245,234,214,.78);
+  }
+
+  .tl-text strong {
+    color: var(--parchment);
+    font-weight: 600;
+  }
+
+  /* ── BLOCKQUOTE / HIGHLIGHT BOX ── */
+  .highlight {
+    margin: 2.5rem 0;
+    padding: 1.8rem 2rem;
+    border-left: 3px solid var(--gold);
+    background: rgba(201,168,76,.05);
+    border-radius: 0 2px 2px 0;
+  }
+
+  .highlight p {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--parchment);
+    margin: 0;
+  }
+
+  .highlight cite {
+    display: block;
+    margin-top: .8rem;
+    font-family: 'Cinzel', serif;
+    font-size: .7rem;
+    letter-spacing: .2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-style: normal;
+  }
+
+  /* ── CONSEQUENCE BOX ── */
+  .consequences {
+    margin: 2.5rem 0;
+    background: linear-gradient(135deg, rgba(139,26,26,.15), rgba(27,79,114,.1));
+    border: 1px solid rgba(201,168,76,.2);
+    border-radius: 2px;
+    padding: 1.8rem 2rem;
+  }
+
+  .consequences h4 {
+    font-family: 'Cinzel', serif;
+    font-size: .75rem;
+    letter-spacing: .3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .consequences ul {
+    list-style: none; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: .8rem;
+  }
+
+  .consequences li {
+    font-size: .98rem;
+    line-height: 1.55;
+    color: rgba(245,234,214,.78);
+    padding-left: 1.2rem;
+    position: relative;
+  }
+
+  .consequences li::before {
+    content: '◆';
+    position: absolute; left: 0;
+    color: var(--gold);
+    font-size: .5rem;
+    top: .45em;
+  }
+
+  /* ── SECTION DIVIDER ── */
+  .divider {
+    text-align: center;
+    margin: 4rem 0 0;
+    color: rgba(201,168,76,.3);
+    font-size: 1.4rem;
+    letter-spacing: .8em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid rgba(201,168,76,.15);
+    font-family: 'Cinzel', serif;
+    font-size: .65rem;
+    letter-spacing: .2em;
+    color: rgba(201,168,76,.35);
+    text-transform: uppercase;
+  }
+
+  /* ── RESPONSIVE — iPhone optimised ── */
+  @media (max-width: 768px) {
+    /* viewport & safe areas */
+    .hero {
+      min-height: 100svh;
+      padding: max(3rem, env(safe-area-inset-top)) 1.25rem 3rem;
+    }
+
+    /* nav — scrollable, safe area aware */
+    nav {
+      padding: .65rem max(1rem, env(safe-area-inset-right))
+               .65rem max(1rem, env(safe-area-inset-left));
+      gap: .75rem 1rem;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      -webkit-overflow-scrolling: touch;
+    }
+    nav a {
+      font-size: .68rem;
+      white-space: nowrap;
+      padding: .35rem 0;
+      min-height: 44px;        /* Apple HIG touch target */
+      display: flex; align-items: center;
+    }
+
+    /* main padding respects notch */
+    main {
+      padding: 0 max(1rem, env(safe-area-inset-right)) 4rem
+               max(1rem, env(safe-area-inset-left));
+    }
+
+    .chapter { margin: 3.5rem 0 0; }
+
+    /* chapter header: stack vertically */
+    .chapter-header {
+      flex-direction: column;
+      gap: .75rem;
+      margin-bottom: 1.75rem;
+    }
+    .chapter-num { font-size: clamp(2.5rem, 12vw, 4rem); }
+
+    /* prose: single column */
+    .prose {
+      columns: 1;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+    .prose p:first-child::first-letter {
+      font-size: 3.2em;
+    }
+
+    /* actors: single column */
+    .actors {
+      grid-template-columns: 1fr;
+      margin: 2rem 0;
+      gap: 1rem;
+    }
+    .actor-card {
+      padding: 1.25rem 1rem 1.25rem 1.25rem;
+    }
+    /* disable hover lift (no hover on touch) */
+    .actor-card:hover { transform: none; }
+
+    /* timeline: compact for narrow screen */
+    .timeline::before { left: 68px; }
+    .tl-item { gap: 1rem; margin-bottom: 1.4rem; }
+    .tl-year {
+      min-width: 60px;
+      font-size: .68rem;
+      letter-spacing: .05em;
+    }
+    .tl-text { font-size: .95rem; }
+    .tl-dot { width: 8px; height: 8px; margin-top: .3rem; }
+
+    /* highlight & consequences */
+    .highlight { padding: 1.25rem 1rem; }
+    .highlight p { font-size: 1.05rem; }
+    .consequences { padding: 1.25rem 1rem; }
+    .consequences ul { grid-template-columns: 1fr; }
+
+    /* footer safe area */
+    footer {
+      padding: 2.5rem max(1.5rem, env(safe-area-inset-right))
+               max(2rem, env(safe-area-inset-bottom))
+               max(1.5rem, env(safe-area-inset-left));
+    }
+  }
+
+  /* extra-small iPhones (SE, mini) */
+  @media (max-width: 390px) {
+    .hero h1 { font-size: clamp(2.2rem, 11vw, 3rem); }
+    .hero-sub { font-size: .95rem; }
+    .chapter-title { font-size: clamp(1.35rem, 5.5vw, 1.8rem); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-map"></div>
+  <div class="hero-dragon">🐉</div>
+  <p class="hero-eyebrow">Вьетнам · Центральный регион · Архив эпох</p>
+  <h1>История Дананга</h1>
+  <p class="hero-sub">От священных башен Чампы и колониальных набережных до ночных небоскрёбов —
+    три тысячи лет на берегу Южно-Китайского моря</p>
+  <span class="hero-scroll">↓ прокрутите вниз</span>
+</section>
+
+<!-- NAV -->
+<nav>
+  <a href="#champa">Чампа</a>
+  <a href="#trade">Торговый порт</a>
+  <a href="#vietnam">Вьетская экспансия</a>
+  <a href="#france">Французы</a>
+  <a href="#war">Американская война</a>
+  <a href="#reunification">Воссоединение</a>
+  <a href="#modern">Современность</a>
+</nav>
+
+<main>
+
+  <!-- ══════════════════════════════════════
+       ГЛАВА 1 — ЧАМПА
+  ══════════════════════════════════════ -->
+  <section class="chapter" id="champa">
+    <div class="chapter-header">
+      <div class="chapter-num">I</div>
+      <div class="chapter-meta">
+        <p class="chapter-era">II–XV века н.э.</p>
+        <h2 class="chapter-title">Священная земля Чампы — Индрапура и храмы горы Шивы</h2>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>
+        Задолго до того, как Дананг появился на картах под своим нынешним именем, на берегах реки
+        Хан и у подножия горы Шон-Ча кипела жизнь государства Чампа — индуизированного
+        королевства, возникшего не позднее II века н.э. под влиянием индийской цивилизации.
+        Чамы исповедовали шиваизм и вайшнавизм, говорили на языке малайско-полинезийской семьи
+        и строили кирпичные башни-кхалан, которые до сих пор стоят в Мисоне в 70 км от города.
+      </p>
+      <p>
+        В районе современного Дананга находилась провинция Амаравати — одна из ключевых
+        административных единиц Чампы. Примерно в 875 году н.э. король Индравармен II основал
+        столицу Индрапуру («Город Индры»), предположительно в районе нынешнего Трасьена. Это
+        сделало территорию Дананга политическим и сакральным центром всего Чамского мира.
+        Здесь возводились монастыри, вокруг которых складывалась придворная культура, копировавшая
+        кхмерские и яванские образцы.
+      </p>
+      <p>
+        Гора Нgu Hanh Son («Мраморные горы») близ нынешних пляжей почиталась как средоточие
+        духовной силы. В её пещерах буддийские монахи вырезали алтари, соседствовавшие с
+        индуистскими линга. Такое двоеверие — характерная черта Чампы, где буддизм и шиваизм
+        сосуществовали, почти не конфликтуя.
+      </p>
+      <p>
+        С IX по XI век Чампа переживала кризисы, связанные с давлением кхмерской Ангкорской
+        империи с запада и нарождающегося вьетского государства Дайвьет с севера. В 1000 году
+        кхмерский король Сурьяварман I захватил Индрапуру. Чамы перенесли столицу на юг,
+        в Виджайю (современный Биньдинь), и постепенно утратили контроль над северными
+        провинциями — в том числе над долиной реки Хан, где стоит Дананг.
+      </p>
+    </div>
+
+    <div class="actors">
+      <div class="actor-card">
+        <div class="actor-icon">👑</div>
+        <div class="actor-name">Индравармен II</div>
+        <div class="actor-role">Чамский король, ок. 875–893</div>
+        <p class="actor-desc">Основал столицу Индрапуру и покровительствовал строительству буддийского монастыря в Донгзыонге — одного из крупнейших в Юго-Восточной Азии. Его правление — апогей чамской цивилизации в районе Дананга.</p>
+      </div>
+      <div class="actor-card">
+        <div class="actor-icon">⛩️</div>
+        <div class="actor-name">Жрецы Мисона</div>
+        <div class="actor-role">Хранители сакральной традиции</div>
+        <p class="actor-desc">На протяжении почти тысячи лет (IV–XIII вв.) жрецы совершали обряды в долине Мисон. Надписи, выбитые на санскрите и чамском языке, позволили историкам восстановить хронологию королей.</p>
+      </div>
+      <div class="actor-card">
+        <div class="actor-icon">🌊</div>
+        <div class="actor-name">Торговцы-чамы</div>
+        <div class="actor-role">Посредники морской торговли</div>
+        <p class="actor-desc">Чампа контролировала перевалочные пути между Китаем, Индонезией и Индией. Порт у горы Шон-Ча был транзитным узлом для специй, шёлка и керамики задолго до появления торговых факторий.</p>
+      </div>
+    </div>
+
+    <div class="consequences">
+      <h4>К чему это привело</h4>
+      <ul>
+        <li>Чамское наследие — музей скульптуры в Дананге хранит крупнейшую в мире коллекцию артефактов Чампы</li>
+        <li>Мисон включён в список Всемирного наследия ЮНЕСКО (1999)</li>
+        <li>Топонимика и кулинарные традиции Центрального Вьетнама несут чамский субстрат</li>
+        <li>Потомки чамов (около 160 000 чел.) живут в Центральном и Южном Вьетнаме</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <!-- ══════════════════════════════════════
+       ГЛАВА 2 — ТОРГОВЫЙ ПОРТ
+  ══════════════════════════════════════ -->
+  <section class="chapter" id="trade">
+    <div class="chapter-header">
+      <div class="chapter-num">II</div>
+      <div class="chapter-meta">
+        <p class="chapter-era">XV–XVII века</p>
+        <h2 class="chapter-title">Ворота в Хойан — Тоуран и рассвет морской торговли</h2>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>
+        После того как вьетские государства Дайвьет окончательно покорили Виджайю в 1471 году,
+        земли вокруг реки Хан перешли под власть вьетских правителей. Однако сам порт у устья
+        реки, известный чужеземцам как Тоуран (искажённое чамское «Тханланг» или
+        «Кыадай»), не потерял торгового значения. Напротив — теперь он стал воротами
+        к быстро растущему городу Хойан (Фаифо), который в XVI–XVII веках превратился
+        в один из главных портов Юго-Восточной Азии.
+      </p>
+      <p>
+        Глубокая бухта Тоурана позволяла принимать крупные суда, тогда как мелководный
+        Хойан подходил лишь для джонок. Португальцы первыми из европейцев нанесли залив
+        на карты около 1516 года. Португальский священник Диого Диаш описал в 1523 году
+        «чудесную бухту, где горы встречаются с морем». Именно здесь в 1535 году торговый
+        агент Антониу де Фариа попытался основать первый европейский торговый пост
+        в Индокитае — предтечу будущей колониальной инфраструктуры.
+      </p>
+      <p>
+        В XVII веке в Хойане (через порт Тоуран) торговали японцы, голландцы, китайцы,
+        персы и индийцы. Местные правители — сначала династия Поздних Ле, затем
+        лорды Нгуены — сознательно поощряли торговлю, взимая пошлины и обеспечивая
+        порядок. Дананг не имел ещё собственного городского статуса, но служил
+        незаменимым рейдовым якорем для всего хойанского торжища.
+      </p>
+    </div>
+
+    <div class="actors">
+      <div class="actor-card">
+        <div class="actor-icon">⛵</div>
+        <div class="actor-name">Нгуен Хоанг</div>
+        <div class="actor-role">Лорд Нгуен, правил 1558–1613</div>
+        <p class="actor-desc">Основатель независимого южного владения Нгуенов. Поощрял торговлю в Хойане, допускал иностранные фактории и сделал провинцию Куангнам (в которую входил Дананг) экономическим сердцем юга страны.</p>
+      </div>
+      <div class="actor-card">
+        <div class="actor-icon">🔭</div>
+        <div class="actor-name">Антониу де Фариа</div>
+        <div class="actor-role">Португальский торговец, 1530-е</div>
+        <p class="actor-desc">Первый документально подтверждённый европеец в бухте Тоуран. Его донесения распространили название «Тоуран» на европейских картах и открыли путь последующим коммерческим и миссионерским экспедициям.</p>
+      </div>
+      <div class="actor-card">
+        <div class="actor-icon">✝️</div>
+        <div class="actor-name">Александр де Родес</div>
+        <div class="actor-role">Французский иезуит, 1627</div>
+        <p class="actor-desc">Миссионер, создавший систему романизации вьетнамского языка — кыфуок (quốc ngữ), которой пользуется Вьетнам по сей день. Проповедовал в районе Тоурана и Хойана, оставив подробные описания края.</p>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <p>«Бухта Тоуран — одна из прекраснейших на всём свете: просторная, глубокая
+      и ограждённая от ветров полуостровом, словно созданным природой для убежища
+      флотов»</p>
+      <cite>— Французский морской офицер Жан-Батист-Шарль Буве де Лозье, 1720-е</cite>
+    </div>
+
+    <div class="consequences">
+      <h4>К чему это привело</h4>
+      <ul>
+        <li>Хойан стал городом ЮНЕСКО — прямое следствие торговой эпохи</li>
+        <li>Романский алфавит вьетнамского языка — наследие иезуитов Тоурана</li>
+        <li>Стратегическое значение бухты предопределило французский выбор Дананга как базы</li>
+        <li>Смешение культур заложило космополитичный характер региона</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <!-- ══════════════════════════════════════
+       ГЛАВА 3 — ВЬЕТСКАЯ ЭКСПАНСИЯ
+  ══════════════════════════════════════ -->
+  <section class="chapter" id="vietnam">
+    <div class="chapter-header">
+      <div class="chapter-num">III</div>
+      <div class="chapter-meta">
+        <p class="chapter-era">1471–1858</p>
+        <h2 class="chapter-title">Нам Тьен — «движение на юг» и включение в состав Вьетнама</h2>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>
+        Решающий перелом в судьбе региона произошёл в 1471 году, когда вьетский король
+        Ле Тхань Тонг с армией численностью, по летописным данным, более 200 000 человек
+        взял штурмом чамскую столицу Виджайю. Погибло около 60 000 жителей, 30 000 были
+        уведены в плен. Это событие принято считать концом независимого чамского государства
+        в Центральном Вьетнаме. Провинция Куангнам, включавшая нынешний Дананг, была
+        включена в состав Дайвьета.
+      </p>
+      <p>
+        На протяжении XVI–XVIII веков Дананг развивался как небольшой административный
+        и торговый узел при могущественном Хойане. В XVIII веке страну охватила гражданская
+        война: восстание Тэйшонов (1771–1802) бросило вызов и лордам Нгуенам, и северной
+        династии Тринь. Дананг неоднократно переходил из рук в руки. В 1802 году Нгуен
+        Ань, при решающей французской поддержке, объединил страну и взошёл на трон под
+        именем Зя Лонг, основав последнюю вьетнамскую династию Нгуен со столицей в Хюэ
+        — в 100 км от Дананга.
+      </p>
+      <p>
+        Теперь Дананг приобрёл значение форпоста, защищающего имперскую столицу с моря.
+        Здесь были возведены береговые батареи. Порт получил официальное вьетнамское
+        название Туандык («Путь доблести»), хотя европейцы по-прежнему называли его
+        Тоуран. Именно это стратегическое положение превратит Дананг в главную цель
+        французской военно-морской экспедиции 1858 года.
+      </p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1471</div>
+        <div class="tl-dot"></div>
+        <div class="tl-text"><strong>Падение Виджайи.</strong> Вьетский король Ле Тхань Тонг уничтожает чамскую столицу; Центральный Вьетнам включён в Дайвьет.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1558</div>
+        <div class="tl-dot"></div>
+        <div class="tl-text"><strong>Нгуен Хоанг</strong> принимает управление провинцией Куангнам, начало независимого южного владения Нгуенов.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1771</div>
+        <div class="tl-dot"></div>
+        <div class="tl-text"><strong>Восстание Тэйшонов.</strong> Братья Нгуен (однофамильцы правящей династии) поднимают крестьянское восстание; регион охвачен войной.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1802</div>
+        <div class="tl-dot"></div>
+        <div class="tl-text"><strong>Нгуен Ань (Зя Лонг)</strong> объединяет Вьетнам, столица — Хюэ. Дананг становится ближайшим морским портом империи.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1847</div>
+        <div class="tl-dot"></div>
+        <div class="tl-text"><strong>Первая бомбардировка.</strong> Французские корветы обстреливают бухту, разрушая береговые укрепления — репетиция 1858 года.</div>
+      </div>
+    </div>
+
+    <div class="actors">
+      <div class="actor-card">
+        <div class="actor-icon">⚔️</div>
+        <div class="actor-name">Ле Тхань Тонг</div>
+        <div class="actor-role">Вьетский король, 1460–1497</div>
+        <p class="actor-desc">Один из наиболее прославленных вьетских монархов. Его кампания 1471 года против Чампы — поворотный момент, навсегда изменивший этнический и культурный облик Центрального Вьетнама.</p>
+      </div>
+      <div class="actor-card">
+        <div class="actor-icon">👘</div>
+        <div class="actor-name">Нгуен Ань (Зя Лонг)</div>
+        <div class="actor-role">Основатель династии Нгуен, 1802–1820</div>
+        <p class="actor-desc">Сбежавший принц, добившийся власти при французской военной помощи. Его союз с Францией открыл двери для последующего колониального вмешательства. Сделал Хюэ столицей — и Дананг стал её морскими воротами.</p>
+      </div>
+      <div class="actor-card">
+        <div class="actor-icon">🔥</div>
+        <div class="actor-name">Братья Тэйшон</div>
+        <div class="actor-role">Лидеры крестьянской революции, 1771–1802</div>
+        <p class="actor-desc">Нгуен Нхак, Нгуен Хюэ и Нгуен Лы возглавили беспрецедентное восстание против феодальной элиты. Нгуен Хюэ (Куанг Чунг) даже отразил китайское вторжение 1789 года, став народным героем.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <!-- ══════════════════════════════════════
+       ГЛАВА 4 — ФРАНЦУЗЫ
+  ══════════════════════════════════════ -->
+  <section class="chapter" id="france">
+    <div class="chapter-header">
+      <div class="chapter-num">IV</div>
+      <div class="chapter-meta">
+        <p class="chapter-era">1858–1945</p>
+        <h2 class="chapter-title">Тоуран французский — пушки, кафе и первый плацдарм Индокитая</h2>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>
+        1 сентября 1858 года объединённая французско-испанская эскадра под командованием
+        адмирала Риго де Женуйи бросила якорь в бухте Тоуран. Официальным поводом служила
+        защита католических миссионеров, которых вьетнамский двор преследовал с 1830-х годов.
+        Реальной целью — обеспечить Франции стратегический плацдарм в Азии. Береговые
+        укрепления были взяты за несколько часов: отсталые чугунные орудия Нгуенов
+        не могли противостоять современным французским пушкам.
+      </p>
+      <p>
+        Однако оккупация затянулась. Тропические болезни, партизанское сопротивление и
+        отсутствие продовольствия превратили казавшееся лёгким завоевание в изматывающую
+        осаду. В феврале 1859 года де Женуйи, бросив большую часть гарнизона в Тоуране,
+        двинулся на юг к Сайгону. Тоуран оставался на осадном положении вплоть до
+        1862 года, когда по Сайгонскому договору Вьетнам уступил Франции три южные
+        провинции (Кохинхину).
+      </p>
+      <p>
+        В 1888 году Тоуран получил статус «консессионного города» с французской
+        муниципальной администрацией — фактически колониальной экстерриториальной зоны.
+        Именно тогда появилось официальное французское название Тоуран, хотя вьетнамцы
+        называли город Да Нанг («большой вход» или «большая река» на чамском). Французы
+        возводили бульвары, церкви, администрацию, рыночные залы в стиле Art Nouveau.
+        К 1920-м годам Тоуран имел трамвайную линию, телеграф, больницу и несколько
+        лицеев — элементы «цивилизаторской миссии» вперемешку с жёсткой эксплуатацией.
+      </p>
+      <p>
+        В Тоуране рос национализм. Здесь учились будущие революционеры, читавшие
+        нелегальную литературу в библиотеках, финансируемых самими французами. Город
+        стал ранним центром вьетнамского патриотического движения — особенно после
+        провала петиции Версальской конференции 1919 года, поданной молодым Хо Ши Мином.
+      </p>
+    </div>
+
+    <div class="actors">
+      <div class="actor-card">
+        <div class="actor-icon">⚓</div>
+        <div class="actor-name">Адмирал де Женуйи</div>
+        <div class="actor-role">Командующий экспедицией 1858–1859</div>
+        <p class="actor-desc">Руководил бомбардировкой и первоначальной оккупацией Тоурана. Неспособность удержать город и болезни в войсках заставили его сменить стратегию и переориентироваться на юг, что и предопределило захват Сайгона.</p>
+      </div>
+      <div class="actor-card">
+        <div class="actor-icon">⛪</div>
+        <div class="actor-name">Епископ Пиньо де Беэн</div>
+        <div class="actor-role">Католический миссионер, XVIII в.</div>
+        <p class="actor-desc">Наставник принца Нгуен Аня, добившийся для него французской военной помощи по Версальскому договору 1787 года. Символ связи Ватикана, французской монархии и вьетнамской политики — трагическое переплетение религии и империализма.</p>
+      </div>
+      <div class="actor-card">
+        <div class="actor-icon">📜</div>
+        <div class="actor-name">Хам Нги</div>
+        <div class="actor-role">Вьетнамский император-партизан, 1885–1888</div>
+        <p class="actor-desc">Молодой монарх, поднявший движение Кан Выонг («помощь королю») против Франции. После бегства из Хюэ скрывался в горах близ Дананга. Схвачен и выслан в Алжир — символ несломленного сопротивления.</p>
+      </div>
+      <div class="actor-card">
+        <div class="actor-icon">🌿</div>
+        <div class="actor-name">Хо Ши Мин (юный)</div>
+        <div class="actor-role">Революционер, учился в Хюэ, 1900-е</div>
+        <p class="actor-desc">Будущий основатель ДРВ провёл часть юности в центральном Вьетнаме. Его ранние впечатления от колониального неравенства и активная переписка с парижскими левыми заложили фундамент будущей революции.</p>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <p>«Мы должны взять Тоуран, ибо кто владеет этой бухтой, тот держит
+      ключ от всего Аннама — и от дороги в Китай»</p>
+      <cite>— Из докладной записки французского морского министерства, 1856</cite>
+    </div>
+
+    <div class="consequences">
+      <h4>К чему это привело</h4>
+      <ul>
+        <li>Французская архитектура сохранилась: Собор Дананга (1924), рынок Хан</li>
+        <li>Колониальная инфраструктура (дороги, порт, железная дорога) — база послевоенного роста</li>
+        <li>Католицизм укоренился: ок. 8% жителей Дананга — католики</li>
+        <li>Колониальное образование породило националистическую интеллигенцию</li>
+        <li>Французский язык оставил следы в кулинарии (bánh mì, cà phê) и архитектуре</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <!-- ══════════════════════════════════════
+       ГЛАВА 5 — АМЕРИКАНСКАЯ ВОЙНА
+  ══════════════════════════════════════ -->
+  <section class="chapter" id="war">
+    <div class="chapter-header">
+      <div class="chapter-num">V</div>
+      <div class="chapter-meta">
+        <p class="chapter-era">1945–1975</p>
+        <h2 class="chapter-title">«Театр I корпуса» — Дананг в эпоху войны</h2>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>
+        В августе 1945 года, после капитуляции Японии, Хо Ши Мин провозгласил независимость
+        Демократической Республики Вьетнам. В Дананге, как и по всей стране, прошли
+        массовые демонстрации. Однако Франция не собиралась терять Индокитай: война
+        Сопротивления (1946–1954) залила страну кровью. В мае 1954 года поражение французов
+        при Дьенбьенфу и Женевские соглашения временно разделили страну по 17-й параллели —
+        Дананг оказался на юге, примерно в 100 км от демилитаризованной зоны.
+      </p>
+      <p>
+        Стратегически это сделало Дананг ключевым военным плацдармом Южного Вьетнама.
+        Американцы построили здесь одну из крупнейших в Азии авиабаз: аэропорт Дананга
+        в пиковые годы (1967–1969) обслуживал больше взлётно-посадочных операций, чем
+        любой другой аэропорт мира. 8 марта 1965 года именно на данангский пляж Ми-Ке
+        высадились первые боевые части морской пехоты США в Индокитае — 3 500 солдат
+        3-й дивизии морской пехоты. Стюардессы с гирляндами цветов — образ,
+        растиражированный фотографами, — скрывал то, что началась настоящая война.
+      </p>
+      <p>
+        Зона ответственности США «Корпус I» охватывала пять северных провинций Южного
+        Вьетнама; штаб-квартира размещалась в Дананге. В 1968 году, во время Тетского
+        наступления, отряды НФО (Вьетконга) ненадолго ворвались на авиабазу. Бои в городе
+        велись на уровне уличных кварталов. Несмотря на военное поражение коммунистов
+        в ходе Тета, наступление психологически подорвало доверие американского общества
+        к официальным рапортам об успехах.
+      </p>
+      <p>
+        29 марта 1975 года Дананг пал первым среди крупных городов в ходе финального
+        наступления армии Северного Вьетнама. Исход населения был катастрофическим:
+        сотни тысяч людей — военные, чиновники, их семьи — бросились к кораблям и
+        самолётам. Десятки тысяч утонули, погибли в давке или попали в плен. Город
+        был захвачен менее чем за двое суток — за месяц до падения Сайгона.
+      </p>
+    </div>
+
+    <div class="actors">
+      <div class="actor-card">
+        <div class="actor-icon">🪖</div>
+        <div class="actor-name">Генерал Нго Куанг Чыонг</div>
+        <div class="actor-role">Командующий I корпусом ЮВ, 1974–1975</div>
+        <p class="actor-desc">Один из наиболее компетентных генералов Южного Вьетнама. В марте 1975 года отдал противоречивые приказы об отступлении, ускорившие коллапс обороны. Эвакуировался последним из командиров, сев на корабль уже под огнём.</p>
+      </div>
+      <div class="actor-card">
+        <div class="actor-icon">🚁</div>
+        <div class="actor-name">Генерал Уильям Уэстморленд</div>
+        <div class="actor-role">Командующий силами США, 1964–1968</div>
+        <p class="actor-desc">Architect стратегии «войны на истощение». Опирался на Дананг как на главную логистическую базу севера. Его оптимистичные доклады Конгрессу потеряли доверие после Тетского наступления 1968 года.</p>
+      </div>
+      <div class="actor-card">
+        <div class="actor-icon">✊</div>
+        <div class="actor-name">Буддийское движение (Cuộc đấu tranh)</div>
+        <div class="actor-role">Антиправительственное сопротивление, 1966</div>
+        <p class="actor-desc">В 1966 году дананговские буддисты и части армии Южного Вьетнама подняли восстание против диктатора Нгуен Као Ки. Дананг несколько недель был фактически отдельной республикой. Подавлено с применением силы — около 300 погибших.</p>
+      </div>
+      <div class="actor-card">
+        <div class="actor-icon">🌿</div>
+        <div class="actor-name">Лесник Во Нгуен Зяп</div>
+        <div class="actor-role">Главнокомандующий армией Севера</div>
+        <p class="actor-desc">Легендарный военачальник, разгромивший и французов при Дьенбьенфу, и американскую стратегию в Индокитае. Его план «Хо Ши Мин» (1975) предусматривал захват Дананга как первого крупного трофея кампании.</p>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">8.03.1965</div>
+        <div class="tl-dot"></div>
+        <div class="tl-text"><strong>Высадка морпехов США</strong> на пляже Ми-Ке — официальное начало прямого американского участия в войне.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1966</div>
+        <div class="tl-dot"></div>
+        <div class="tl-text"><strong>Буддийское восстание</strong> в Дананге: первый раскол внутри Южного Вьетнама. Подавлено правительственными войсками Ки.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">Янв. 1968</div>
+        <div class="tl-dot"></div>
+        <div class="tl-text"><strong>Тетское наступление</strong>: бои на авиабазе Дананга. Психологический перелом войны.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1969–1972</div>
+        <div class="tl-dot"></div>
+        <div class="tl-text"><strong>«Вьетнамизация»</strong>: постепенный вывод американских войск, передача боевых задач армии Юга.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">29.03.1975</div>
+        <div class="tl-dot"></div>
+        <div class="tl-text"><strong>Падение Дананга</strong>: стремительный захват армией ДРВ. Катастрофическая эвакуация мирного населения.</div>
+      </div>
+    </div>
+
+    <div class="consequences">
+      <h4>К чему это привело</h4>
+      <ul>
+        <li>Авиабаза перестроена в гражданский международный аэропорт — ныне третий по загруженности в стране</li>
+        <li>Память о войне — музей Хошимина в Дананге и мемориалы на пляже высадки</li>
+        <li>Демографическая травма: сотни тысяч беженцев, погибших при эвакуации</li>
+        <li>Американское военное наследие: инфраструктура, диоксин Agent Orange, неразорвавшиеся боеприпасы</li>
+        <li>«Фотография бегущей девочки» сделана близ Дананга — одна из символов войны</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <!-- ══════════════════════════════════════
+       ГЛАВА 6 — ВОССОЕДИНЕНИЕ и ДОЙ МОЙ
+  ══════════════════════════════════════ -->
+  <section class="chapter" id="reunification">
+    <div class="chapter-header">
+      <div class="chapter-num">VI</div>
+      <div class="chapter-meta">
+        <p class="chapter-era">1975–1995</p>
+        <h2 class="chapter-title">От руин к реформам — Дой Мой и возрождение города</h2>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>
+        После объединения Вьетнама в 1976 году Дананг был включён в состав провинции
+        Куангнам-Дананг. Страна переживала острый экономический кризис: центральное
+        плановое хозяйство, послевоенная разруха, торговое эмбарго США и вторжение
+        в Камбоджу (1978–1989) опустошили бюджет. Промышленность Дананга была в упадке:
+        авиабаза простаивала, порт работал неполно, туризм отсутствовал как класс.
+      </p>
+      <p>
+        Перелом наступил с реформами Дой Мой («Обновление»), провозглашёнными на
+        VI съезде КПВ в декабре 1986 года. Вьетнам взял курс на «социалистическую рыночную
+        экономику»: разрешались частная торговля, иностранные инвестиции, крестьянам
+        давалось право на долгосрочную аренду земли. Для Дананга это означало постепенное
+        открытие порта, реконструкцию набережной реки Хан и появление первых гостиниц
+        для иностранцев.
+      </p>
+      <p>
+        В 1997 году правительство приняло историческое решение: выделить Дананг в
+        отдельный муниципалитет центрального подчинения — такой же статус имеют Ханой,
+        Хошимин и Хайфон. Это открыло доступ к прямым государственным инвестициям
+        в инфраструктуру и позволило городской администрации проводить самостоятельную
+        политику привлечения капитала. Дананг сделал ставку на туризм, логистику и
+        современные технологии.
+      </p>
+    </div>
+
+    <div class="actors">
+      <div class="actor-card">
+        <div class="actor-icon">🌾</div>
+        <div class="actor-name">Нгуен Ван Линь</div>
+        <div class="actor-role">Генсек КПВ, 1986–1991</div>
+        <p class="actor-desc">Архитектор Дой Мой. Прагматик, понявший, что социализм нуждается в рыночных механизмах. Его реформы спасли страну от экономического краха и открыли путь к двузначным темпам роста ВВП в 1990-е годы.</p>
+      </div>
+      <div class="actor-card">
+        <div class="actor-icon">🏙️</div>
+        <div class="actor-name">Нгуен Ба Тхань</div>
+        <div class="actor-role">Председатель горсовета Дананга, 1997–2013</div>
+        <p class="actor-desc">Харизматичный и жёсткий руководитель, превративший провинциальный порт в современный город. Радикально снизил коррупцию, снёс трущобы, расселив жителей в новостройки, построил мосты и привлёк иностранных инвесторов.</p>
+      </div>
+      <div class="actor-card">
+        <div class="actor-icon">🤝</div>
+        <div class="actor-name">Билл Клинтон</div>
+        <div class="actor-role">Президент США, нормализация 1995</div>
+        <p class="actor-desc">В 1994 году снял торговое эмбарго, в 1995-м нормализовал дипломатические отношения с Вьетнамом. Это открыло американский рынок для вьетнамского экспорта и позволило туристам из США впервые приехать в Дананг без ограничений.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <!-- ══════════════════════════════════════
+       ГЛАВА 7 — СОВРЕМЕННОСТЬ
+  ══════════════════════════════════════ -->
+  <section class="chapter" id="modern">
+    <div class="chapter-header">
+      <div class="chapter-num">VII</div>
+      <div class="chapter-meta">
+        <p class="chapter-era">1997 — наши дни</p>
+        <h2 class="chapter-title">Азиатский феникс — мосты, небоскрёбы и «умный город»</h2>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>
+        За три десятилетия после реформ Дананг совершил одно из наиболее впечатляющих
+        городских преображений в Азии. Население выросло с 400 000 человек в 1997 году
+        до более чем 1,2 миллиона в 2024-м. Через реку Хан перекинуты семь мостов,
+        ставших символами нового города: мост Дракона (2013) — 666-метровое сооружение
+        в форме дракона, по выходным изрыгающего огонь и воду — собирает тысячи
+        туристов каждую ночь.
+      </p>
+      <p>
+        Пляж My Khe, некогда известный как «пляж China Beach» для отдыха американских
+        солдат, превратился в один из самых протяжённых курортных фронтов Юго-Восточной
+        Азии. Международные сети InterContinental, Hyatt, Marriott, Sheraton выстроились
+        вдоль 30-километровой береговой линии. Аэропорт Дананга принял в 2019 году
+        15,4 миллиона пассажиров (до COVID-19), что поставило его на третье место в стране.
+      </p>
+      <p>
+        В 2017 году город принял саммит АТЭС, собравший лидеров 21 страны — в том числе
+        Трампа, Путина и Си Цзиньпина. Это вывело Дананг на мировую дипломатическую
+        арену и подстегнуло новую волну инвестиций. В том же году открылся грандиозный
+        тематический парк Sun World Ba Na Hills с «золотым мостом» — колоссальными
+        каменными руками, держащими пешеходный виадук в горах Чыонгшон, — который
+        стал вирусным феноменом мировых СМИ.
+      </p>
+      <p>
+        Сегодня Дананг позиционирует себя как «умный город»: пилотные проекты
+        по управлению транспортом с помощью ИИ, онлайн-сервисы госуслуг и
+        технологические парки привлекают вьетнамские стартапы и международные IT-компании.
+        Город регулярно получает от государства звание наиболее конкурентоспособного
+        провинциального образования страны по индексу PCI. Вызовы не исчезли —
+        климатические угрозы, неконтролируемое строительство, социальное расслоение —
+        но Дананг смотрит в XXI век с уверенностью города, не раз восстававшего из пепла.
+      </p>
+    </div>
+
+    <div class="actors">
+      <div class="actor-card">
+        <div class="actor-icon">🌉</div>
+        <div class="actor-name">Мост Дракона (Cầu Rồng)</div>
+        <div class="actor-role">Инженерный символ возрождения, 2013</div>
+        <p class="actor-desc">Спроектированный американской компанией Louis Berger Group, мост длиной 666 м с восьмиполосным движением стал самым фотографируемым объектом страны. Дракон — символ вьетнамского народа и величия нации.</p>
+      </div>
+      <div class="actor-card">
+        <div class="actor-icon">🏔️</div>
+        <div class="actor-name">Золотой мост (Cầu Vàng)</div>
+        <div class="actor-role">Туристическая икона, 2018</div>
+        <p class="actor-desc">Архитектор Vu Viet Anh создал пешеходный мост на высоте 1 400 м, поддерживаемый гигантскими каменными «руками богов». За первый год привлёк более 2 миллионов туристов и занял топ мировых рейтингов архитектурных чудес.</p>
+      </div>
+      <div class="actor-card">
+        <div class="actor-icon">🌐</div>
+        <div class="actor-name">Саммит АТЭС 2017</div>
+        <div class="actor-role">Дипломатический триумф</div>
+        <p class="actor-desc">Встреча лидеров 21 экономики в конгресс-центре APEC произошла в ключевой момент мировой торговой политики. Дананг принимал Трампа, Путина, Си, Синдзо Абэ — геополитическое событие, перевернувшее образ города в международных СМИ.</p>
+      </div>
+      <div class="actor-card">
+        <div class="actor-icon">💻</div>
+        <div class="actor-name">Da Nang Software Park</div>
+        <div class="actor-role">IT-кластер, с 2004</div>
+        <p class="actor-desc">Технологический парк привлёк свыше 200 IT-компаний, включая FPT Software, TMA Solutions и ряд японских аутсорсеров. Цель — сделать Дананг «вьетнамской Силиконовой долиной» Центрального региона.</p>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1997</div>
+        <div class="tl-dot"></div>
+        <div class="tl-text"><strong>Отдельный муниципалитет</strong> центрального подчинения — начало автономного городского развития.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2000</div>
+        <div class="tl-dot"></div>
+        <div class="tl-text"><strong>Первый мост Тхуантыок</strong> через реку Хан — символическое соединение двух берегов города.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2010</div>
+        <div class="tl-dot"></div>
+        <div class="tl-text"><strong>Год Дананга</strong>: Forbes включает город в топ-10 мест для туризма в Азии.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2013</div>
+        <div class="tl-dot"></div>
+        <div class="tl-text"><strong>Открытие Моста Дракона</strong> — к 38-летию освобождения города; он стал гербом нового Дананга.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2017</div>
+        <div class="tl-dot"></div>
+        <div class="tl-text"><strong>Саммит АТЭС</strong>: Дананг на мировой политической карте. Инвестиционный бум последующих лет.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2018</div>
+        <div class="tl-dot"></div>
+        <div class="tl-text"><strong>Золотой мост</strong> в горах Ба На Хиллз — вирусный феномен, сгенерировавший 50+ млн просмотров за неделю.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2024</div>
+        <div class="tl-dot"></div>
+        <div class="tl-text"><strong>Население превышает 1,2 млн</strong> человек; строятся новые кварталы к югу, вдоль береговой линии Нон Ныок.</div>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <p>«Дананг — это не история об исключительности. Это история о том,
+      что возможно, когда народ решает строить, а не только вспоминать»</p>
+      <cite>— The Economist, специальный репортаж о Вьетнаме, 2019</cite>
+    </div>
+
+    <div class="consequences">
+      <h4>Итоги и вызовы XXI века</h4>
+      <ul>
+        <li>3-й аэропорт страны по пассажиропотоку — международный хаб Центрального Вьетнама</li>
+        <li>Туризм: 8–9 млн гостей в год (до пандемии) — главная статья дохода</li>
+        <li>«Умный город»: IoT-сети, цифровые госуслуги, AI-трафик в пилотных зонах</li>
+        <li>Угроза: рост уровня моря — 60% застройки находится ниже 2 м над уровнем моря</li>
+        <li>Угроза: неконтролируемая застройка береговой линии уничтожает экосистемы</li>
+        <li>Цель к 2030: стать одним из пяти крупнейших городов страны с населением 2 млн</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Дананг · Từ Chăm Pa đến Thành phố Đáng Sống · История длиной в тысячелетие</p>
+  <p style="margin-top:.5rem; opacity:.5">Составлено на основе исторических исследований · 2025</p>
+</footer>
+
+<script>
+  // Smooth scroll polyfill for older Safari/WebKit
+  document.querySelectorAll('nav a').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>

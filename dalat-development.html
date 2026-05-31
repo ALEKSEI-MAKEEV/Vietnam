@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Да Лат — История и развитие</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pine:  #1a2e1a;
+  --moss:  #2d4a2d;
+  --sage:  #6b8f6b;
+  --mist:  #c8d8c0;
+  --cream: #f5f0e8;
+  --warm:  #e8ddd0;
+  --gold:  #b8965a;
+  --fog:   #dde8d8;
+  --text:  #2a2a2a;
+  --light: #5a6b5a;
+  --card-bg: #fff;
+  --section-even: var(--fog);
+  --section-odd: var(--cream);
+  --nav-bg: var(--warm);
+  --intro-bg: var(--pine);
+  --blockquote-color: var(--mist);
+  --stat-bg: var(--cream);
+  --stat-border: var(--mist);
+  --pop-bg: var(--warm);
+  --decree-bg: rgba(107,143,107,.06);
+  --border-color: rgba(107,143,107,.12);
+  --p-color: #3a3a3a;
+  --highlight-p: rgba(200,216,192,.85);
+  --footer-bg: var(--pine);
+  --img-link-bg: rgba(0,0,0,.55);
+}
+
+[data-theme="dark"] {
+  --pine:  #0d1a0d;
+  --moss:  #1f3520;
+  --sage:  #7aaa7a;
+  --mist:  #aac4a0;
+  --cream: #141a14;
+  --warm:  #1a2218;
+  --gold:  #d4a85e;
+  --fog:   #192019;
+  --text:  #dce8d6;
+  --light: #8aaa8a;
+  --card-bg: #1a2418;
+  --section-even: #192019;
+  --section-odd: #141a14;
+  --nav-bg: #1a2218;
+  --intro-bg: #0d1a0d;
+  --blockquote-color: #aac4a0;
+  --stat-bg: #1f2d1f;
+  --stat-border: #2d4a2d;
+  --pop-bg: #1a2418;
+  --decree-bg: rgba(107,143,107,.1);
+  --border-color: rgba(107,143,107,.15);
+  --p-color: #c4d4bc;
+  --highlight-p: rgba(180,210,170,.85);
+  --footer-bg: #0a1208;
+  --img-link-bg: rgba(0,0,0,.7);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--cream);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-weight:300;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  transition: background .35s, color .35s;
+}
+
+/* THEME TOGGLE */
+.theme-toggle {
+  position:fixed; top:1rem; right:1rem; z-index:200;
+  width:2.8rem; height:2.8rem;
+  border-radius:50%; border:1.5px solid var(--sage);
+  background:var(--cream); color:var(--pine);
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem; box-shadow:0 2px 12px rgba(0,0,0,.18);
+  transition: all .3s;
+}
+.theme-toggle:hover { background:var(--pine); color:var(--mist); }
+[data-theme="dark"] .theme-toggle { background:var(--moss); color:var(--gold); border-color:var(--gold); }
+.icon-sun, .icon-moon { position:absolute; transition:opacity .3s, transform .3s; }
+.icon-sun { opacity:1; }
+.icon-moon { opacity:0; transform:rotate(90deg); }
+[data-theme="dark"] .icon-sun { opacity:0; transform:rotate(-90deg); }
+[data-theme="dark"] .icon-moon { opacity:1; transform:rotate(0); }
+
+/* HERO */
+.hero {
+  position:relative;
+  min-height:100svh;
+  background:
+    linear-gradient(170deg,rgba(10,20,10,.76) 0%,rgba(26,46,26,.58) 60%,rgba(184,150,90,.22) 100%),
+    url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Da_Lat_City_Vietnam.jpg/1280px-Da_Lat_City_Vietnam.jpg') center/cover no-repeat;
+  display:flex; flex-direction:column; justify-content:flex-end;
+  padding:0 0 3.5rem; overflow:hidden;
+}
+.hero::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 80% 60% at 20% 80%,rgba(107,143,107,.18) 0%,transparent 70%);
+}
+.hero-badge {
+  position:absolute; top:2.5rem; left:1.5rem;
+  font-size:.65rem; font-weight:500; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--mist); opacity:.85;
+}
+.hero-content { position:relative; padding:0 1.5rem; }
+.hero-eyebrow {
+  font-size:.65rem; letter-spacing:.25em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:.8rem; font-weight:500;
+}
+.hero-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3rem,11vw,5rem);
+  font-weight:300; line-height:.95; color:#fff; margin-bottom:1rem;
+}
+.hero-title em { font-style:italic; color:var(--mist); }
+.hero-sub { font-size:.85rem; color:rgba(255,255,255,.65); max-width:28ch; line-height:1.6; }
+.hero-scroll {
+  position:absolute; bottom:2rem; right:1.5rem;
+  display:flex; flex-direction:column; align-items:center; gap:.4rem;
+  color:rgba(255,255,255,.4); font-size:.6rem; letter-spacing:.15em; text-transform:uppercase;
+}
+.scroll-line { width:1px; height:2.5rem; background:linear-gradient(to bottom,transparent,rgba(255,255,255,.4)); }
+
+/* INTRO */
+.intro { background:var(--intro-bg); padding:3.5rem 1.5rem; position:relative; overflow:hidden; transition:background .35s; }
+.intro::after {
+  content:''; position:absolute; top:-2rem; right:-3rem;
+  width:12rem; height:12rem; border-radius:50%;
+  background:radial-gradient(circle,rgba(107,143,107,.15),transparent 70%);
+}
+.intro blockquote {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.45rem,5.5vw,2rem);
+  font-weight:300; font-style:italic; color:var(--blockquote-color);
+  line-height:1.45; position:relative; z-index:1;
+}
+.intro blockquote::before {
+  content:'\201C'; font-size:5rem; color:var(--sage); opacity:.3;
+  position:absolute; top:-1.5rem; left:-.5rem; font-style:normal; line-height:1;
+}
+.intro cite {
+  display:block; margin-top:1.2rem; font-style:normal;
+  font-size:.7rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold);
+}
+
+/* ERA NAV */
+.era-nav {
+  background:var(--nav-bg); padding:1.5rem;
+  display:flex; gap:.6rem; overflow-x:auto; scrollbar-width:none;
+  border-bottom:1px solid rgba(107,143,107,.2); position:sticky; top:0; z-index:100;
+  transition:background .35s;
+}
+.era-nav::-webkit-scrollbar { display:none; }
+.era-pill {
+  flex-shrink:0; padding:.45rem 1rem; border-radius:2rem;
+  border:1px solid var(--sage); background:transparent;
+  color:var(--light); font-size:.72rem; font-weight:400;
+  letter-spacing:.05em; text-decoration:none;
+  transition:all .25s; white-space:nowrap; cursor:pointer;
+}
+.era-pill:hover,.era-pill.active { background:var(--pine); color:var(--mist); border-color:var(--pine); }
+
+/* SECTIONS */
+.section { padding:3.5rem 1.5rem; border-bottom:1px solid var(--border-color); position:relative; transition:background .35s; }
+.section:nth-child(even) { background:var(--section-even); }
+.section:nth-child(odd) { background:var(--section-odd); }
+.section-header { margin-bottom:2rem; }
+.section-era { display:inline-block; font-size:.62rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); font-weight:500; margin-bottom:.5rem; }
+.section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(1.7rem,7vw,2.4rem); font-weight:300; line-height:1.15; color:var(--pine); }
+.section-title em { font-style:italic; color:var(--sage); }
+[data-theme="dark"] .section-title { color:var(--mist); }
+
+.subsection { margin-bottom:2.5rem; }
+.subsection:last-child { margin-bottom:0; }
+.subsection-title {
+  font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:600;
+  color:var(--moss); margin-bottom:1rem; padding-bottom:.5rem;
+  border-bottom:1px solid var(--mist); display:flex; align-items:center; gap:.6rem;
+}
+[data-theme="dark"] .subsection-title { color:var(--sage); }
+.subsection-title::before {
+  content:''; display:block; width:.25rem; height:1.1rem;
+  background:var(--gold); border-radius:2px; flex-shrink:0;
+}
+
+p { font-size:.925rem; line-height:1.8; color:var(--p-color); margin-bottom:1rem; }
+p:last-child { margin-bottom:0; }
+strong { color:var(--pine); font-weight:500; }
+[data-theme="dark"] strong { color:var(--mist); }
+
+/* HIGHLIGHT */
+.highlight { background:var(--pine); border-radius:.75rem; padding:1.5rem; margin:1.5rem 0; transition:background .35s; }
+.highlight p { color:var(--highlight-p); font-size:.875rem; margin:0; }
+.highlight-label { font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); font-weight:500; margin-bottom:.6rem; display:block; }
+
+/* TIMELINE */
+.timeline { margin:1.5rem 0; position:relative; padding-left:1.5rem; }
+.timeline::before {
+  content:''; position:absolute; left:.35rem; top:.4rem; bottom:.4rem;
+  width:1px; background:linear-gradient(to bottom,var(--gold),var(--sage),transparent);
+}
+.tl-item { position:relative; margin-bottom:1.2rem; }
+.tl-item::before {
+  content:''; position:absolute; left:-1.18rem; top:.45rem;
+  width:.45rem; height:.45rem; border-radius:50%;
+  background:var(--gold); border:2px solid var(--cream); box-shadow:0 0 0 1px var(--gold);
+}
+.tl-year { font-size:.65rem; font-weight:500; letter-spacing:.08em; color:var(--gold); margin-bottom:.1rem; }
+.tl-text { font-size:.85rem; color:var(--light); line-height:1.55; margin:0; }
+
+/* STATS */
+.stats-row { display:flex; gap:.75rem; flex-wrap:wrap; margin:1.5rem 0; }
+.stat-chip { flex:1; min-width:7rem; background:var(--stat-bg); border:1px solid var(--stat-border); border-radius:.6rem; padding:1rem; text-align:center; transition:background .35s, border-color .35s; }
+.stat-chip .num { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:600; color:var(--pine); line-height:1; display:block; }
+[data-theme="dark"] .stat-chip .num { color:var(--gold); }
+.stat-chip .lbl { font-size:.65rem; letter-spacing:.1em; text-transform:uppercase; color:var(--light); margin-top:.25rem; display:block; }
+
+/* IMAGE */
+.img-frame { border-radius:.75rem; overflow:hidden; margin:1.5rem 0; position:relative; }
+.img-frame img { width:100%; display:block; object-fit:cover; max-height:260px; }
+.img-caption { background:var(--pine); padding:.75rem 1rem; font-size:.72rem; color:var(--mist); opacity:.85; font-style:italic; }
+.img-link {
+  position:absolute; top:.6rem; right:.6rem;
+  background:var(--img-link-bg); color:#fff; border-radius:.4rem;
+  padding:.3rem .6rem; font-size:.6rem; text-decoration:none; letter-spacing:.08em;
+  display:flex; align-items:center; gap:.3rem; backdrop-filter:blur(4px);
+  transition: background .2s;
+}
+.img-link:hover { background:rgba(184,150,90,.85); }
+.img-link svg { width:.75rem; height:.75rem; fill:currentColor; }
+
+/* DECREE */
+.decree { border-left:3px solid var(--sage); padding:1rem 1rem 1rem 1.2rem; margin:1.5rem 0; background:var(--decree-bg); border-radius:0 .5rem .5rem 0; }
+.decree p { font-size:.85rem; color:var(--moss); font-style:italic; margin:0; }
+[data-theme="dark"] .decree p { color:var(--sage); }
+
+/* BAR CHART */
+.bar-chart { margin:1.5rem 0; display:flex; flex-direction:column; gap:.6rem; }
+.bar-row { display:flex; align-items:center; gap:.75rem; }
+.bar-year { font-size:.7rem; color:var(--light); width:2.2rem; flex-shrink:0; font-weight:500; }
+.bar-track { flex:1; height:.5rem; background:var(--mist); border-radius:2rem; overflow:hidden; }
+[data-theme="dark"] .bar-track { background:var(--moss); }
+.bar-fill { height:100%; background:linear-gradient(to right,var(--sage),var(--gold)); border-radius:2rem; }
+.bar-val { font-size:.7rem; color:var(--pine); font-weight:500; width:2.8rem; text-align:right; flex-shrink:0; }
+[data-theme="dark"] .bar-val { color:var(--mist); }
+
+/* POPULATION GRID */
+.pop-grid { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; margin:1.5rem 0; }
+.pop-card { background:var(--pop-bg); border-radius:.6rem; padding:.9rem; border:1px solid var(--border-color); transition:background .35s; }
+.pop-year { font-size:.6rem; text-transform:uppercase; letter-spacing:.12em; color:var(--sage); font-weight:500; margin-bottom:.2rem; }
+.pop-num { font-family:'Cormorant Garamond',serif; font-size:1.35rem; font-weight:600; color:var(--pine); line-height:1; }
+[data-theme="dark"] .pop-num { color:var(--gold); }
+
+/* ─── НОВЫЕ ИНФОГРАФИКИ ─── */
+
+/* TEMP / ALTITUDE CARD */
+.geo-card {
+  background:var(--pine); border-radius:.9rem; padding:1.5rem; margin:1.5rem 0;
+  display:grid; grid-template-columns:1fr 1fr; gap:1rem;
+  transition:background .35s;
+}
+.geo-item { text-align:center; }
+.geo-val { font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:600; color:var(--gold); display:block; line-height:1; }
+.geo-unit { font-size:.65rem; color:var(--sage); letter-spacing:.1em; text-transform:uppercase; margin-top:.25rem; display:block; }
+.geo-desc { font-size:.72rem; color:rgba(200,216,192,.7); margin-top:.4rem; display:block; }
+
+/* CLIMATE BARS */
+.climate-chart { margin:1.5rem 0; }
+.climate-title { font-size:.65rem; text-transform:uppercase; letter-spacing:.15em; color:var(--gold); font-weight:500; margin-bottom:.8rem; }
+.climate-months { display:flex; gap:3px; align-items:flex-end; height:80px; }
+.climate-bar-wrap { flex:1; display:flex; flex-direction:column; align-items:center; gap:.2rem; }
+.climate-bar { width:100%; background:linear-gradient(to top,var(--sage),var(--gold)); border-radius:2px 2px 0 0; }
+.climate-month-lbl { font-size:.5rem; color:var(--light); }
+.climate-temp { font-size:.55rem; color:var(--gold); font-weight:500; }
+
+/* FRENCH INVEST CHART */
+.invest-chart { margin:1.5rem 0; }
+.invest-title { font-size:.65rem; text-transform:uppercase; letter-spacing:.15em; color:var(--gold); font-weight:500; margin-bottom:.8rem; }
+.invest-bars { display:flex; flex-direction:column; gap:.55rem; }
+.invest-row { display:flex; align-items:center; gap:.6rem; }
+.invest-yr { font-size:.68rem; color:var(--light); width:2.4rem; flex-shrink:0; font-weight:500; }
+.invest-track { flex:1; height:.65rem; background:var(--mist); border-radius:2rem; overflow:hidden; }
+[data-theme="dark"] .invest-track { background:var(--moss); }
+.invest-fill { height:100%; border-radius:2rem; }
+.invest-fill.low  { background:linear-gradient(to right,#4a7a4a,#6b8f6b); }
+.invest-fill.mid  { background:linear-gradient(to right,#6b8f6b,#9db89d); }
+.invest-fill.high { background:linear-gradient(to right,#9db89d,var(--gold)); }
+.invest-val { font-size:.68rem; color:var(--pine); font-weight:500; width:4rem; text-align:right; flex-shrink:0; }
+[data-theme="dark"] .invest-val { color:var(--mist); }
+
+/* POPULATION LINE CHART */
+.pop-line-chart { margin:1.5rem 0; background:var(--stat-bg); border-radius:.75rem; padding:1rem 1rem .75rem; border:1px solid var(--stat-border); transition:background .35s, border-color .35s; }
+.pop-line-title { font-size:.65rem; text-transform:uppercase; letter-spacing:.15em; color:var(--gold); font-weight:500; margin-bottom:.75rem; }
+.pop-svg-wrap { width:100%; overflow:visible; }
+.pop-svg-wrap svg { width:100%; height:140px; }
+
+/* PROCESS CARDS */
+.process-list { display:flex; flex-direction:column; gap:.75rem; margin:1.5rem 0; }
+.process-card {
+  background:var(--stat-bg); border-radius:.7rem; padding:1rem 1rem 1rem 1.2rem;
+  border:1px solid var(--stat-border);
+  border-left:3px solid var(--gold);
+  display:flex; gap:.85rem; align-items:flex-start;
+  transition:background .35s, border-color .35s;
+}
+.process-icon { font-size:1.4rem; flex-shrink:0; line-height:1; margin-top:.1rem; }
+.process-body {}
+.process-label { font-size:.65rem; text-transform:uppercase; letter-spacing:.12em; color:var(--gold); font-weight:500; margin-bottom:.2rem; }
+.process-text { font-size:.82rem; color:var(--p-color); line-height:1.6; margin:0; }
+
+/* ECONOMY PIE (CSS) */
+.economy-pie { margin:1.5rem 0; display:flex; flex-direction:column; gap:.8rem; }
+.econ-title { font-size:.65rem; text-transform:uppercase; letter-spacing:.15em; color:var(--gold); font-weight:500; }
+.econ-bars { display:flex; flex-direction:column; gap:.4rem; }
+.econ-row { display:flex; align-items:center; gap:.6rem; }
+.econ-label { font-size:.72rem; color:var(--light); width:5.5rem; flex-shrink:0; }
+.econ-track { flex:1; height:.5rem; background:var(--mist); border-radius:2rem; overflow:hidden; }
+[data-theme="dark"] .econ-track { background:var(--moss); }
+.econ-fill { height:100%; border-radius:2rem; }
+.econ-fill.tourism { background:linear-gradient(to right,var(--sage),var(--gold)); }
+.econ-fill.industry { background:linear-gradient(to right,#5a7a5a,#8aaa8a); }
+.econ-fill.agri { background:linear-gradient(to right,#3a5a3a,#5a7a5a); }
+.econ-pct { font-size:.7rem; color:var(--pine); font-weight:500; width:3rem; text-align:right; flex-shrink:0; }
+[data-theme="dark"] .econ-pct { color:var(--mist); }
+.econ-year-pair { display:flex; gap:.5rem; align-items:center; margin-bottom:.3rem; }
+.econ-yr { font-size:.65rem; color:var(--sage); letter-spacing:.1em; text-transform:uppercase; font-weight:500; }
+.econ-divider { flex:1; height:1px; background:var(--border-color); }
+
+/* FACT BOX */
+.fact-grid { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; margin:1.5rem 0; }
+.fact-box { background:var(--stat-bg); border:1px solid var(--stat-border); border-radius:.6rem; padding:.9rem; transition:background .35s; }
+.fact-icon { font-size:1.2rem; margin-bottom:.35rem; }
+.fact-val { font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:600; color:var(--pine); line-height:1; }
+[data-theme="dark"] .fact-val { color:var(--gold); }
+.fact-lbl { font-size:.62rem; text-transform:uppercase; letter-spacing:.1em; color:var(--light); margin-top:.2rem; display:block; }
+
+/* COMPARISON TABLE */
+.compare-table { margin:1.5rem 0; border-radius:.75rem; overflow:hidden; border:1px solid var(--stat-border); }
+.compare-header { background:var(--pine); display:grid; grid-template-columns:1fr 1fr 1fr; }
+.compare-cell { padding:.6rem .8rem; font-size:.65rem; text-transform:uppercase; letter-spacing:.1em; color:var(--gold); font-weight:500; }
+.compare-row { display:grid; grid-template-columns:1fr 1fr 1fr; border-top:1px solid var(--border-color); }
+.compare-row:nth-child(odd) { background:var(--stat-bg); }
+.compare-row:nth-child(even) { background:var(--pop-bg); }
+.compare-cell.body { font-size:.8rem; color:var(--p-color); text-transform:none; letter-spacing:0; font-weight:300; }
+.compare-cell.key { color:var(--sage); font-weight:500; font-size:.75rem; text-transform:none; letter-spacing:0; }
+
+/* ALTITUDE MAP SVG */
+.altitude-visual { margin:1.5rem 0; background:var(--pine); border-radius:.9rem; padding:1rem; }
+.altitude-title { font-size:.65rem; text-transform:uppercase; letter-spacing:.15em; color:var(--gold); font-weight:500; margin-bottom:.8rem; }
+
+/* GOOGLE IMAGE LINK BUTTON */
+.gimg-btn {
+  display:inline-flex; align-items:center; gap:.4rem;
+  padding:.4rem .85rem; border-radius:2rem;
+  background:var(--stat-bg); border:1px solid var(--stat-border);
+  color:var(--sage); font-size:.7rem; text-decoration:none; font-weight:400;
+  letter-spacing:.06em; transition:all .2s; margin:.5rem 0 0;
+}
+.gimg-btn:hover { background:var(--pine); color:var(--mist); border-color:var(--pine); }
+[data-theme="dark"] .gimg-btn:hover { background:var(--moss); }
+.gimg-btn svg { width:.85rem; height:.85rem; fill:currentColor; }
+.gimg-row { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.75rem; }
+
+/* FOOTER */
+footer { background:var(--footer-bg); padding:3rem 1.5rem 4rem; text-align:center; position:relative; overflow:hidden; transition:background .35s; }
+footer::before {
+  content:'ĐÀ LẠT'; position:absolute; font-family:'Cormorant Garamond',serif;
+  font-size:8rem; font-weight:300; color:rgba(255,255,255,.03);
+  top:50%; left:50%; transform:translate(-50%,-50%); white-space:nowrap; pointer-events:none;
+}
+.footer-title { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:300; color:var(--mist); margin-bottom:.5rem; }
+.footer-sub { font-size:.72rem; color:var(--sage); letter-spacing:.12em; text-transform:uppercase; }
+.footer-divider { width:3rem; height:1px; background:var(--gold); margin:1.5rem auto; opacity:.5; }
+.footer-note { font-size:.72rem; color:rgba(107,143,107,.6); }
+
+/* SOURCE FOOTNOTE */
+.footnote { font-size:.72rem; color:var(--light); font-style:italic; margin-top:1.2rem; padding-top:.8rem; border-top:1px solid var(--border-color); }
+</style>
+</head>
+<body>
+
+<!-- ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ -->
+<button class="theme-toggle" id="themeBtn" aria-label="Переключить тему" title="Переключить тему">
+  <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</button>
+
+<!-- ГЕРОЙ -->
+<section class="hero">
+  <span class="hero-badge">Провинция Лам Донг · Вьетнам · 1 500 м над уровнем моря</span>
+  <div class="hero-content">
+    <p class="hero-eyebrow">История и развитие · XII–XXI вв.</p>
+    <h1 class="hero-title">Да<br><em>Лат</em></h1>
+    <p class="hero-sub">Горный город, рождённый из экспедиций, выкованный колониальными амбициями и любимый поколениями. «Город вечной весны» — от деревень Ко Хо до туристической столицы Вьетнама.</p>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    листать
+  </div>
+</section>
+
+<!-- ЦИТАТА -->
+<div class="intro">
+  <blockquote>
+    Да Лат — город на плато, родина цветов, сосен и вечных туманов. Нигде в Индокитае воздух не бывает столь чист и прохладен.
+    <cite>— Журнал Indochine, 1940-е годы</cite>
+  </blockquote>
+</div>
+
+<!-- НАВИГАЦИЯ -->
+<nav class="era-nav">
+  <a class="era-pill active" href="#pre1900">До 1900</a>
+  <a class="era-pill" href="#era1900">1900–1915</a>
+  <a class="era-pill" href="#era1916">1916–1945</a>
+  <a class="era-pill" href="#era1945">1945–1954</a>
+  <a class="era-pill" href="#era1954">1954–1975</a>
+  <a class="era-pill" href="#era1975">После 1975</a>
+</nav>
+
+<article>
+
+<!-- ════════════════════════════════
+     РАЗДЕЛ 0 — ГЕОГРАФИЯ
+════════════════════════════════ -->
+<section class="section" id="geo">
+  <div class="section-header">
+    <span class="section-era">Контекст · География и климат</span>
+    <h2 class="section-title">Почему именно<br><em>это место?</em></h2>
+  </div>
+
+  <div class="subsection">
+    <p>Да Лат расположен на плато Лам Вьен в Центральном нагорье Вьетнама на высоте <strong>1 475–1 550 метров</strong> над уровнем моря. Именно высота определила всё: климат, здесь принципиально иной, чем на побережье или в долинах.</p>
+
+    <div class="geo-card">
+      <div class="geo-item">
+        <span class="geo-val">1 500</span>
+        <span class="geo-unit">метров</span>
+        <span class="geo-desc">средняя высота плато</span>
+      </div>
+      <div class="geo-item">
+        <span class="geo-val">17–23°</span>
+        <span class="geo-unit">Цельсия</span>
+        <span class="geo-desc">среднегодовая температура</span>
+      </div>
+      <div class="geo-item">
+        <span class="geo-val">2 100</span>
+        <span class="geo-unit">мм осадков</span>
+        <span class="geo-desc">в год (сезон: май–октябрь)</span>
+      </div>
+      <div class="geo-item">
+        <span class="geo-val">300 км²</span>
+        <span class="geo-unit">площадь</span>
+        <span class="geo-desc">городского округа</span>
+      </div>
+    </div>
+
+    <!-- Климатический график -->
+    <div class="climate-chart">
+      <div class="climate-title">Среднемесячная температура в Да Лате (°C)</div>
+      <div class="climate-months" id="climateChart"></div>
+    </div>
+
+    <div class="process-list">
+      <div class="process-card">
+        <div class="process-icon">🌿</div>
+        <div class="process-body">
+          <div class="process-label">Почему горный климат важен</div>
+          <p class="process-text">Тропический Вьетнам у побережья — жара 32–38 °C и высокая влажность, малярия и лихорадка денге. Французским колонизаторам требовалось место для восстановления здоровья и работы в комфортных условиях. Плато создаёт естественный «кондиционер»: прохладный воздух, нет комаров-переносчиков малярии выше 1 200 м, сезонный туман снижает инсоляцию.</p>
+        </div>
+      </div>
+      <div class="process-card">
+        <div class="process-icon">🌸</div>
+        <div class="process-body">
+          <div class="process-label">Цветочная столица Вьетнама</div>
+          <p class="process-text">Мягкий климат без заморозков, разница дня и ночи до 10 °C, богатые вулканические почвы базальтового происхождения — идеальные условия для роз, хризантем, гидрангей и орхидей. Сегодня Да Лат производит более <strong>75%</strong> всех срезанных цветов Вьетнама.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="gimg-row">
+      <a class="gimg-btn" href="https://www.google.com/search?q=Dalat+Vietnam+plateau+landscape+aerial&tbm=isch" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        Фото: плато Лам Вьен
+      </a>
+      <a class="gimg-btn" href="https://www.google.com/search?q=Dalat+Vietnam+pine+forest+fog&tbm=isch" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        Фото: сосны в тумане
+      </a>
+      <a class="gimg-btn" href="https://www.google.com/search?q=Dalat+Vietnam+flower+market+roses&tbm=isch" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        Фото: цветочные рынки
+      </a>
+    </div>
+
+    <p class="footnote">Климатические данные: Вьетнамская служба метеорологии и гидрологии (VNMHA). Данные по высоте: SRTM NASA.</p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     РАЗДЕЛ 1 — ДО 1900
+════════════════════════════════ -->
+<section class="section" id="pre1900">
+  <div class="section-header">
+    <span class="section-era">Эпоха I · До 1900 года</span>
+    <h2 class="section-title">Рождение<br><em>города</em></h2>
+  </div>
+
+  <div class="subsection">
+    <h3 class="subsection-title">Коренные народы плато</h3>
+    <p>Задолго до прихода европейцев плато Лам Вьен было домом народов <strong>лач (Lạch), чил (Chil) и сре (Srê)</strong> — всех они принадлежат к более широкой этнической группе Ко Хо (K'Ho). Эти группы жили в полунезависимых деревнях-«бонах», занимались подсечно-огневым земледелием, охотой и сбором лесных продуктов.</p>
+    <p>Ко Хо не строили постоянных городов — их поселения перемещались вслед за плодородностью почвы. Именно поэтому французы воспринимали плато как «незанятую» территорию, пригодную для колонизации, что стало классическим примером колониального terra nullius — доктрины «ничьей земли».</p>
+
+    <div class="process-list">
+      <div class="process-card">
+        <div class="process-icon">🏘️</div>
+        <div class="process-body">
+          <div class="process-label">Традиционный уклад Ко Хо</div>
+          <p class="process-text">Деревни управлялись советом старейшин; система «ротационного земледелия» (ray — рай) требовала смены участков каждые 3–5 лет. Духовная жизнь строилась вокруг анимистических ритуалов, связанных с духами леса, воды и гор.</p>
+        </div>
+      </div>
+      <div class="process-card">
+        <div class="process-icon">⚡</div>
+        <div class="process-body">
+          <div class="process-label">Первые европейские контакты</div>
+          <p class="process-text">Португальские и французские миссионеры проникали в Центральное нагорье с XVII века, но систематического изучения плато Лам Вьен не вели — труднодоступный рельеф и отсутствие навигационных карт делали экспедиции крайне дорогостоящими.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection-title" style="margin-top:1.5rem">Экспедиция Нейса и Йерсена</h3>
+    <p>Первые задокументированные шаги европейцев здесь сделал <strong>16 марта 1881 года</strong> доктор Поль Нейс вместе с лейтенантом Альбером Стетансом: они достигли деревень лач и провели метеорологические и антропометрические измерения, собрав первые научные данные о высокогорном регионе.</p>
+    <p>Поворотным событием стала экспедиция <strong>21 июня 1893 года</strong>: доктор <strong>Александр Йерсен</strong>, изучая истоки реки Дон Най (Đồng Nai) в рамках исследования Центрального нагорья, поднялся на плато Лам Вьен. Швейцарско-французский врач и бактериолог был потрясён открывшимся видом — обширным травянистым плато, окружённым соснами, с прохладным свежим воздухом.</p>
+    <p>Йерсен написал подробный отчёт генерал-губернатору Поля Думеру, описав потенциал плато как места для строительства санатория и летней резиденции. Этот документ стал «основным актом» будущего Да Лата.</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1881</div>
+        <p class="tl-text">Доктор Поль Нейс и лейтенант Стетанс достигают плато — первое научное обследование европейцами. Записывают координаты, температуру, описывают народ лач.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1893</div>
+        <p class="tl-text">21 июня: Александр Йерсен ступает на плато Лам Вьен, исследуя истоки реки Дон Най. Пишет восторженный отчёт французским властям.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1894–1895</div>
+        <p class="tl-text">Йерсен открывает возбудитель чумы (Yersinia pestis) — его репутация учёного укрепляет авторитет его рекомендации о плато.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1897</div>
+        <p class="tl-text">Генерал-губернатор Поль Думер ищет место для горного санатория. Принимает предложение Йерсена: плато Лам Вьен предпочтено альтернативным вариантам — Бана-Хиллс и Сапа.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1 нояб. 1899</div>
+        <p class="tl-text">Декрет учреждает провинцию Донгнай Тхыонг с административной станцией Лам Вьен — первый правовой фундамент будущего Да Лата.</p>
+      </div>
+    </div>
+
+    <div class="img-frame">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Alexandre_Yersin_1860-1943.jpg/440px-Alexandre_Yersin_1860-1943.jpg" alt="Доктор Александр Йерсен" loading="lazy">
+      <a class="img-link" href="https://www.google.com/search?q=Alexandre+Yersin+explorer+Vietnam&tbm=isch" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        Google Фото
+      </a>
+      <div class="img-caption">Доктор Александр Йерсен (1863–1943) — врач, бактериолог и исследователь. Его экспедиция 1893 года на плато Лам Вьен заложила основу будущего Да Лата. Йерсен прожил большую часть жизни во Вьетнаме и похоронен в Ня Чанге.</div>
+    </div>
+
+    <div class="gimg-row">
+      <a class="gimg-btn" href="https://www.google.com/search?q=Dalat+Vietnam+K'Ho+ethnic+minority+traditional&tbm=isch" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        Фото: народы Ко Хо
+      </a>
+      <a class="gimg-btn" href="https://www.google.com/search?q=Lam+Vien+plateau+Vietnam+map+1890s+French&tbm=isch" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        Фото: карты Индокитая 1890-х
+      </a>
+    </div>
+    <p class="footnote">Источники: Penny Edwards, «Cambodge: The Cultivation of a Nation» (2007); архивы Service Géographique de l'Indochine.</p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     РАЗДЕЛ 2 — 1900–1915
+════════════════════════════════ -->
+<section class="section" id="era1900">
+  <div class="section-header">
+    <span class="section-era">Эпоха II · 1900–1915</span>
+    <h2 class="section-title">Первые<br><em>шаги</em></h2>
+  </div>
+
+  <div class="subsection">
+    <p>Первый период развития был хаотичным: амбиции опережали возможности. Главным препятствием оставался рельеф — добраться до плато из Сайгона было мучительно долго и дорого.</p>
+
+    <div class="process-list">
+      <div class="process-card">
+        <div class="process-icon">🦟</div>
+        <div class="process-body">
+          <div class="process-label">Малярийный барьер</div>
+          <p class="process-text">Малярия уносила жизни строителей дорог в предгорьях. На каждые 100 рабочих, отправленных на прокладку пути от побережья к плато, десятки погибали или становились нетрудоспособными. Это замедляло строительство и удорожало каждый километр дороги.</p>
+        </div>
+      </div>
+      <div class="process-card">
+        <div class="process-icon">🚂</div>
+        <div class="process-body">
+          <div class="process-label">Железнодорожная проблема</div>
+          <p class="process-text">Перепад высот между побережьем (Тхапчам, ≈5 м н.у.м.) и Да Латом (≈1 500 м) на расстоянии 84 км потребовал строительства зубчатых железнодорожных участков по системе Abt — редкая и дорогостоящая технология. Первые работы начались в 1901 году, но из-за нехватки финансирования и эпидемий неоднократно прерывались.</p>
+        </div>
+      </div>
+    </div>
+
+    <p>Переломным моментом стало <strong>5 января 1906 года</strong>: Индокитайский совет обороны официально выбрал плато Лам Вьен курортным местом, официально отклонив прежний выбор — горный район Дан Киа (Dan Kia) на высоте 1 042 м — как недостаточно прохладный.</p>
+    <p>Генерал-губернатор Альбер Сарро (1911–1914) дал импульс строительству дорог, проявив практический подход: вместо одной дорогостоящей железной дороги — сначала грунтовые дороги для повозок. К 1913 году завершена дорога от Фантхьета до Джиринга, к 1914 году — от Джиринга до Да Лата. К 1915 году два маршрута соединяли Сайгон с Да Латом.</p>
+
+    <div class="stats-row">
+      <div class="stat-chip">
+        <span class="num">1 500</span>
+        <span class="lbl">Жителей · 1923</span>
+      </div>
+      <div class="stat-chip">
+        <span class="num">2 400</span>
+        <span class="lbl">Жителей · 1925</span>
+      </div>
+      <div class="stat-chip">
+        <span class="num">84 км</span>
+        <span class="lbl">Длина ж/д Тхапчам–Да Лат</span>
+      </div>
+    </div>
+
+    <div class="gimg-row">
+      <a class="gimg-btn" href="https://www.google.com/search?q=Thap+Cham+Dalat+railway+cog+train+historical&tbm=isch" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        Фото: историческая железная дорога
+      </a>
+      <a class="gimg-btn" href="https://www.google.com/search?q=Dalat+railway+station+historical+French+colonial&tbm=isch" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        Фото: вокзал Да Лата
+      </a>
+    </div>
+    <p class="footnote">Источник: Pierre Brocheux, Daniel Hémery «Indochina: An Ambiguous Colonization» (2009).</p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     РАЗДЕЛ 3 — 1916–1945
+════════════════════════════════ -->
+<section class="section" id="era1916">
+  <div class="section-header">
+    <span class="section-era">Эпоха III · 1916–1945</span>
+    <h2 class="section-title">Рождение<br><em>курорта</em></h2>
+  </div>
+
+  <div class="subsection">
+    <p><strong>20 апреля 1916 года</strong> декрет официально учредил городской округ Да Лат, предоставив французским гражданам право владеть землёй под непосредственным управлением генерал-губернатора Индокитая. Это открыло путь к масштабным частным инвестициям.</p>
+
+    <!-- График французских инвестиций -->
+    <div class="invest-chart">
+      <div class="invest-title">Французские инвестиции в Индокитай (млн франков) — рост в 1920-е гг.</div>
+      <div class="invest-bars">
+        <div class="invest-row"><span class="invest-yr">1924</span><div class="invest-track"><div class="invest-fill low" style="width:22%"></div></div><span class="invest-val">170 млн</span></div>
+        <div class="invest-row"><span class="invest-yr">1925</span><div class="invest-track"><div class="invest-fill low" style="width:30%"></div></div><span class="invest-val">230 млн</span></div>
+        <div class="invest-row"><span class="invest-yr">1927</span><div class="invest-track"><div class="invest-fill mid" style="width:52%"></div></div><span class="invest-val">400 млн</span></div>
+        <div class="invest-row"><span class="invest-yr">1929</span><div class="invest-track"><div class="invest-fill high" style="width:100%"></div></div><span class="invest-val">755 млн</span></div>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <span class="highlight-label">Почему инвестиции выросли в 4,4 раза за 5 лет?</span>
+      <p>После Первой мировой войны Франция стремилась компенсировать потери через эксплуатацию колоний. Каучуковые плантации, угольные шахты и туристическая инфраструктура стали ключевыми направлениями. Да Лат был «витриной» — прибыльным и престижным проектом, демонстрирующим успех колониального управления.</p>
+    </div>
+
+    <h3 class="subsection-title">Архитектурные планы и строительный бум</h3>
+    <p>Инфраструктура строилась быстро: <strong>отель «Палас»</strong> (1916–1922, ныне «Да Лат Палас»), озеро на реке Камли (1919), электростанция (1918), почта, банки и школы (1920). Французский колониальный стиль виллы, уютно вписанные в сосновый лес, стали визитной карточкой города.</p>
+    <p>Архитектор <strong>Эрнест Эбрар</strong> в 1921–1923 годах разработал амбициозный генеральный план, видя Да Лат <em>будущей столицей Индокитайского союза</em>. Его проект предусматривал цепь озёр вдоль ручья Камли, широкие бульвары и разделение города на европейский и вьетнамский кварталы.</p>
+    <p>Пересмотренный план архитектора <strong>Луи Жорже Пино</strong> 1933 года нашёл баланс между эстетикой и практичностью: он сохранил рельеф и природные красоты, отказавшись от слишком масштабной системы озёр в пользу компактного центра.</p>
+
+    <div class="compare-table">
+      <div class="compare-header">
+        <div class="compare-cell">Объект</div>
+        <div class="compare-cell">Год</div>
+        <div class="compare-cell">Значение</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell key body">Отель «Палас»</div>
+        <div class="compare-cell body">1916–1922</div>
+        <div class="compare-cell body">Первый крупный отель, до сих пор работает</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell key body">Озеро Суан Хыонг</div>
+        <div class="compare-cell body">1919</div>
+        <div class="compare-cell body">Плотина на реке Камли, сердце города</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell key body">Электростанция</div>
+        <div class="compare-cell body">1918</div>
+        <div class="compare-cell body">Первое электричество в горном регионе</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell key body">Ж/д Тхапчам–Да Лат</div>
+        <div class="compare-cell body">1932</div>
+        <div class="compare-cell body">31 год стройки; зубчатые участки Abt</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell key body">Дворец Bảo Đại</div>
+        <div class="compare-cell body">1933</div>
+        <div class="compare-cell body">Летняя резиденция последнего императора</div>
+      </div>
+    </div>
+
+    <p>Железная дорога Тхапчам–Да Лат была наконец завершена в <strong>1932 году</strong> после 31 года строительства. Она стала одним из самых сложных инженерных проектов в Азии своего времени: два участка с зубчатым рельсом позволяли поездам преодолевать уклон до 12%.</p>
+
+    <p style="margin-top:1rem;font-size:.85rem;color:var(--light);">Рост числа европейских вилл в Да Лате — свидетельство инвестиционного бума:</p>
+    <div class="bar-chart">
+      <div class="bar-row"><span class="bar-year">1936</span><div class="bar-track"><div class="bar-fill" style="width:32%"></div></div><span class="bar-val">327</span></div>
+      <div class="bar-row"><span class="bar-year">1939</span><div class="bar-track"><div class="bar-fill" style="width:42%"></div></div><span class="bar-val">427</span></div>
+      <div class="bar-row"><span class="bar-year">1940</span><div class="bar-track"><div class="bar-fill" style="width:54%"></div></div><span class="bar-val">550</span></div>
+      <div class="bar-row"><span class="bar-year">1943</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><span class="bar-val">810</span></div>
+      <div class="bar-row"><span class="bar-year">1945</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val">1 000</span></div>
+    </div>
+
+    <div class="process-list">
+      <div class="process-card">
+        <div class="process-icon">🏛️</div>
+        <div class="process-body">
+          <div class="process-label">Летняя столица Индокитая</div>
+          <p class="process-text">Генерал-губернатор Жан Деку в 1939–1940 гг. возвёл Да Лат в статус официальной «летней столицы» Индокитая. Чиновники переезжали сюда на 6 месяцев в году. Это был не просто символический жест — перенос административного центра означал реальное перемещение канцелярий, архивов и персонала.</p>
+        </div>
+      </div>
+      <div class="process-card">
+        <div class="process-icon">🎖️</div>
+        <div class="process-body">
+          <div class="process-label">Японская оккупация (1940–1945)</div>
+          <p class="process-text">После поражения Франции в Европе в 1940 г. Японская империя оккупировала Французский Индокитай, но поначалу сохраняла местную французскую администрацию. 9 марта 1945 г. Япония провела операцию Meigo («Лунный свет») — разоружила французские войска за одну ночь. Это уничтожило иллюзию французского контроля.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="img-frame">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Da_Lat_City_Vietnam.jpg/1280px-Da_Lat_City_Vietnam.jpg" alt="Да Лат — горный курорт" loading="lazy">
+      <a class="img-link" href="https://www.google.com/search?q=Dalat+Palace+Hotel+colonial+architecture+Vietnam&tbm=isch" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        Google Фото
+      </a>
+      <div class="img-caption">Да Лат — горный курортный город, архитектурный облик которого сложился в колониальную эпоху. Более 1 000 французских вилл сохранились до наших дней.</div>
+    </div>
+
+    <div class="gimg-row">
+      <a class="gimg-btn" href="https://www.google.com/search?q=Dalat+French+colonial+villa+architecture&tbm=isch" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        Фото: французские виллы
+      </a>
+      <a class="gimg-btn" href="https://www.google.com/search?q=Dalat+train+station+1932+cog+railway+Vietnam&tbm=isch" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        Фото: зубчатая ж/д
+      </a>
+      <a class="gimg-btn" href="https://www.google.com/search?q=Bao+Dai+summer+palace+Dalat+Vietnam&tbm=isch" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        Фото: дворец Бао Дая
+      </a>
+    </div>
+    <p class="footnote">Источники: Gwendolyn Wright «The Politics of Design in French Colonial Urbanism» (1991); National Archives of Vietnam, Hanoi.</p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     РАЗДЕЛ 4 — 1945–1954
+════════════════════════════════ -->
+<section class="section" id="era1945">
+  <div class="section-header">
+    <span class="section-era">Эпоха IV · 1945–1954</span>
+    <h2 class="section-title">Революция<br>&amp; <em>Сопротивление</em></h2>
+  </div>
+
+  <div class="subsection">
+    <p>Вторая мировая война изменила судьбу Вьетнама. После японского переворота против Франции <strong>9 марта 1945 года</strong> (операция Meigo) колониальная система рухнула в одночасье. Капитуляция Японии в августе 1945 года создала политический вакуум.</p>
+    <p>За шесть удивительных дней — с <strong>23 по 28 августа 1945 года</strong> — жители Да Лата примкнули к общенациональному восстанию Вьет Минь и взяли власть в провинциях Донгнай Тхыонг и Лам Вьен. Народный комитет революционного Лам Вьена под руководством <strong>Фан Дык Хая</strong> (Phan Đức Hải) положил конец 46 годам французского колониального управления.</p>
+
+    <div class="process-list">
+      <div class="process-card">
+        <div class="process-icon">⚔️</div>
+        <div class="process-body">
+          <div class="process-label">Почему французы вернулись</div>
+          <p class="process-text">После капитуляции Японии британские войска (по Потсдамскому соглашению) приняли капитуляцию японцев на юге Вьетнама ниже 16-й параллели. Британцы помогли французам перевооружиться и восстановить контроль. К октябрю 1945 г. французские войска снова вошли в Южный Вьетнам. Да Лат как стратегически важный горный центр был в числе первых объектов реоккупации.</p>
+        </div>
+      </div>
+      <div class="process-card">
+        <div class="process-icon">🕊️</div>
+        <div class="process-body">
+          <div class="process-label">Конференция в Да Лате (май–июнь 1946)</div>
+          <p class="process-text">Предварительные переговоры перед Фонтенблоской конференцией проходили в Да Лате. Французская и вьетнамская делегации (под руководством Во Нгуен Зяпа с вьетнамской стороны) пытались найти формулу независимости в рамках Французского союза — безуспешно. Провал переговоров предрешил начало Первой Индокитайской войны в декабре 1946 года.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="decree">
+      <p>«После этого великого исторического события ход вьетнамской истории изменился. У французов уже не было ни сил, ни амбиций воплотить мечту о превращении Да Лата в столицу Индокитая.»</p>
+    </div>
+
+    <p>Война и неопределённость вызвали колоссальные колебания численности населения — красноречивый показатель нестабильности:</p>
+
+    <div class="pop-grid">
+      <div class="pop-card"><div class="pop-year">1944 — пик войны</div><div class="pop-num">25 000</div></div>
+      <div class="pop-card"><div class="pop-year">1946 — восстание</div><div class="pop-num">5 200</div></div>
+      <div class="pop-card"><div class="pop-year">1947 — стабилизация</div><div class="pop-num">18 513</div></div>
+      <div class="pop-card"><div class="pop-year">1952 — рост</div><div class="pop-num">25 041</div></div>
+    </div>
+
+    <div class="highlight">
+      <span class="highlight-label">Демографический коллапс 1946 года: что произошло?</span>
+      <p>Падение населения с 25 000 до 5 200 человек за 2 года объясняется тремя факторами: (1) бегство французских семей в Сайгон и Францию после восстания Вьет Минь; (2) эвакуация вьетнамских чиновников и торговцев, сотрудничавших с французами; (3) прекращение туристического потока из-за военной нестабильности.</p>
+    </div>
+
+    <p>Несмотря на войну, система образования неуклонно расширялась. К 1953 году в Да Лате действовали три государственные средние школы — в том числе престижный <strong>Лицей Йерсена</strong> — плюс 7 начальных школ. Образование стало инструментом французской «цивилизаторской миссии» и вьетнамского национального строительства одновременно.</p>
+
+    <div class="gimg-row">
+      <a class="gimg-btn" href="https://www.google.com/search?q=Dalat+Conference+1946+Vietnam+France+negotiations&tbm=isch" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        Фото: переговоры 1946
+      </a>
+      <a class="gimg-btn" href="https://www.google.com/search?q=Viet+Minh+1945+revolution+August+Vietnam&tbm=isch" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        Фото: восстание Вьет Минь
+      </a>
+    </div>
+    <p class="footnote">Источники: David G. Marr «Vietnam 1945: The Quest for Power» (1995); архивы Министерства иностранных дел Франции.</p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     РАЗДЕЛ 5 — 1954–1975
+════════════════════════════════ -->
+<section class="section" id="era1954">
+  <div class="section-header">
+    <span class="section-era">Эпоха V · 1954–1975</span>
+    <h2 class="section-title">Город<br><em>знаний</em></h2>
+  </div>
+
+  <div class="subsection">
+    <p>Женевские соглашения 1954 года разделили Вьетнам по 17-й параллели. Север (ДРВ) перешёл под контроль Хо Ши Мина, юг (Республика Вьетнам) оказался под управлением Нго Динь Зьема с американской поддержкой. Да Лат вступил в новую главу: сайгонское правительство увидело в нём не просто курорт, но центр образования, науки и управления для всего южного нагорья.</p>
+
+    <div class="process-list">
+      <div class="process-card">
+        <div class="process-icon">🎓</div>
+        <div class="process-body">
+          <div class="process-label">Стратегия «горного Оксфорда»</div>
+          <p class="process-text">Правительство Южного Вьетнама сознательно превращало Да Лат в академический центр: здесь можно было разместить университеты вдали от политически нестабильного Сайгона. Прохладный климат считался более благоприятным для учёбы. Американское влияние также играло роль: США финансировали несколько университетских программ как часть борьбы с коммунизмом через образование.</p>
+        </div>
+      </div>
+      <div class="process-card">
+        <div class="process-icon">⚛️</div>
+        <div class="process-body">
+          <div class="process-label">Ядерный исследовательский центр (1958)</div>
+          <p class="process-text">Открытие исследовательского ядерного реактора в Да Лате в 1963 году (с американской помощью в рамках программы «Атом для мира») стало важнейшим технологическим проектом. Реактор мощностью 250 кВт использовался для исследований и подготовки специалистов. После 1975 г. советские специалисты помогли его модернизировать; он работает по сей день.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1956</div>
+        <p class="tl-text">Население вырастает до 58 958 человек — колоссальный прирост за счёт беженцев с севера и государственных служащих.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1957</div>
+        <p class="tl-text">Открыт Университетский институт Да Лата (позже — Далатский университет) — первый вуз города. Основан католическими священниками при поддержке правительства.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1958</div>
+        <p class="tl-text">Открываются Центр ядерных исследований, филиал Национального архива и Библиотека Да Лата — три кита научной инфраструктуры.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1961</div>
+        <p class="tl-text">Открыт аэропорт Льенкхыонг (Liên Khương) — сокращает время пути из Сайгона с 8 часов на автобусе до 45 минут на самолёте.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1963</div>
+        <p class="tl-text">Запущен первый исследовательский ядерный реактор в Юго-Восточной Азии (программа «Атом для мира», США).</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1966</div>
+        <p class="tl-text">Основан Университет политической войны (Đại học Chiến tranh Chính trị) — подготовка офицеров армии РВ.</p>
+      </div>
+    </div>
+
+    <div class="fact-grid">
+      <div class="fact-box">
+        <div class="fact-icon">🏫</div>
+        <div class="fact-val">24</div>
+        <span class="fact-lbl">средних школы к 1975 году</span>
+      </div>
+      <div class="fact-box">
+        <div class="fact-icon">🕌</div>
+        <div class="fact-val">40+</div>
+        <span class="fact-lbl">пагод и храмов к 1975 году</span>
+      </div>
+      <div class="fact-box">
+        <div class="fact-icon">👥</div>
+        <div class="fact-val">58 958</div>
+        <span class="fact-lbl">жителей в 1956 году</span>
+      </div>
+      <div class="fact-box">
+        <div class="fact-icon">⚛️</div>
+        <div class="fact-val">250 кВт</div>
+        <span class="fact-lbl">мощность ядерного реактора</span>
+      </div>
+    </div>
+
+    <p>Туристическая инфраструктура тоже росла: новые отели, благоустройство природных достопримечательностей — озера Тхантхо, водопада Прен и Долины любви (Thung lũng Tình yêu). Американские военные советники и их семьи составляли отдельную «туристическую» категорию — они использовали Да Лат как место отдыха от войны.</p>
+
+    <div class="gimg-row">
+      <a class="gimg-btn" href="https://www.google.com/search?q=Dalat+University+Vietnam+1960s+campus&tbm=isch" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        Фото: университет 1960-х
+      </a>
+      <a class="gimg-btn" href="https://www.google.com/search?q=Dalat+nuclear+reactor+research+Vietnam&tbm=isch" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        Фото: ядерный реактор Да Лат
+      </a>
+      <a class="gimg-btn" href="https://www.google.com/search?q=Valley+of+Love+Dalat+Vietnam+1960s+tourism&tbm=isch" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        Фото: Долина любви
+      </a>
+    </div>
+    <p class="footnote">Источники: Edward Miller «Misalliance: Ngo Dinh Diem, the United States, and the Fate of South Vietnam» (2013); IAEA Nuclear Research Reactors database.</p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     РАЗДЕЛ 6 — ПОСЛЕ 1975
+════════════════════════════════ -->
+<section class="section" id="era1975">
+  <div class="section-header">
+    <span class="section-era">Эпоха VI · После 1975 года</span>
+    <h2 class="section-title">Обновление<br>&amp; <em>расцвет</em></h2>
+  </div>
+
+  <div class="subsection">
+    <p><strong>3 апреля 1975 года</strong> революционное правительство взяло под контроль Да Лат — за три недели до окончательного падения Сайгона. <strong>5 июня 1976 года</strong> город вошёл в состав воссоединённой провинции Лам Донг. Послевоенный период принёс тяжёлые испытания: разрушенная экономика, международная изоляция, эмбарго США.</p>
+
+    <div class="process-list">
+      <div class="process-card">
+        <div class="process-icon">🌊</div>
+        <div class="process-body">
+          <div class="process-label">1975–1986: Водная инфраструктура как приоритет</div>
+          <p class="process-text">Новая администрация сосредоточилась на создании озёр и водохранилищ — это давало сразу три эффекта: водоснабжение города, орошение полей, регуляция паводков. Плотина Да Тхьен I (1977), озёра Тхиен Тханг (1981), Туен Лам (1984) и реконструкция Суан Хыонг (1983–84) заложили туристическую и аграрную базу современного города.</p>
+        </div>
+      </div>
+      <div class="process-card">
+        <div class="process-icon">🔄</div>
+        <div class="process-body">
+          <div class="process-label">Дой Мой 1986: Рыночный поворот</div>
+          <p class="process-text">Реформы Дой Мой («обновление») открыли Вьетнам для частного предпринимательства и иностранных инвестиций. Для Да Лата это означало возможность развивать туризм, сельское хозяйство на экспорт (цветы, клубника, кофе) и привлекать инвесторов из Тайваня, Японии и Южной Кореи.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1977</div>
+        <p class="tl-text">Завершено строительство плотины Да Тхьен I — первый крупный гидротехнический проект новой власти.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1981</div>
+        <p class="tl-text">Создано озеро Тхиен Тханг (Thiên Thắng) — новая зона отдыха на северо-западе города.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1983–84</div>
+        <p class="tl-text">Озеро Суан Хыонг реконструировано: дамба укреплена, берега благоустроены — восстановлен легендарный облик главного озера Да Лата.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1984</div>
+        <p class="tl-text">Создано озеро Туен Лам (Tuyền Lâm). Водозабор Ванг Суой мощностью 18 000 м³/сутки — решена проблема водоснабжения.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1986</div>
+        <p class="tl-text">Реформы Дой Мой. Да Лат официально объявлен национальным туристическим и курортным центром.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1993</div>
+        <p class="tl-text">Первый фестиваль — 100-летие Да Лата. Рост ВВП в 1990-е: 13,3% в год.</p>
+      </div>
+    </div>
+
+    <h3 class="subsection-title" style="margin-top:1.5rem">Трансформация экономики 1993–2007</h3>
+
+    <!-- Сравнение структуры экономики -->
+    <div class="economy-pie">
+      <div class="econ-title">Структура ВВП Да Лата: сдвиг от сельского хозяйства к туризму</div>
+
+      <div class="econ-year-pair"><span class="econ-yr">1993</span><div class="econ-divider"></div></div>
+      <div class="econ-bars">
+        <div class="econ-row"><span class="econ-label">Туризм / услуги</span><div class="econ-track"><div class="econ-fill tourism" style="width:51%"></div></div><span class="econ-pct">51%</span></div>
+        <div class="econ-row"><span class="econ-label">Промышленность</span><div class="econ-track"><div class="econ-fill industry" style="width:22%"></div></div><span class="econ-pct">22%</span></div>
+        <div class="econ-row"><span class="econ-label">Сельское хоз.</span><div class="econ-track"><div class="econ-fill agri" style="width:27%"></div></div><span class="econ-pct">27%</span></div>
+      </div>
+
+      <div class="econ-year-pair" style="margin-top:.8rem"><span class="econ-yr">2007</span><div class="econ-divider"></div></div>
+      <div class="econ-bars">
+        <div class="econ-row"><span class="econ-label">Туризм / услуги</span><div class="econ-track"><div class="econ-fill tourism" style="width:72.1%"></div></div><span class="econ-pct">72,1%</span></div>
+        <div class="econ-row"><span class="econ-label">Промышленность</span><div class="econ-track"><div class="econ-fill industry" style="width:16.1%"></div></div><span class="econ-pct">16,1%</span></div>
+        <div class="econ-row"><span class="econ-label">Сельское хоз.</span><div class="econ-track"><div class="econ-fill agri" style="width:11.8%"></div></div><span class="econ-pct">11,8%</span></div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-chip">
+        <span class="num">112 т.</span>
+        <span class="lbl">Жителей · 1986</span>
+      </div>
+      <div class="stat-chip">
+        <span class="num">197 т.</span>
+        <span class="lbl">Жителей · 2007</span>
+      </div>
+      <div class="stat-chip">
+        <span class="num">13,3%</span>
+        <span class="lbl">Рост ВВП · 1990-е</span>
+      </div>
+      <div class="stat-chip">
+        <span class="num">75%</span>
+        <span class="lbl">Цветов Вьетнама</span>
+      </div>
+    </div>
+
+    <div class="process-list">
+      <div class="process-card">
+        <div class="process-icon">🌺</div>
+        <div class="process-body">
+          <div class="process-label">Почему цветочная экономика возникла именно здесь</div>
+          <p class="process-text">Сочетание факторов уникально: прохладный климат без заморозков, высокая инсоляция, базальтовые почвы, богатые минералами, близость к международному аэропорту Льенкхыонг. В 1990-е годы вьетнамское правительство предоставило налоговые льготы цветоводам. Тайваньские инвесторы принесли технологии закрытого грунта. Сегодня город экспортирует цветы в Японию, Сингапур, Австралию и Европу.</p>
+        </div>
+      </div>
+      <div class="process-card">
+        <div class="process-icon">📚</div>
+        <div class="process-body">
+          <div class="process-label">Академический город сегодня</div>
+          <p class="process-text">Далатский университет, Частный университет Йерсена (основан 2004) и Педагогический колледж Лам Донга привлекают свыше 20 000 студентов. Ядерный исследовательский центр продолжает работу и является учебной базой для атомной энергетики Вьетнама. В 2017 году Россия помогла Вьетнаму завершить строительство нового исследовательского реактора взамен американского.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <span class="highlight-label">Культурные вехи</span>
+      <p>В 1993 году прошёл первый фестиваль в честь 100-летия Да Лата. Традиция продолжилась: 110-летний юбилей (2003), праздник освобождения (2005) и Фестиваль цветов (2005, 2007, 2009, 2011...) — Да Лат стал площадкой для демонстрации вьетнамской культурной гордости. С 2005 года Фестиваль цветов проводится раз в два года и привлекает сотни тысяч туристов.</p>
+    </div>
+
+    <div class="gimg-row">
+      <a class="gimg-btn" href="https://www.google.com/search?q=Dalat+flower+festival+Vietnam+festival&tbm=isch" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        Фото: Фестиваль цветов
+      </a>
+      <a class="gimg-btn" href="https://www.google.com/search?q=Xuan+Huong+lake+Dalat+Vietnam+modern&tbm=isch" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        Фото: озеро Суан Хыонг
+      </a>
+      <a class="gimg-btn" href="https://www.google.com/search?q=Dalat+Vietnam+modern+city+2020s&tbm=isch" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        Фото: Да Лат сегодня
+      </a>
+    </div>
+    <p class="footnote">Источники: Правительство провинции Лам Донг · lamdong.gov.vn; Главное статистическое управление Вьетнама (GSO); World Bank Vietnam data.</p>
+  </div>
+</section>
+
+</article>
+
+<!-- ФУТЕР -->
+<footer>
+  <div class="footer-title">Đà Lạt</div>
+  <div class="footer-sub">Город вечной весны</div>
+  <div class="footer-divider"></div>
+  <div class="footer-note">Источники: Правительство провинции Лам Донг · Архивы Индокитая · GSO Вьетнама · Национальный архив Вьетнама · IAEA · World Bank</div>
+</footer>
+
+<script>
+/* ─── ТЕМА ─── */
+const btn = document.getElementById('themeBtn');
+const html = document.documentElement;
+const saved = localStorage.getItem('dalat-theme');
+if (saved) html.setAttribute('data-theme', saved);
+
+btn.addEventListener('click', () => {
+  const current = html.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('dalat-theme', next);
+});
+
+/* ─── НАВИГАЦИЯ ─── */
+const pills  = document.querySelectorAll('.era-pill');
+const secs   = document.querySelectorAll('section[id]');
+
+const navObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      pills.forEach(p => p.classList.remove('active'));
+      const a = document.querySelector(`.era-pill[href="#${e.target.id}"]`);
+      if (a) a.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+secs.forEach(s => navObs.observe(s));
+
+pills.forEach(p => {
+  p.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(p.getAttribute('href'))
+      ?.scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+});
+
+/* ─── КЛИМАТИЧЕСКИЙ ГРАФИК ─── */
+const months = ['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
+const temps  = [17, 18, 19, 20, 20, 19, 18, 18, 18, 17, 16, 16];
+const maxT   = Math.max(...temps);
+const container = document.getElementById('climateChart');
+if (container) {
+  months.forEach((m, i) => {
+    const h = Math.round((temps[i] / maxT) * 60) + 10;
+    container.innerHTML += `
+      <div class="climate-bar-wrap">
+        <div class="climate-temp">${temps[i]}°</div>
+        <div class="climate-bar" style="height:${h}px"></div>
+        <div class="climate-month-lbl">${m}</div>
+      </div>`;
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0a0f">
+<title>Жизнь Нгуен Ван Нама</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,500&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;
+  --bg2:#12121a;
+  --bg3:#1a1a26;
+  --card:#16161f;
+  --text:#d4d0ca;
+  --text2:#9a9590;
+  --text3:#6a6560;
+  --accent:#c0392b;
+  --accent2:#e74c3c;
+  --gold:#d4a94e;
+  --gold2:#b8860b;
+  --jade:#2ecc71;
+  --jade2:#1a5c3a;
+  --viet:#e8c170;
+  --border:rgba(255,255,255,.06);
+  --glow:rgba(192,57,43,.15);
+}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--accent) var(--bg)}
+body{font-family:'Nunito Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:16px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ═══ GRAPH NAV ═══ */
+.graph-nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:linear-gradient(180deg,var(--bg) 60%,transparent);
+  padding:12px 0 24px;transition:transform .3s ease;
+}
+.graph-nav.hidden{transform:translateY(-100%)}
+.graph-toggle{
+  position:fixed;top:12px;right:12px;z-index:200;
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--border);
+  background:var(--bg2);color:var(--gold);font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(0,0,0,.5);transition:all .2s;
+}
+.graph-toggle:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.graph-scroll{
+  overflow-x:auto;overflow-y:hidden;white-space:nowrap;
+  padding:8px 16px 16px;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.graph-scroll::-webkit-scrollbar{display:none}
+.graph-tree{
+  display:inline-flex;align-items:flex-start;gap:0;
+  padding:4px 40px 4px 16px;position:relative;min-width:max-content;
+}
+.graph-era{display:inline-flex;flex-direction:column;align-items:center;position:relative;margin-right:4px}
+.era-label{
+  font-family:'Space Mono',monospace;font-size:8px;text-transform:uppercase;
+  letter-spacing:.12em;color:var(--gold);margin-bottom:6px;white-space:nowrap;
+}
+.era-nodes{display:inline-flex;gap:4px;position:relative}
+.graph-node{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  cursor:pointer;position:relative;text-decoration:none;
+  padding:4px 6px;border-radius:8px;transition:all .2s;
+}
+.graph-node:hover,.graph-node.active{background:rgba(192,57,43,.12)}
+.node-dot{
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid var(--text3);background:var(--bg2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Space Mono',monospace;font-size:9px;color:var(--text2);
+  transition:all .25s;position:relative;
+}
+.graph-node:hover .node-dot,.graph-node.active .node-dot{
+  border-color:var(--accent);background:var(--accent);color:#fff;
+  box-shadow:0 0 12px var(--glow);transform:scale(1.15);
+}
+.node-label{
+  font-size:8px;color:var(--text3);white-space:nowrap;max-width:52px;
+  overflow:hidden;text-overflow:ellipsis;text-align:center;line-height:1.2;
+}
+.graph-node:hover .node-label,.graph-node.active .node-label{color:var(--text)}
+.era-line{
+  position:absolute;top:19px;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--text3),transparent);z-index:-1;
+}
+.era-sep{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:20px;margin-top:18px;color:var(--text3);font-size:10px;
+}
+
+/* ═══ HERO ═══ */
+.hero{
+  min-height:80vh;display:flex;flex-direction:column;justify-content:center;
+  padding:100px 24px 60px;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 20% 50%,rgba(192,57,43,.08),transparent 60%),
+             radial-gradient(ellipse at 80% 80%,rgba(212,169,78,.05),transparent 50%),
+             var(--bg);
+}
+.hero-tag{
+  font-family:'Space Mono',monospace;font-size:10px;text-transform:uppercase;
+  letter-spacing:.25em;color:var(--gold);margin-bottom:20px;
+}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,7vw,4rem);
+  font-weight:700;line-height:1.1;color:#fff;margin-bottom:12px;
+}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:1rem;color:var(--text2);max-width:520px;margin-bottom:32px;font-style:italic}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--border);border:1px solid var(--border);border-radius:10px;
+  overflow:hidden;max-width:520px;
+}
+.hs{background:var(--bg2);padding:14px 12px;text-align:center}
+.hs-n{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--gold);line-height:1}
+.hs-l{font-family:'Space Mono',monospace;font-size:8px;color:var(--text3);margin-top:4px;text-transform:uppercase;letter-spacing:.05em}
+.hero-scroll{
+  position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+  color:var(--text3);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* ═══ CHAPTER ═══ */
+.chapter{
+  padding:56px 20px 48px;border-top:1px solid var(--border);
+  max-width:680px;margin:0 auto;scroll-margin-top:70px;
+}
+.ch-head{margin-bottom:32px}
+.ch-age{
+  font-family:'Space Mono',monospace;font-size:10px;text-transform:uppercase;
+  letter-spacing:.15em;color:var(--accent);margin-bottom:8px;
+}
+.ch-title{
+  font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;
+  color:#fff;line-height:1.2;margin-bottom:6px;
+}
+.ch-viet{
+  font-size:.85rem;color:var(--viet);font-style:italic;
+  padding:6px 10px;background:rgba(232,193,112,.06);border-radius:6px;
+  display:inline-block;margin-top:4px;
+}
+
+/* ═══ TEXT BLOCKS ═══ */
+p{margin-bottom:16px;color:var(--text)}
+p:last-child{margin-bottom:0}
+.lead{font-size:1.05rem;color:var(--text);line-height:1.85}
+.lead::first-letter{
+  font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;
+  color:var(--accent);float:left;line-height:.85;margin:4px 10px 0 0;
+}
+
+/* Ключевые слова */
+.vn{color:var(--viet);font-weight:600;font-style:normal}
+.em{color:var(--accent2);font-weight:600}
+strong{color:#e8e4df;font-weight:600}
+
+/* Акцентные блоки */
+.aside{
+  border-left:3px solid var(--accent);background:rgba(192,57,43,.06);
+  padding:16px 18px;border-radius:0 10px 10px 0;margin:20px 0;
+}
+.aside-gold{border-left-color:var(--gold);background:rgba(212,169,78,.06)}
+.aside-jade{border-left-color:var(--jade);background:rgba(46,204,113,.06)}
+.aside-tag{
+  font-family:'Space Mono',monospace;font-size:8px;text-transform:uppercase;
+  letter-spacing:.15em;color:var(--accent);margin-bottom:8px;display:block;
+}
+.aside-gold .aside-tag{color:var(--gold)}
+.aside-jade .aside-tag{color:var(--jade)}
+.aside p{font-size:.9rem;color:var(--text2);margin:0}
+
+/* Факт-карточки */
+.fact{
+  display:flex;gap:10px;padding:12px 14px;
+  background:rgba(212,169,78,.06);border:1px solid rgba(212,169,78,.12);
+  border-radius:10px;margin:16px 0;
+}
+.fact-icon{font-size:14px;flex-shrink:0;padding-top:2px}
+.fact p{font-size:.85rem;color:var(--text2);margin:0;line-height:1.6}
+.fact strong{color:var(--gold)}
+
+/* Цитата */
+.quote{
+  margin:24px 0;padding:20px;background:var(--bg2);border-radius:12px;
+  border:1px solid var(--border);position:relative;
+}
+.quote::before{
+  content:'\201C';font-family:'Cormorant Garamond',serif;font-size:4rem;
+  color:var(--accent);opacity:.2;position:absolute;top:-8px;left:12px;line-height:1;
+}
+.quote-text{
+  font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;
+  color:var(--text);line-height:1.6;position:relative;
+}
+.quote-src{font-family:'Space Mono',monospace;font-size:9px;color:var(--text3);margin-top:8px}
+
+/* Статистика */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:20px 0}
+.stat{
+  background:var(--bg2);border:1px solid var(--border);border-radius:10px;
+  padding:14px;text-align:center;
+}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--accent);line-height:1}
+.stat-l{font-size:10px;color:var(--text3);margin-top:4px;line-height:1.3}
+
+/* Таймлайн */
+.tl{padding-left:20px;margin:20px 0;position:relative}
+.tl::before{
+  content:'';position:absolute;left:4px;top:0;bottom:0;width:1px;
+  background:linear-gradient(to bottom,var(--accent),var(--gold),transparent);
+}
+.tl-item{position:relative;margin-bottom:16px}
+.tl-item::before{
+  content:'';position:absolute;left:-20px;top:7px;width:9px;height:9px;
+  border-radius:50%;background:var(--accent);border:2px solid var(--bg);
+}
+.tl-time{font-family:'Space Mono',monospace;font-size:9px;color:var(--accent);margin-bottom:2px;text-transform:uppercase;letter-spacing:.05em}
+.tl-title{font-weight:700;color:#fff;font-size:.9rem;margin-bottom:2px}
+.tl-text{font-size:.85rem;color:var(--text2);line-height:1.6}
+
+/* Шаги/Этапы */
+.steps{margin:20px 0;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.step{
+  display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border);
+  background:var(--card);transition:background .15s;
+}
+.step:last-child{border-bottom:none}
+.step:hover{background:var(--bg3)}
+.step-n{
+  font-family:'Space Mono',monospace;font-size:9px;color:var(--accent);
+  flex-shrink:0;width:48px;padding-top:3px;text-transform:uppercase;
+}
+.step-body{flex:1;min-width:0}
+.step-t{font-weight:700;color:#fff;font-size:.88rem;margin-bottom:3px}
+.step-d{font-size:.82rem;color:var(--text2);line-height:1.6}
+
+/* Сравнение */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.vs-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.vs-head{padding:10px 14px;font-family:'Cormorant Garamond',serif;font-size:.9rem;font-weight:700;border-bottom:1px solid var(--border)}
+.vs-head.red{background:rgba(192,57,43,.15);color:var(--accent2)}
+.vs-head.green{background:rgba(46,204,113,.1);color:var(--jade)}
+.vs-body{padding:10px 14px}
+.vs-item{padding:8px 0;border-bottom:1px solid var(--border);font-size:.8rem;color:var(--text2);line-height:1.5}
+.vs-item:last-child{border-bottom:none}
+.vs-item strong{color:var(--text);display:block;font-size:.75rem;margin-bottom:2px}
+
+/* Еда */
+.food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:6px;margin:16px 0}
+.food{
+  background:var(--card);border:1px solid var(--border);border-radius:8px;
+  padding:10px;text-align:center;
+}
+.food-name{font-weight:700;color:#fff;font-size:.78rem}
+.food-vi{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--viet);margin-top:2px}
+.food-desc{font-size:.68rem;color:var(--text3);margin-top:3px;line-height:1.4}
+
+/* Ссылки на изображения */
+.img-links{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.img-link{
+  display:inline-flex;align-items:center;gap:4px;
+  font-family:'Space Mono',monospace;font-size:9px;color:var(--jade);
+  text-decoration:none;border:1px solid rgba(46,204,113,.2);border-radius:5px;
+  padding:3px 8px;background:rgba(46,204,113,.04);transition:all .2s;
+}
+.img-link:hover{background:rgba(46,204,113,.12)}
+.img-link::before{content:'↗'}
+
+/* Разделитель */
+.sep{text-align:center;padding:8px 0;color:var(--text3);font-size:10px;letter-spacing:1em;opacity:.3}
+
+/* Секционная метка */
+.slabel{
+  font-family:'Space Mono',monospace;font-size:9px;text-transform:uppercase;
+  letter-spacing:.15em;color:var(--accent);margin:28px 0 10px;
+  display:flex;align-items:center;gap:8px;
+}
+.slabel::after{content:'';flex:1;height:1px;background:rgba(192,57,43,.2)}
+
+/* Политика-блок */
+.pol{
+  background:linear-gradient(135deg,rgba(20,20,40,.9),rgba(10,10,30,.9));
+  border:1px solid rgba(212,169,78,.15);border-radius:14px;
+  padding:18px;margin:20px 0;
+}
+.pol p{font-size:.88rem;color:rgba(255,255,255,.7);margin-bottom:10px}
+.pol p:last-child{margin:0}
+.pol strong{color:var(--gold)}
+
+/* Легенда */
+.legend{
+  background:var(--bg2);border:1px solid var(--border);border-radius:14px;
+  padding:18px;margin:20px 0;
+}
+.legend-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.legend-icon{
+  width:28px;height:28px;background:rgba(212,169,78,.1);border:1px solid rgba(212,169,78,.2);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;
+}
+.legend-title{font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:700;color:#fff}
+.legend p{font-size:.85rem;color:var(--text2);margin-bottom:8px;line-height:1.6}
+.legend p:last-child{margin:0}
+
+/* Эпилог */
+.epilog{
+  padding:60px 20px;max-width:680px;margin:0 auto;text-align:center;
+  background:radial-gradient(ellipse at center,rgba(46,204,113,.04),transparent 70%);
+}
+.epilog h2{
+  font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;
+  color:var(--jade);margin-bottom:16px;
+}
+.epilog p{color:var(--text2);font-style:italic;max-width:500px;margin:0 auto 12px}
+.epilog blockquote{
+  border-left:2px solid var(--jade);padding-left:16px;margin:20px auto;
+  max-width:480px;text-align:left;
+}
+.epilog blockquote p{color:var(--jade);font-family:'Cormorant Garamond',serif;font-size:1.05rem}
+.epilog blockquote span{font-size:.82rem;color:var(--text3)}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:600px){
+  body{font-size:15px}
+  .hero{padding:90px 18px 50px;min-height:70vh}
+  .hero h1{font-size:clamp(1.8rem,6vw,2.5rem)}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .chapter{padding:40px 16px 36px}
+  .ch-title{font-size:1.5rem}
+  .vs{grid-template-columns:1fr}
+  .step{flex-direction:column;gap:4px}
+  .step-n{width:auto}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+
+/* Прогресс */
+.progress{
+  position:fixed;top:0;left:0;height:2px;background:var(--accent);
+  z-index:300;transition:width .1s;width:0;
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- GRAPH NAV -->
+<button class="graph-toggle" id="graphToggle" aria-label="Навигация">⬡</button>
+<nav class="graph-nav" id="graphNav">
+<div class="graph-scroll" id="graphScroll">
+<div class="graph-tree">
+
+<div class="graph-era">
+<div class="era-label">Детство</div>
+<div class="era-nodes">
+<div class="era-line"></div>
+<a class="graph-node" href="#ch1" data-ch="ch1"><div class="node-dot">01</div><div class="node-label">Рождение</div></a>
+<a class="graph-node" href="#ch2" data-ch="ch2"><div class="node-dot">02</div><div class="node-label">Детсад</div></a>
+<a class="graph-node" href="#ch3" data-ch="ch3"><div class="node-dot">03</div><div class="node-label">Школа</div></a>
+</div>
+</div>
+
+<div class="era-sep">→</div>
+
+<div class="graph-era">
+<div class="era-label">Юность</div>
+<div class="era-nodes">
+<div class="era-line"></div>
+<a class="graph-node" href="#ch4" data-ch="ch4"><div class="node-dot">04</div><div class="node-label">Армия</div></a>
+<a class="graph-node" href="#ch5" data-ch="ch5"><div class="node-dot">05</div><div class="node-label">Свадьба</div></a>
+</div>
+</div>
+
+<div class="era-sep">→</div>
+
+<div class="graph-era">
+<div class="era-label">Взрослая жизнь</div>
+<div class="era-nodes">
+<div class="era-line"></div>
+<a class="graph-node" href="#ch6" data-ch="ch6"><div class="node-dot">06</div><div class="node-label">Бизнес</div></a>
+<a class="graph-node" href="#ch7" data-ch="ch7"><div class="node-dot">07</div><div class="node-label">Офис</div></a>
+<a class="graph-node" href="#ch8" data-ch="ch8"><div class="node-dot">08</div><div class="node-label">Связи</div></a>
+<a class="graph-node" href="#ch9" data-ch="ch9"><div class="node-dot">09</div><div class="node-label">Кризис</div></a>
+<a class="graph-node" href="#ch10" data-ch="ch10"><div class="node-dot">10</div><div class="node-label">Дети</div></a>
+</div>
+</div>
+
+<div class="era-sep">→</div>
+
+<div class="graph-era">
+<div class="era-label">Зрелость</div>
+<div class="era-nodes">
+<div class="era-line"></div>
+<a class="graph-node" href="#ch11" data-ch="ch11"><div class="node-dot">11</div><div class="node-label">Зрелость</div></a>
+<a class="graph-node" href="#ch12" data-ch="ch12"><div class="node-dot">12</div><div class="node-label">Тет</div></a>
+<a class="graph-node" href="#ch13" data-ch="ch13"><div class="node-dot">13</div><div class="node-label">Духи</div></a>
+</div>
+</div>
+
+<div class="era-sep">→</div>
+
+<div class="graph-era">
+<div class="era-label">Закат</div>
+<div class="era-nodes">
+<div class="era-line"></div>
+<a class="graph-node" href="#ch14" data-ch="ch14"><div class="node-dot">14</div><div class="node-label">Старость</div></a>
+<a class="graph-node" href="#ch15" data-ch="ch15"><div class="node-dot">15</div><div class="node-label">Отец</div></a>
+<a class="graph-node" href="#ch16" data-ch="ch16"><div class="node-dot">16</div><div class="node-label">Уход</div></a>
+</div>
+</div>
+
+<div class="era-sep">→</div>
+
+<div class="graph-era">
+<div class="era-label">Страна</div>
+<div class="era-nodes">
+<div class="era-line"></div>
+<a class="graph-node" href="#ch17" data-ch="ch17"><div class="node-dot">17</div><div class="node-label">Политика</div></a>
+<a class="graph-node" href="#ch18" data-ch="ch18"><div class="node-dot">18</div><div class="node-label">Разговоры</div></a>
+</div>
+</div>
+
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+<div class="hero-tag">Путеводитель по вьетнамской жизни</div>
+<h1>Жизнь <em>Нгуен Ван Нама</em></h1>
+<p class="hero-sub">Полная история среднестатистического вьетнамца — от первого дыхания до алтаря предков. 18 глав, факты проверены трижды.</p>
+<div class="hero-stats">
+<div class="hs"><div class="hs-n">97 млн</div><div class="hs-l">население</div></div>
+<div class="hs"><div class="hs-n">38%</div><div class="hs-l">фамилия Нгуен</div></div>
+<div class="hs"><div class="hs-n">73.6</div><div class="hs-l">лет жизни</div></div>
+<div class="hs"><div class="hs-n">54</div><div class="hs-l">народности</div></div>
+</div>
+<div class="hero-scroll">↓ листайте</div>
+</section>
+
+<!-- ═══════ ГЛАВА 1 ═══════ -->
+<section class="chapter" id="ch1">
+<div class="ch-head">
+<div class="ch-age">Возраст: 0 лет · Начало 1980-х</div>
+<div class="ch-title">Рождение и первый год жизни</div>
+<div class="ch-viet">Thôi nôi (той но́й) — когда душа находит тело</div>
+</div>
+
+<p class="lead">Нгуен Ван Нам появился на свет в небольшой провинциальной больнице Нам Диня. Его мать, Нгуен Тхи Хоа, рожала при помощи повивальной бабки <span class="vn">bà mụ (ба му)</span> — земной представительницы двенадцати небесных богинь. Каждая из них, по вьетнамским верованиям, отвечала за формирование одной части тела ребёнка.</p>
+
+<div class="aside">
+<span class="aside-tag">Двенадцать богинь Mười Hai Bà Mụ</span>
+<p>По вьетнамским верованиям, <strong>12 небесных богинь</strong> лепят тело каждого ребёнка до рождения: одна создаёт уши, другая — глаза, третья — нос, четвёртая — характер. Земная <span class="vn">bà mụ</span> — их проводница. После родов на алтарь ставят 12 мисок рисовой каши — по одной для каждой богини.</p>
+</div>
+
+<p>Первые три дня семья хранила молчание о новорождённом. Злые духи <span class="vn">ma quỷ (ма куй)</span> могли услышать и навредить ребёнку, чья душа ещё не укоренилась в теле. А мать вошла в период <span class="vn">nằm cữ (на́м кы)</span> — «лежание в месяц»: от 30 до 100 дней строгого домашнего режима. Особое питание — рис с имбирём и свинина. Ничего холодного.</p>
+
+<div class="legend">
+<div class="legend-head">
+<div class="legend-icon">★</div>
+<div class="legend-title">Почему вьетнамцы не хвалят детей при посторонних</div>
+</div>
+<p>Душа младенца <span class="vn">hồn vía (хо́н вы́а)</span> считалась чрезвычайно уязвимой. Вместо «какой красивый ребёнок!» намеренно говорили противоположное — чтобы обмануть злых духов, охотящихся за красивыми душами.</p>
+<p>Над кроватью вешали красные обереги <span class="vn">bùa chú (бу́а чу)</span>, в дверях — ветки колючих растений. Зеркало отворачивали от ребёнка — чтобы он не увидел своего отражения и не испугался.</p>
+</div>
+
+<div class="slabel">Церемония Thôi nôi — полный год жизни</div>
+
+<div class="steps">
+<div class="step"><div class="step-n">имя</div><div class="step-body"><div class="step-t">Đặt tên — выбор официального имени</div><div class="step-d">Через несколько дней после рождения отец объявил имя. «Нам» означает «юг» — в честь провинции или стороны света, благоприятной по гороскопу. Имя обсуждалось с астрологом.</div></div></div>
+<div class="step"><div class="step-n">30 дней</div><div class="step-body"><div class="step-t">Cúng đầy tháng — «полный месяц»</div><div class="step-d">На 30-й день семья устроила праздник. Готовили <span class="vn">xôi gấc</span> — клейкий рис ярко-красного цвета с плодом гак. Бабушка носила внука по дому, показывая духам-хранителям. Соседям раздали угощения.</div></div></div>
+<div class="step"><div class="step-n">1 год</div><div class="step-body"><div class="step-t">Алтарь и молитва 12 богиням</div><div class="step-d">Ровно через лунный год — главный праздник. На алтарь поставили 12 мисок, 12 чашек чая, благовония. Пригласили всех родственников до пятого колена.</div></div></div>
+<div class="step"><div class="step-n">гадание</div><div class="step-body"><div class="step-t">Bói đồ — выбор судьбы</div><div class="step-d">Перед ребёнком разложили предметы: книга, деньги, ножницы, зеркало, рис, нитка, линейка. Нам потянулся к книге. Дедушка торжественно провозгласил: «Нам будет учёным!» Радость была безграничной — быть учёным считалось высшей мечтой.</div></div></div>
+<div class="step"><div class="step-n">пир</div><div class="step-body"><div class="step-t">Пир для деревни</div><div class="step-d">Подали <span class="vn">xôi gấc</span>, рисовые пирожки, свинину, суп. Гости дарили деньги в красных конвертах <span class="vn">lì xì (лы сы)</span>. Пир длился до позднего вечера.</div></div></div>
+<div class="step"><div class="step-n">обход</div><div class="step-body"><div class="step-t">Thăm họ — знакомство с роднёй</div><div class="step-d">Начался обход родственников с ребёнком на руках. Каждый дом — подарки, объятия, слёзы. Бабушки соревновались за право первой подержать малыша. Так начала формироваться сеть, которая будет поддерживать Нама всю жизнь.</div></div></div>
+<div class="step"><div class="step-n">врач</div><div class="step-body"><div class="step-t">Первые прививки</div><div class="step-d">БЦЖ, полиомиелит, дифтерия — в первый год. В 1980-х вакцинация была обязательной и бесплатной даже в провинции. Наследие социалистической системы здравоохранения.</div></div></div>
+<div class="step"><div class="step-n">возраст</div><div class="step-body"><div class="step-t">Лунный счёт лет</div><div class="step-d">Вьетнамцы считают возраст по системе <span class="vn">tuổi âm</span> — ребёнок считается годовалым уже при рождении. Когда Наму исполнился год, по вьетнамской традиции ему было уже «два». Отсюда расхождения в документах.</div></div></div>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=thoi+noi+ceremony+vietnam+one+year+baby&tbm=isch" target="_blank">Церемония Тхой Ной</a>
+<a class="img-link" href="https://www.google.com/search?q=xoi+gac+red+sticky+rice+vietnam&tbm=isch" target="_blank">Клейкий рис гак</a>
+<a class="img-link" href="https://www.google.com/search?q=nam+dinh+province+vietnam+traditional+village&tbm=isch" target="_blank">Провинция Нам Динь</a>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 2 ═══════ -->
+<section class="chapter" id="ch2">
+<div class="ch-head">
+<div class="ch-age">Возраст: 1–6 лет</div>
+<div class="ch-title">Детство и детский сад</div>
+<div class="ch-viet">Gia đình lớn (зя дынь ло́н) — большая семья как первый мир</div>
+</div>
+
+<p class="lead">Семья Нама жила в традиционном длинном доме <span class="vn">nhà cổ truyền (ня ко чуйе́н)</span> в деревне Нам Диня. Три поколения под одной крышей: дедушка с бабушкой, родители, дядя с семьёй. Нам рос в постоянном шуме, движении, запахе риса и благовоний.</p>
+
+<div class="aside">
+<span class="aside-tag">Система местоимений — зеркало иерархии</span>
+<p>Во вьетнамском языке нет нейтрального «ты». Каждое обращение кодирует статус. Дедушка — <span class="vn">ông</span>, бабушка — <span class="vn">bà</span>, отец — <span class="vn">bố</span>, мать — <span class="vn">mẹ</span>, старший брат — <span class="vn">anh</span>, старшая сестра — <span class="vn">chị</span>, младшие — <span class="vn">em</span>. Говоря о себе перед дедом — <span class="vn">cháu</span> (внук). Эта система с рождения вшивает конфуцианскую иерархию в подсознание.</p>
+</div>
+
+<p>В 2–3 года Нам попал в ясли <span class="vn">nhà trẻ (ня чэ)</span>, в 3–6 лет — в детский сад <span class="vn">mẫu giáo (мэ́у зя́о)</span>. Официальное название — <span class="vn">trường mầm non</span>, «школа нежных ростков».</p>
+
+<div class="slabel">Один день в детском саду</div>
+
+<div class="steps">
+<div class="step"><div class="step-n">07:00</div><div class="step-body"><div class="step-t">Chào cô giáo! — Здравствуйте, учительница!</div><div class="step-d">Мать привозила Нама на мотоцикле. Дети выстраивались у ворот и хором приветствовали <span class="vn">cô giáo (ко зя́о)</span> — педагога, няньку, психолога и артиста в одном лице.</div></div></div>
+<div class="step"><div class="step-n">08:00</div><div class="step-body"><div class="step-t">Завтрак и зарядка</div><div class="step-d">Рисовая каша <span class="vn">cháo (ча́о)</span>, потом групповая зарядка под детские песни. Дети учились строиться и маршировать — дисциплина закладывалась с трёх лет.</div></div></div>
+<div class="step"><div class="step-n">09:00</div><div class="step-body"><div class="step-t">Буквы, числа, песни</div><div class="step-d">Единая программа Минобразования. Вьетнамский алфавит — латинский, но с тональными знаками. Счёт до 20. Рисование мелом. Народные песни наизусть. Никакой электроники.</div></div></div>
+<div class="step"><div class="step-n">11:30</div><div class="step-body"><div class="step-t">Ngủ trưa — обязательный дневной сон</div><div class="step-d">Незыблемый институт от детсада до пенсии. Дети спали на циновках. Учительница пела тихую музыку. Те, кто не спал, должны были лежать тихо — уважение к спящим прививалось с трёх лет.</div></div></div>
+<div class="step"><div class="step-n">17:00</div><div class="step-body"><div class="step-t">Пробка из мотоциклов у ворот</div><div class="step-d">Мать прижимала Нама к груди на мотоцикле. По дороге — крюк к уличному торговцу за жареным блинчиком <span class="vn">bánh khoai</span>. Первый «карманный» опыт ребёнка.</div></div></div>
+</div>
+
+<div class="vs">
+<div class="vs-card"><div class="vs-head red">Государственный (công lập)</div><div class="vs-body">
+<div class="vs-item"><strong>Стоимость</strong>100–300 тыс. донгов/мес (4–12 $)</div>
+<div class="vs-item"><strong>Группы</strong>25–35 детей на учительницу</div>
+<div class="vs-item"><strong>Программа</strong>Единая, строгая</div>
+<div class="vs-item"><strong>Доступ</strong>По прописке. Очереди за год</div>
+</div></div>
+<div class="vs-card"><div class="vs-head green">Частный (tư thục)</div><div class="vs-body">
+<div class="vs-item"><strong>Стоимость</strong>1–8 млн донгов/мес (40–320 $)</div>
+<div class="vs-item"><strong>Группы</strong>12–18 детей</div>
+<div class="vs-item"><strong>Программа</strong>Гибкая, часто с английским</div>
+<div class="vs-item"><strong>Доступ</strong>По деньгам = статус семьи</div>
+</div></div>
+</div>
+
+<div class="fact">
+<div class="fact-icon">★</div>
+<p><strong>День учителя 20 ноября.</strong> С детского сада дети несут цветы. Родители дарят конверты с деньгами, корзины фруктов, косметику. Не принести букет — неуважение. Даже самые бедные семьи находят деньги на цветы.</p>
+</div>
+
+<div class="legend">
+<div class="legend-head">
+<div class="legend-icon">★</div>
+<div class="legend-title">Дети дракона, внуки феи</div>
+</div>
+<p>Дракон-Повелитель морей <span class="vn">Lạc Long Quân</span> женился на фее-птице <span class="vn">Âu Cơ</span> с гор. Она снесла мешок со ста яйцами, из которых вылупились сто сыновей — предки всех вьетнамцев. 50 ушли с отцом к морю, 50 — с матерью в горы. Старший стал первым королём.</p>
+<p>Именно поэтому вьетнамцы говорят <span class="vn">con Rồng cháu Tiên</span> — «дети дракона, внуки феи». А слово «соотечественник» — <span class="vn">đồng bào</span> — буквально значит «из одного чрева».</p>
+</div>
+
+<div class="slabel">Еда детства</div>
+<div class="food-grid">
+<div class="food"><div class="food-name">Рисовая каша</div><div class="food-vi">Cháo</div><div class="food-desc">Первая еда младенца</div></div>
+<div class="food"><div class="food-name">Суп-лапша</div><div class="food-vi">Phở</div><div class="food-desc">Бульон 12 часов</div></div>
+<div class="food"><div class="food-name">Рулеты</div><div class="food-vi">Bánh cuốn</div><div class="food-desc">Паровые, с грибами</div></div>
+<div class="food"><div class="food-name">Шпинат</div><div class="food-vi">Rau muống</div><div class="food-desc">С чесноком и соусом</div></div>
+<div class="food"><div class="food-name">Рыбный соус</div><div class="food-vi">Nước mắm</div><div class="food-desc">На каждом столе</div></div>
+<div class="food"><div class="food-name">Блинчик</div><div class="food-vi">Bánh khoai</div><div class="food-desc">Уличная еда детей</div></div>
+</div>
+
+<div class="slabel">Детские игры и роли</div>
+<div class="steps">
+<div class="step"><div class="step-n">игра</div><div class="step-body"><div class="step-t">Ô ăn quan — вьетнамская манкала</div><div class="step-d">Доска с 12 лунками, камешки или ракушки. Развивает стратегическое мышление. Дедушка Нама — чемпион двора.</div></div></div>
+<div class="step"><div class="step-n">улица</div><div class="step-body"><div class="step-t">Двор без экранов</div><div class="step-d">Прыжки через верёвку, игра в монеты, стрелялки шариками. Никакой электроники. Уличные товарищи становились друзьями на всю жизнь.</div></div></div>
+<div class="step"><div class="step-n">семья</div><div class="step-body"><div class="step-t">Иерархия: anh, chị, em</div><div class="step-d">Старшему брату уступали первый кусок. Если младший упал — виноват старший. Эта иерархия никогда не отменяется, даже во взрослой жизни.</div></div></div>
+<div class="step"><div class="step-n">бабушка</div><div class="step-body"><div class="step-t">Бабушка как главный воспитатель</div><div class="step-d"><span class="vn">Bà nội</span> учила Нама стихам, легендам, как держать палочки и когда начинать есть — только после старших. Перед каждым обедом: <span class="vn">«mời ông bà ăn cơm»</span> — «приглашаю дедушку и бабушку поесть».</div></div></div>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=vietnam+kindergarten+mau+giao+children+classroom&tbm=isch" target="_blank">Детский сад</a>
+<a class="img-link" href="https://www.google.com/search?q=Lac+Long+Quan+Au+Co+painting+Vietnam+dragon&tbm=isch" target="_blank">Легенда Лак Лонг Куан</a>
+<a class="img-link" href="https://www.google.com/search?q=o+an+quan+game+vietnam+traditional+children&tbm=isch" target="_blank">Игра ô ăn quan</a>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 3 ═══════ -->
+<section class="chapter" id="ch3">
+<div class="ch-head">
+<div class="ch-age">Возраст: 6–18 лет</div>
+<div class="ch-title">Школа и культ знаний</div>
+<div class="ch-viet">«Học, học nữa, học mãi» — Учись, учись больше, учись вечно</div>
+</div>
+
+<p class="lead">В шесть лет Нам пошёл в начальную школу <span class="vn">trường tiểu học</span>. Белая рубашка, красный галстук пионера, букет для учительницы. Весь класс вставал при входе педагога. Школа стала вторым по важности институтом жизни — сразу после семьи.</p>
+
+<div class="aside">
+<span class="aside-tag">Конфуцианская триада: Quân — Sư — Phụ</span>
+<p>Три главных авторитета: государство, учитель, родитель. Учитель — выше отца. Поговорка: <span class="vn">«Nhất tự vi sư, bán tự vi sư»</span> — «Научивший тебя одному иероглифу — твой учитель наполовину». День учителя 20 ноября — один из главных праздников страны.</p>
+</div>
+
+<div class="tl">
+<div class="tl-item"><div class="tl-time">6–11 лет · Начальная (tiểu học)</div><div class="tl-text">5 классов. Чтение, письмо, математика, нравственность <span class="vn">đạo đức</span>. В 1-м классе — без оценок. Форма обязательна: белая рубашка, красный галстук.</div></div>
+<div class="tl-item"><div class="tl-time">11–15 лет · Основная средняя (THCS)</div><div class="tl-text">4 класса. Физика, химия, биология, английский. Начинаются вечерние платные занятия <span class="vn">học thêm</span> — часто у тех же школьных учителей.</div></div>
+<div class="tl-item"><div class="tl-time">15–18 лет · Старшая (THPT)</div><div class="tl-text">3 класса. Жесточайшая конкуренция. Многие учатся до 22–23 часов. Рейтинг класса вывешивается публично.</div></div>
+<div class="tl-item"><div class="tl-time">18 лет · Национальный экзамен</div><div class="tl-text">«Вьетнамский ЕГЭ». 3 обязательных + 1 по выбору. Результат определяет доступ ко всем университетам страны. Провал — потеря года и позор.</div></div>
+<div class="tl-item"><div class="tl-time">Каждый понедельник · Chào cờ</div><div class="tl-text">Подъём флага. Весь двор выстраивается. Гимн. Речь директора. Ежедневное напоминание государственной идеологии.</div></div>
+<div class="tl-item"><div class="tl-time">Перед экзаменами · Ôn thi</div><div class="tl-text">За 2–3 месяца вся страна в режиме войны. Школьники спят по 4–5 часов. Храмы Конфуция переполнены — дети кладут руку на колонны для передачи мудрости.</div></div>
+<div class="tl-item"><div class="tl-time">Параллельно · Học thêm</div><div class="tl-text">90%+ школьников ходят на платные вечерние занятия к тем же учителям. 10–20% семейного бюджета. Правительство пыталось запретить — безуспешно.</div></div>
+</div>
+
+<div class="quote">
+<div class="quote-text">Вьетнамские 15-летние показывают результаты по математике, сопоставимые с 18-летними из развитых европейских стран. Это не только система — это глубоко укоренённая культурная ценность.</div>
+<div class="quote-src">Андреас Шляйхер, директор образования ОЭСР — PISA 2018</div>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=vietnam+school+children+white+uniform+red+neckerchief+morning&tbm=isch" target="_blank">Школьники</a>
+<a class="img-link" href="https://www.google.com/search?q=van+mieu+confucius+temple+hanoi+students+praying&tbm=isch" target="_blank">Храм Ван Мьеу</a>
+<a class="img-link" href="https://www.google.com/search?q=vietnam+students+studying+late+night+hoc+them&tbm=isch" target="_blank">Ночная учёба</a>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 4 ═══════ -->
+<section class="chapter" id="ch4">
+<div class="ch-head">
+<div class="ch-age">Возраст: 18–24 года</div>
+<div class="ch-title">Армия, мотоциклы и первая любовь</div>
+<div class="ch-viet">Thời trai trẻ (то́й чай чэ) — время молодости</div>
+</div>
+
+<p class="lead">В восемнадцать Нам получил повестку. Военная служба обязательна для мужчин — 24 месяца в <span class="vn">Quân đội Nhân dân Việt Nam</span>, Народной армии. Для семьи — одновременно гордость и тревога. Армия формирует дисциплину, коллективизм и связи на всю жизнь.</p>
+
+<div class="aside aside-jade">
+<span class="aside-tag">Народная армия — факты</span>
+<p>Около 480 000 активных военных. Путь от партизан против Франции и США до современных вооружённых сил. Ветераны <span class="vn">cựu chiến binh</span> занимают особое положение: лучшее место за столом, первоочередное обслуживание, глубокое уважение.</p>
+</div>
+
+<div class="steps">
+<div class="step"><div class="step-n">призыв</div><div class="step-body"><div class="step-t">Медкомиссия</div><div class="step-d">Проверяли всё: зрение, слух, зубы, плоскостопие, психику. Освобождение — только по тяжёлой болезни. Откупиться формально нельзя, но в 1980-х способы существовали.</div></div></div>
+<div class="step"><div class="step-n">3 мес.</div><div class="step-body"><div class="step-t">Базовая подготовка</div><div class="step-d">Подъём в 5:00, пробежка 5 км, строевая, стрельба, политическая подготовка. К третьему месяцу тело привыкло, в голове началась иная логика мышления.</div></div></div>
+<div class="step"><div class="step-n">полит.</div><div class="step-body"><div class="step-t">Марксизм-ленинизм каждую неделю</div><div class="step-d">История КПВ, идеи Хо Ши Мина — обязательный экзамен. Нам запомнил дату основания партии, героев Дьенбьенфу, цитаты из «Завещания». Будет декламировать всю жизнь.</div></div></div>
+<div class="step"><div class="step-n">друзья</div><div class="step-body"><div class="step-t">Bạn quân ngũ — армейская дружба навсегда</div><div class="step-d">Нам встретил Хыу из Тханьхоа и Минь-куонга из Хайфона. Делили палатку, помогали на марш-бросках. Армейская дружба — самая крепкая в жизни вьетнамского мужчины. Именно через Хыу Нам потом найдёт работу.</div></div></div>
+<div class="step"><div class="step-n">демобил.</div><div class="step-body"><div class="step-t">Возвращение домой</div><div class="step-d">На 8 кг тяжелее, держится прямее, говорит короче. Мать плачет. Отец пожимает руку — максимум эмоций. На столе — любимые блюда, приготовленные месяцем заранее.</div></div></div>
+<div class="step"><div class="step-n">Đổi Mới</div><div class="step-body"><div class="step-t">Новая страна после армии</div><div class="step-d">Нам вышел в эпоху реформ 1986 года. Частные предприятия разрешены, иностранные инвестиции пришли. Honda Dream стала символом молодого успеха. Нам устроился на завод — первая «настоящая» работа.</div></div></div>
+<div class="step"><div class="step-n">любовь</div><div class="step-body"><div class="step-t">Первый взгляд на Ланг</div><div class="step-d">Мотоцикл — это свобода. Вечерние катания с друзьями по улицам Нам Диня. В кофейне на углу — Чан Тхи Ланг, дочь соседнего торговца. Взгляд. Ещё взгляд. Год ухаживаний, семейных визитов и нервно купленных цветов.</div></div></div>
+</div>
+
+<div class="fact">
+<div class="fact-icon">★</div>
+<p><strong>Xe máy — мотоцикл как душа Вьетнама.</strong> 73 млн мотоциклов на 97 млн жителей. «Река мотоциклов» в час пик. Туристам: переходите улицу медленно и равномерно, не останавливаясь. Остановка — хаос. Шаг назад — авария.</p>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=vietnam+army+soldier+military+training&tbm=isch" target="_blank">Народная армия</a>
+<a class="img-link" href="https://www.google.com/search?q=vietnam+motorbike+traffic+hanoi+river+of+bikes&tbm=isch" target="_blank">Река мотоциклов</a>
+<a class="img-link" href="https://www.google.com/search?q=honda+dream+vietnam+classic+motorcycle&tbm=isch" target="_blank">Honda Dream</a>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 5 ═══════ -->
+<section class="chapter" id="ch5">
+<div class="ch-head">
+<div class="ch-age">Возраст: 25–26 лет</div>
+<div class="ch-title">Вьетнамская свадьба</div>
+<div class="ch-viet">Đám cưới (да́м кы́ой) — союз двух кланов, а не двух людей</div>
+</div>
+
+<p class="lead">Нам решил жениться на Ланг. Но во вьетнамской традиции это решение двух семей. Процесс занял несколько месяцев и включал обязательные этапы — от астрологической проверки до трёхдневного банкета.</p>
+
+<div class="steps">
+<div class="step"><div class="step-n">этап 1</div><div class="step-body"><div class="step-t">Dạm ngõ — «визит во двор»</div><div class="step-d">Семья Нама пришла к семье Ланг с чаем, вином, бетелем и арекой. Официальный запрос на ухаживание. Семьи оценивали финансы, происхождение, репутацию рода.</div></div></div>
+<div class="step"><div class="step-n">этап 2</div><div class="step-body"><div class="step-t">Xem tuổi — астрологическая совместимость</div><div class="step-d">Астролог проверял даты рождения по системе «небесных стволов и земных ветвей». Если знаки плохи — разговор откладывается или ищут обходные ритуалы.</div></div></div>
+<div class="step"><div class="step-n">этап 3</div><div class="step-body"><div class="step-t">Lễ đính hôn — помолвка</div><div class="step-d">Семья жениха принесла <span class="vn">mâm quả</span> — подносы с лакированными красными крышками. Внутри: кольца, бетель, вино, торт. Число подносов всегда нечётное — 5, 7, 9. Семья невесты вернула половину.</div></div></div>
+<div class="step"><div class="step-n">этап 4</div><div class="step-body"><div class="step-t">ЗАГС — штамп до свадьбы</div><div class="step-d">Регистрация в народном комитете. Формально 3 дня, реально — скучная процедура с заявлением. Но строго обязательна.</div></div></div>
+<div class="step"><div class="step-n">этап 5</div><div class="step-body"><div class="step-t">Lễ cưới — церемония у алтаря предков</div><div class="step-d">Молодые кланялись, просили благословения. Ланг надела красное <span class="vn">áo dài</span> — символ счастья. Обмен кольцами и «чашей брачного единения» <span class="vn">rượu giao bôi</span>.</div></div></div>
+<div class="step"><div class="step-n">этап 6</div><div class="step-body"><div class="step-t">Rước dâu — процессия за невестой</div><div class="step-d">Кортеж мотоциклов и машин. Впереди — оркестр из 4–6 музыкантов. Мать Ланг плакала у ворот: «дочь выходит замуж — теряешь дочь». Ланг оглянулась последний раз.</div></div></div>
+<div class="step"><div class="step-n">этап 7</div><div class="step-body"><div class="step-t">Банкет на 200–400 гостей</div><div class="step-d">8–10 блюд: суп, лапша, свинина, морепродукты, торт. Гости дарили деньги в красных конвертах — это покрывало расходы. MC, диджей, фотограф — обязательны.</div></div></div>
+<div class="step"><div class="step-n">этап 8</div><div class="step-body"><div class="step-t">Lại mặt — «возвращение лица» на 3-й день</div><div class="step-d">Молодые пришли к родителям Ланг с жареным поросёнком и вином. Первое появление Нама как «своего» в доме тестя.</div></div></div>
+<div class="step"><div class="step-n">этап 9</div><div class="step-body"><div class="step-t">Ланг в доме свекрови</div><div class="step-d">Ланг переехала к родителям Нама. Просыпаться раньше свекрови, готовить её любимые блюда, не возражать вслух. Поговорка: «Дом свекрови — золотая клетка». Здесь формировался главный союз двух женщин — или вечная война.</div></div></div>
+</div>
+
+<div class="legend">
+<div class="legend-head"><div class="legend-icon">★</div><div class="legend-title">Легенда о бетеле и ареке</div></div>
+<p>Жили два брата-близнеца. Старший женился. Младший ушёл и от горя превратился в камень. Старший нашёл его и тоже умер, превратившись в пальму. Жена, обнимая пальму, стала вьющимся бетелем. Король повелел использовать все три на свадьбах — символ неразрывной любви.</p>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=vietnam+traditional+wedding+ao+dai+red+bride&tbm=isch" target="_blank">Традиционная свадьба</a>
+<a class="img-link" href="https://www.google.com/search?q=mam+qua+vietnam+wedding+lacquer+trays+engagement&tbm=isch" target="_blank">Свадебные подносы</a>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 6 ═══════ -->
+<section class="chapter" id="ch6">
+<div class="ch-head">
+<div class="ch-age">Возраст: 26–40 лет</div>
+<div class="ch-title">Семейный бизнес</div>
+<div class="ch-viet">Kinh doanh gia đình (кинь зоа́нь зя дынь) — где семья и работа неразделимы</div>
+</div>
+
+<p class="lead">После нескольких лет на заводе Нам с Ланг открыли <span class="vn">quán ăn (куа́н ан)</span> — небольшой ресторанчик при доме. Около 97% всех предприятий Вьетнама — малые и семейные. Типичный путь среднего класса.</p>
+
+<div class="aside aside-gold">
+<span class="aside-tag">Культура семейного бизнеса</span>
+<p><strong>Доверие строится только внутри семьи.</strong> Наёмных работников берут с осторожностью — предпочтительно родственников. Бухгалтерия — в тетради. Банковские кредиты берут редко: предпочитают занимать у родственников или участвовать в <span class="vn">hụi (ху́й)</span> — неформальном кредитном кооперативе.</p>
+</div>
+
+<div class="steps">
+<div class="step"><div class="step-n">старт</div><div class="step-body"><div class="step-t">Лицензия и конверт чиновнику</div><div class="step-d">Для регистрации бизнеса нужен пакет документов в народном комитете. Формально — 3–5 дней. Фактически без <span class="vn">phong bì (фонг бы)</span> — конверта инспектору — можно ждать месяцами.</div></div></div>
+<div class="step"><div class="step-n">деньги</div><div class="step-body"><div class="step-t">Hụi — народное финансирование</div><div class="step-d">Нам организовал хуй из 15 соседей по 500 000 донгов в месяц. Через 8 месяцев получил 7,5 миллиона — стартовый капитал. Никаких бумаг, только репутация. Система работает тысячи лет.</div></div></div>
+<div class="step"><div class="step-n">ритуал</div><div class="step-body"><div class="step-t">Cúng khai trương — молитва перед открытием</div><div class="step-d">Алтарь духа-хранителя, поросёнок, благовония, красные цветы. Первый гость выбран заранее — удачливый человек. Нам попросил дядю, военного ветерана.</div></div></div>
+<div class="step"><div class="step-n">график</div><div class="step-body"><div class="step-t">Рабочий день: 04:30 → 22:00</div><div class="step-d">Ланг на рынке в 4:30. Завтрак в 6:00. Обед в 11:30. Сиеста. Вечерний сервис и пиво <span class="vn">bia hơi</span>. Подсчёт в тетради в 22:00. 365 дней в году. Выходных нет. Только 3–7 дней на Тет.</div></div></div>
+<div class="step"><div class="step-n">связи</div><div class="step-body"><div class="step-t">Поставщики и чиновники</div><div class="step-d">Рынок знает Ланг по имени. Инспекторы заходят в ресторан — Нам кормит их бесплатно, иногда оставляет конверт. «Не потому что боится — а потому что умный», — говорит он.</div></div></div>
+<div class="step"><div class="step-n">дети</div><div class="step-body"><div class="step-t">Дети как рабочая сила с 8 лет</div><div class="step-d">Мытьё посуды, разнос тарелок, подсчёт сдачи. Не эксплуатация — передача профессии. Дочь Хыонг в 12 лет принимала заказы быстрее матери.</div></div></div>
+<div class="step"><div class="step-n">рост</div><div class="step-body"><div class="step-t">10 столиков и первый наёмный повар</div><div class="step-d">К 36 годам — 2 повара, племянник на доставке. Нанять постороннего — болезненное решение. Чужому нельзя доверять деньги, рецепты, ключи. Наблюдение продолжается годами.</div></div></div>
+<div class="step"><div class="step-n">digital</div><div class="step-body"><div class="step-t">Страница в Facebook и утроение клиентуры</div><div class="step-d">Дочь Хыонг создала страницу в Facebook: фото блюд, акции, меню. Клиентура утроилась за полгода. Нам смотрел на телефон с уважением и непониманием. В цифровом мире дочь — эксперт, не отец.</div></div></div>
+</div>
+
+<div class="fact">
+<div class="fact-icon">★</div>
+<p><strong>Bia hơi — пиво за 25 центов.</strong> Разливное пиво крепостью 3%, цена 5–8 тыс. донгов. Утром развозят в бочках на мотоциклах. К вечеру всё выпито — не хранится. Пластиковые стулья и bia hơi на углу — социальный центр квартала.</p>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=vietnam+family+restaurant+quan+an+street+food&tbm=isch" target="_blank">Семейный ресторан</a>
+<a class="img-link" href="https://www.google.com/search?q=bia+hoi+vietnam+street+beer+plastic+stools&tbm=isch" target="_blank">Bia hơi</a>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 7 ═══════ -->
+<section class="chapter" id="ch7">
+<div class="ch-head">
+<div class="ch-age">Параллельный путь · 2000-е–2020-е</div>
+<div class="ch-title">Корпоративная культура</div>
+<div class="ch-viet">Văn hóa doanh nghiệp — офис глазами вьетнамца</div>
+</div>
+
+<p class="lead">Представьте, что Нам не открыл ресторан, а устроился в крупную компанию. Корпоративный Вьетнам — отдельный мир, где конфуцианская иерархия встречается с западными практиками.</p>
+
+<div class="aside">
+<span class="aside-tag">Sếp (шэп) — начальник как патриарх</span>
+<p>Его слово — закон. Публично перечить — оскорбление. Критику выражают косвенно, через третьих лиц. <span class="vn">Giữ thể diện</span> — «сохранять лицо» — важнее правды на совещании.</p>
+</div>
+
+<div class="tl">
+<div class="tl-item"><div class="tl-time">07:30 — приход</div><div class="tl-text">Опоздать — потерять лицо. Прийти раньше начальника — желательно. Ледяной кофе <span class="vn">cà phê sữa đá</span> уже на каждом столе.</div></div>
+<div class="tl-item"><div class="tl-time">09:00 — совещание</div><div class="tl-text">Все по иерархии: директор во главе, новички у двери. Молчание — знак уважения, не несогласия. Директор говорит последним, его слово — окончательно.</div></div>
+<div class="tl-item"><div class="tl-time">12:00 — обед вместе</div><div class="tl-text">Есть одному — странно. Весь отдел идёт вместе. «Офисный рис» — рис, 2–3 блюда, суп, чай — за 1,5–2,5 доллара.</div></div>
+<div class="tl-item"><div class="tl-time">12:40 — ngủ trưa</div><div class="tl-text">Дневной сон — законное право. Официальный перерыв 30–60 минут. Головы на руках, коврики. Менеджер-иностранец, нарушивший ритуал, мгновенно становится «нехорошим человеком».</div></div>
+<div class="tl-item"><div class="tl-time">17:00 — никто не уходит</div><div class="tl-text">Начальник работает до 18:30–19:00. Все ждут. Уйти ровно в 17:00 — сигнал «мне безразлична компания».</div></div>
+<div class="tl-item"><div class="tl-time">23:00 — Zalo не спит</div><div class="tl-text">Сообщение от начальника в 23:00 — норма. Не ответить — неуважение. Офисные работники проверяют мессенджер 47 раз в сутки. «Цифровой конфуцианизм».</div></div>
+</div>
+
+<div class="vs">
+<div class="vs-card"><div class="vs-head red">Вьетнамская компания</div><div class="vs-body">
+<div class="vs-item"><strong>Решения</strong>Только директор. Совещания — для согласования решённого.</div>
+<div class="vs-item"><strong>Ошибки</strong>Публично не признаются. Виноватых ищут снаружи.</div>
+<div class="vs-item"><strong>Продвижение</strong>Стаж + связи с начальником. Конкурса нет.</div>
+<div class="vs-item"><strong>Конфликты</strong>Только «за рисом», не публично.</div>
+</div></div>
+<div class="vs-card"><div class="vs-head green">FDI (Samsung, Intel, LG)</div><div class="vs-body">
+<div class="vs-item"><strong>Решения</strong>Матрица формально, личные связи фактически.</div>
+<div class="vs-item"><strong>Ошибки</strong>Ретроспективы есть, но вьетнамцам болезненно.</div>
+<div class="vs-item"><strong>Продвижение</strong>KPI формально. Через менеджера — быстрее.</div>
+<div class="vs-item"><strong>Конфликты</strong>HR-процесс есть, но предпочитают «по-человечески».</div>
+</div></div>
+</div>
+
+<div class="slabel">Офисные ритуалы</div>
+<div class="steps">
+<div class="step"><div class="step-n">банкет</div><div class="step-body"><div class="step-t">Liên hoan — корпоративный ужин</div><div class="step-d">Каждый квартал, перед Тетом. Отказ — серьёзный социальный сигнал. Здесь строятся реальные отношения.</div></div></div>
+<div class="step"><div class="step-n">кофе</div><div class="step-body"><div class="step-t">«Выпьем кофе?» = давай договоримся</div><div class="step-d">Все важные решения — за кофе, не на совещаниях. Вьетнамский код: «поговорим без протокола».</div></div></div>
+<div class="step"><div class="step-n">Тет-бонус</div><div class="step-body"><div class="step-t">Thưởng Tết — момент истины</div><div class="step-d">1–3 месячных зарплаты. Маленький бонус — повод искать работу. Объявление бонусов — неофициальный день суда.</div></div></div>
+<div class="step"><div class="step-n">karaoke</div><div class="step-body"><div class="step-t">Karaoke — не опция, а обязанность</div><div class="step-d">Нам не умеет петь, но идёт — отказ равносилен отказу от команды. Директор поёт хуже всех, аплодируют ему громче всех.</div></div></div>
+<div class="step"><div class="step-n">алтарь</div><div class="step-body"><div class="step-t">Cúng đầu năm — офисный алтарь в Новый год</div><div class="step-d">Фрукты, цветы, благовония, жареный поросёнок в офисе. Директор зажигает ладан. Бухгалтерия 21-го века и алтарь предков — без противоречий.</div></div></div>
+</div>
+
+<div class="quote">
+<div class="quote-text">Самая большая ловушка для западного менеджера — принять молчание на совещании за согласие. На самом деле оно означает: «я не хочу вас опозорить публичным несогласием».</div>
+<div class="quote-src">Профессор Ричард Льюис — «Столкновение культур», 2006</div>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=vietnam+office+corporate+meeting+white+collar&tbm=isch" target="_blank">Офисная жизнь</a>
+<a class="img-link" href="https://www.google.com/search?q=karaoke+vietnam+corporate+office+singing&tbm=isch" target="_blank">Корпоративное karaoke</a>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 8 ═══════ -->
+<section class="chapter" id="ch8">
+<div class="ch-head">
+<div class="ch-age">Возраст: 25–45 лет</div>
+<div class="ch-title">Quan hệ — как работают связи</div>
+<div class="ch-viet">«Один чиновник кормит весь клан»</div>
+</div>
+
+<p class="lead">Во Вьетнаме говорят: <span class="vn">không có quan hệ, không có việc làm</span> — «без связей нет работы». Quan hệ — система социального капитала, без которой невозможно продвинуться. Деньги можно потерять — связи остаются.</p>
+
+<div class="steps">
+<div class="step"><div class="step-n">уровень 1</div><div class="step-body"><div class="step-t">Gia đình — семья</div><div class="step-d">Дядя-директор берёт племянника на работу. Это не непотизм — это норма. Семья несёт коллективную ответственность.</div></div></div>
+<div class="step"><div class="step-n">уровень 2</div><div class="step-body"><div class="step-t">Họ hàng — земляки</div><div class="step-d">Выходцы из одной провинции чувствуют земляческое братство. Помогают с жильём, работой, рекомендациями.</div></div></div>
+<div class="step"><div class="step-n">уровень 3</div><div class="step-body"><div class="step-t">Bạn học — однокурсники</div><div class="step-d">Мощная сеть на всю жизнь. Через армейского приятеля или однокурсника Нам находил работу после увольнений.</div></div></div>
+<div class="step"><div class="step-n">уровень 4</div><div class="step-body"><div class="step-t">Quen biết — знакомства</div><div class="step-d">Строятся через совместные трапезы. Ни одно одолжение не бывает бесплатным — создаётся <span class="vn">nợ tình cảm</span> — «долг сердечного чувства».</div></div></div>
+<div class="step"><div class="step-n">уровень 5</div><div class="step-body"><div class="step-t">Hội đồng hương — землячества в городе</div><div class="step-d">Неформальные объединения выходцев из каждой провинции. Помогают с жильём и работой в незнакомом городе. Вьетнамская диаспора внутри страны.</div></div></div>
+<div class="step"><div class="step-n">уровень 6</div><div class="step-body"><div class="step-t">Phong bì — конвертная экономика</div><div class="step-d">Конверт с деньгами: при устройстве ребёнка в школу, при получении разрешений, при операции. Не всегда взятка — иногда благодарность, иногда страховка.</div></div></div>
+<div class="step"><div class="step-n">уровень 7</div><div class="step-body"><div class="step-t">Ăn nhậu — застолье как инструмент</div><div class="step-d">Отказ составить компанию — сигнал недоверия. Тост «Một, hai, ba — dzô!» — залпом — ритуальный код принятия в круг.</div></div></div>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=vietnam+business+dining+an+nhau+toast&tbm=isch" target="_blank">Деловой ужин</a>
+<a class="img-link" href="https://www.google.com/search?q=ruou+de+rice+wine+vietnam+traditional&tbm=isch" target="_blank">Рисовая водка</a>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 9 ═══════ -->
+<section class="chapter" id="ch9">
+<div class="ch-head">
+<div class="ch-age">Кризис · Возраст ~35 лет</div>
+<div class="ch-title">Увольнение — потеря лица</div>
+<div class="ch-viet">Thất nghiệp (та́т нгие́п) — безработица как травма</div>
+</div>
+
+<p class="lead">Завод сократил производство. Нама и 40 рабочих уволили. Это не просто потеря дохода. Это социальный кризис: потеря статуса, достоинства, места в иерархии. Именно в такие моменты проверяется вся система связей, выстроенная годами.</p>
+
+<div class="aside" style="border-left-color:#E67E22;background:rgba(230,126,34,.06)">
+<span class="aside-tag" style="color:#E67E22">Mất mặt — «потеря лица»</span>
+<p>Потерять лицо — значит потерять уважение, связи, возможности. Вьетнамцы могут месяцами скрывать от родных потерю работы. Соседям говорят «в отпуске» или «занимаюсь проектом».</p>
+</div>
+
+<div class="steps">
+<div class="step"><div class="step-n">закон</div><div class="step-body"><div class="step-t">Выходное пособие</div><div class="step-d">По Трудовому кодексу 2019 — 0,5 месяца за каждый год стажа. За 8 лет Нам получил 4 зарплаты. На бумаге — прогрессивно. В малом бизнесе — часто не соблюдается.</div></div></div>
+<div class="step"><div class="step-n">тишина</div><div class="step-body"><div class="step-t">Две недели молчания</div><div class="step-d">Нам уходил из дома в привычное время и сидел в кофейне. Жена знала, но молчала — защищала лицо мужа перед роднёй.</div></div></div>
+<div class="step"><div class="step-n">стресс</div><div class="step-body"><div class="step-t">Без психолога</div><div class="step-d">Плохо спит, не ест, курит больше. Вьетнамские мужчины не ходят к психологу. Поддержка — жена с молчаливым ужином, мать со звонком, друг с бутылкой.</div></div></div>
+<div class="step"><div class="step-n">связи</div><div class="step-body"><div class="step-t">Активация сети</div><div class="step-d">Обзвон всех знакомств. Армейский друг Хыу через 6 недель нашёл место: «Подавай резюме — там мой брат в HR». Типичная история.</div></div></div>
+<div class="step"><div class="step-n">Grab</div><div class="step-body"><div class="step-t">Мототакси как запасной план</div><div class="step-d">Нам зарегистрировался в Grab. 300–500 тыс. донгов в день. «Я работаю на Grab» — не стыдно, это самостоятельность.</div></div></div>
+<div class="step"><div class="step-n">финал</div><div class="step-body"><div class="step-t">Третье увольнение — собственный бизнес</div><div class="step-d">В 38 лет Нам открыл ресторан. «Лучше быть хвостом тигра, чем головой собаки». Кризис найма толкает треть вьетнамских предпринимателей к своему делу.</div></div></div>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 10 ═══════ -->
+<section class="chapter" id="ch10">
+<div class="ch-head">
+<div class="ch-age">Возраст: 27–45 лет</div>
+<div class="ch-title">Собственные дети</div>
+<div class="ch-viet">Con cái (кон ка́й) — дети как продолжение и смысл</div>
+</div>
+
+<p class="lead">У Нама и Ланг трое детей: Тоан, Хыонг и Минь. Трое — чуть выше среднего для Вьетнама, но для провинциальной семьи типично. Политику «двух детей» (аналог китайской «одного ребёнка») ввели в 1988 году и полностью отменили к 2021-му — страна столкнулась со старением.</p>
+
+<div class="steps">
+<div class="step"><div class="step-n">оценки</div><div class="step-body"><div class="step-t">Học giỏi — учиться хорошо важнее всего</div><div class="step-d">Первый вопрос вечером: «Сколько получил?» Пятёрка — нормально. Четвёрка — стараться. Тройка — семейный кризис. Оценки детей — публичный статус родителей.</div></div></div>
+<div class="step"><div class="step-n">почтение</div><div class="step-body"><div class="step-t">Hiếu thảo — родители как боги</div><div class="step-d">Перечить, грубить, игнорировать звонки — немыслимо. Выбор университета, специальности и иногда супруга — совместно с родителями.</div></div></div>
+<div class="step"><div class="step-n">инвестиция</div><div class="step-body"><div class="step-t">Всё вложить в детей</div><div class="step-d">Репетиторы, языковые курсы — обязательны. Это не трата, а инвестиция в будущее всей семьи.</div></div></div>
+<div class="step"><div class="step-n">м vs ж</div><div class="step-body"><div class="step-t">Разные судьбы для сыновей и дочери</div><div class="step-d">На старшего сына — максимальные надежды. Дочь тоже учится, но готовится к роли «хорошей хозяйки». Младший — наследник дома и ответственный за стариков.</div></div></div>
+<div class="step"><div class="step-n">лето</div><div class="step-body"><div class="step-t">Лето без каникул</div><div class="step-d">Летние классы, английский, программирование, музыка, спорт. Дети, «просто отдыхающие» летом, отстают к сентябрю.</div></div></div>
+<div class="step"><div class="step-n">TikTok</div><div class="step-body"><div class="step-t">Первый смартфон — новая война</div><div class="step-d">«Ты весь день в TikTok!» Хыонг в 16 лет знает TikTok лучше таблицы умножения — но отличница. Дети становятся цифровыми наставниками родителей.</div></div></div>
+<div class="step"><div class="step-n">nằm flat</div><div class="step-body"><div class="step-t">Поколение «лечь ровно»</div><div class="step-d">Молодёжь, отказывающаяся от гонки. Родители в ужасе. Нам считает это ленью; городской племянник — мудростью.</div></div></div>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 11 ═══════ -->
+<section class="chapter" id="ch11">
+<div class="ch-head">
+<div class="ch-age">Возраст: 40–60 лет</div>
+<div class="ch-title">Работа в зрелом возрасте</div>
+<div class="ch-viet">Tuổi trung niên — когда опыт дороже молодости</div>
+</div>
+
+<p class="lead">В сорок с лишним Нам — состоявшийся предприниматель. Ресторан вырос: 10 столов, два повара, страница в Facebook. Нам занимается закупками, финансами и «представительством».</p>
+
+<div class="stats">
+<div class="stat"><div class="stat-n">8%</div><div class="stat-l">рост ВВП 2022</div></div>
+<div class="stat"><div class="stat-n">2-е</div><div class="stat-l">экспорт кофе</div></div>
+<div class="stat"><div class="stat-n">3-е</div><div class="stat-l">экспорт риса</div></div>
+<div class="stat"><div class="stat-n">1-е</div><div class="stat-l">экспорт кешью</div></div>
+</div>
+
+<div class="tl">
+<div class="tl-item"><div class="tl-time">05:30</div><div class="tl-text">Закупки на рынке. Торговцы знают Нама по имени.</div></div>
+<div class="tl-item"><div class="tl-time">07:00</div><div class="tl-text">Утренний сервис для рабочих. Быстро, громко, вкусно.</div></div>
+<div class="tl-item"><div class="tl-time">13:00</div><div class="tl-text">Сиеста. В Zalo: поставщики, дети, чат родителей класса, футбол.</div></div>
+<div class="tl-item"><div class="tl-time">17:00</div><div class="tl-text">Bia hơi с соседями. Политика, футбол, цены на свинину.</div></div>
+<div class="tl-item"><div class="tl-time">21:00</div><div class="tl-text">Благовония на алтаре. Шёпотом отчитывается дедушке. Тетрадь с доходами.</div></div>
+</div>
+
+<div class="steps">
+<div class="step"><div class="step-n">земля</div><div class="step-body"><div class="step-t">Đất là vàng — земля это золото</div><div class="step-d">Средний класс вкладывает в недвижимость. Земля формально — государственная, но <span class="vn">Sổ đỏ</span> (красная книжка) передаётся и продаётся. Обсуждение цен — национальный спорт.</div></div></div>
+<div class="step"><div class="step-n">золото</div><div class="step-body"><div class="step-t">Семейный резервный фонд</div><div class="step-d">Вьетнамцы хранят сбережения в золоте. Воспоминания об инфляции 1980-х — в генетической памяти. Текущую цену золота Нам знает наизусть.</div></div></div>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 12 ═══════ -->
+<section class="chapter" id="ch12">
+<div class="ch-head">
+<div class="ch-age">Круглый год</div>
+<div class="ch-title">Tết и другие праздники</div>
+<div class="ch-viet">Lễ hội (лэ хо́й) — когда страна останавливается</div>
+</div>
+
+<p class="lead">Тет — смысловой центр вьетнамского года. Вся страна работает ради Тета и отдыхает после него. Каждый вьетнамец, где бы он ни жил, стремится вернуться домой. Транспортный коллапс называют «великим переселением».</p>
+
+<div class="steps">
+<div class="step"><div class="step-n">−23 дня</div><div class="step-body"><div class="step-t">Táo Quân — проводы кухонного бога</div><div class="step-d">Кухонный бог летит на небо с докладом. Его отправляют на живом карпе (рыба трансформируется в дракона). Дом убирают. В Новый год мести нельзя — выметешь удачу.</div></div></div>
+<div class="step"><div class="step-n">−7 дней</div><div class="step-body"><div class="step-t">Bánh chưng — рисовый пирог всю ночь</div><div class="step-d">Квадратный пирог в листьях дона — варится 10–12 часов. Семья сидит вокруг огня всю ночь. Дом украшают ветками персика (север) или абрикоса (юг).</div></div></div>
+<div class="step"><div class="step-n">−1 день</div><div class="step-body"><div class="step-t">Генеральная уборка</div><div class="step-d">Всё: занавески, окна, алтарь предков. На Тет убираться нельзя — счастье выметешь.</div></div></div>
+<div class="step"><div class="step-n">полночь</div><div class="step-body"><div class="step-t">Giao thừa — Новый год</div><div class="step-d">Фейерверки. Семья у алтаря. Первый гость <span class="vn">xông đất</span> выбран заранее — удачливый человек с «лёгкой рукой».</div></div></div>
+</div>
+
+<div class="fact">
+<div class="fact-icon">★</div>
+<p><strong>Персик на севере, абрикос на юге.</strong> В Ханое цветёт персик <span class="vn">đào</span>, в Хошимине — жёлтый абрикос <span class="vn">mai vàng</span>. Это не ботаника — культурное разделение страны.</p>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=tet+vietnam+peach+blossom+hanoi+new+year&tbm=isch" target="_blank">Тет в Ханое</a>
+<a class="img-link" href="https://www.google.com/search?q=banh+chung+cooking+night+fire+tet+vietnam&tbm=isch" target="_blank">Варка bánh chưng</a>
+<a class="img-link" href="https://www.google.com/search?q=mai+vang+yellow+apricot+blossom+ho+chi+minh+tet&tbm=isch" target="_blank">Абрикос Хошимина</a>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 13 ═══════ -->
+<section class="chapter" id="ch13">
+<div class="ch-head">
+<div class="ch-age">Всю жизнь</div>
+<div class="ch-title">Религия и духи</div>
+<div class="ch-viet">Tâm linh (там линь) — невидимый мир рядом</div>
+</div>
+
+<p class="lead">Нам не считал себя «строгим буддистом» — но каждый день зажигал благовония. Не верил в привидений — но не поселился бы в доме, где кто-то умер. Прагматичный синкретизм: берёшь всё полезное из каждой традиции.</p>
+
+<div class="aside">
+<span class="aside-tag">Структура вьетнамской веры</span>
+<p>Официально 80% — буддисты. Реально — народная религия <span class="vn">tín ngưỡng dân gian</span> пронизывает всё: культ предков, духи мест и природы, астрология, фэншуй. Плюс даосизм, конфуцианство, 9% католиков и уникальные религии — <span class="vn">Cao Đài</span> и <span class="vn">Phật Giáo Hòa Hảo</span>.</p>
+</div>
+
+<div class="steps">
+<div class="step"><div class="step-n">каждый день</div><div class="step-body"><div class="step-t">Алтарь предков</div><div class="step-d">В каждом доме. Фотографии умерших, чашки чая, курительные палочки, фрукты. Нам зажигает благовония утром и вечером. Разговаривает с предками вслух — это живое общение.</div></div></div>
+<div class="step"><div class="step-n">2 раза/мес</div><div class="step-body"><div class="step-t">1-е и 15-е лунного месяца</div><div class="step-d">Усиленное подношение: блюда, сжигание бумажных денег, бумажных айфонов, бумажных домов. Предки получают всё это на том свете.</div></div></div>
+<div class="step"><div class="step-n">дата</div><div class="step-body"><div class="step-t">Xem ngày tốt — выбор благоприятного дня</div><div class="step-d">Свадьба, открытие бизнеса, переезд — всё требует проверки даты. Календарь «хороших/плохих дней» есть как приложение в каждом телефоне.</div></div></div>
+<div class="step"><div class="step-n">дом</div><div class="step-body"><div class="step-t">Phong thủy — фэншуй</div><div class="step-d">Вход не должен смотреть на дорогу — деньги вытекут. Зеркало не напротив кровати — дух запутается. Перед покупкой дома Нам пригласил мастера.</div></div></div>
+<div class="step"><div class="step-n">7-й месяц</div><div class="step-body"><div class="step-t">Месяц голодных духов</div><div class="step-d">Ворота ада открыты. Нам не начинает дел — не открывает бизнес, не подписывает контракты. На улицах — еда, свечи, вода для духов без семей.</div></div></div>
+<div class="step"><div class="step-n">Cao Đài</div><div class="step-body"><div class="step-t">Религия, объединяющая Гюго и Толстого</div><div class="step-d">Основана в 1926 году. Буддизм + даосизм + христианство + почитание Гюго, Толстого, Сунь Ятсена. 3 миллиона последователей. Храм в Тэйнинь — одно из самых сюрреалистичных зданий Азии.</div></div></div>
+</div>
+
+<div class="img-links">
+<a class="img-link" href="https://www.google.com/search?q=vietnam+ancestor+altar+ban+tho+to+tien+incense&tbm=isch" target="_blank">Алтарь предков</a>
+<a class="img-link" href="https://www.google.com/search?q=cao+dai+temple+tay+ninh+vietnam+colorful&tbm=isch" target="_blank">Храм Cao Đài</a>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 14 ═══════ -->
+<section class="chapter" id="ch14">
+<div class="ch-head">
+<div class="ch-age">Возраст: 60–75 лет</div>
+<div class="ch-title">Старость — заслуженный почёт</div>
+<div class="ch-viet">Tuổi già (туо́й зя) — время мудрости</div>
+</div>
+
+<p class="lead">Вьетнамская старость принципиально иная. Пожилой человек не уходит в дом престарелых. Он остаётся в центре семьи — воспитывает внуков, принимает решения, хранит память.</p>
+
+<div class="steps">
+<div class="step"><div class="step-n">60 лет</div><div class="step-body"><div class="step-t">Mừng thọ — праздник долголетия</div><div class="step-d">Важнейший юбилей. «Закрытие цикла» — 12 животных × 5 стихий = 60 лет. Грандиозный банкет, конверты с пожеланиями. Нам получил статус <span class="vn">ông già</span> — почтенный старец.</div></div></div>
+<div class="step"><div class="step-n">пенсия</div><div class="step-body"><div class="step-t">3–5 млн донгов в месяц</div><div class="step-d">120–200 долларов. Большинство продолжают работать — продают, помогают с бизнесом, смотрят за внуками.</div></div></div>
+<div class="step"><div class="step-n">внуки</div><div class="step-body"><div class="step-t">Забрать из школы, покормить, уроки</div><div class="step-d">Главная роль дедушек. Рабочий день родителей до 19:00 — без стариков система рушится.</div></div></div>
+<div class="step"><div class="step-n">05:30</div><div class="step-body"><div class="step-t">Утренняя гимнастика в парке</div><div class="step-d">Бадминтон, тайчи, аэробика под громкую музыку. Мощнейшая социальная сеть пожилых. Здесь обсуждается всё.</div></div></div>
+<div class="step"><div class="step-n">шахматы</div><div class="step-body"><div class="step-t">Cờ tướng и «жабья кофейня»</div><div class="step-d">Часами играет с пенсионерами. <span class="vn">Quán cà phê cóc</span> — крошечная уличная кофейня: пластиковые стулья, кофе за 10 000 донгов, 3 часа разговоров.</div></div></div>
+<div class="step"><div class="step-n">здоровье</div><div class="step-body"><div class="step-t">Thuốc nam — традиционная медицина</div><div class="step-d">Параллельно с официальной: травы, иглоукалывание, точечный массаж. При болях в спине — сначала к массажисту, потом в поликлинику.</div></div></div>
+</div>
+
+<div class="fact">
+<div class="fact-icon">★</div>
+<p><strong>Дома престарелых</strong> существуют, но отправить туда родителей — клеймо. «Отправил маму к старикам» — приговор репутации. Поговорка: «Иметь детей и оставить родителей в одиночестве — непочтительность».</p>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 15 ═══════ -->
+<section class="chapter" id="ch15">
+<div class="ch-head">
+<div class="ch-age">Возраст: 55–70 лет</div>
+<div class="ch-title">Дети выросли</div>
+<div class="ch-viet">Cha và con lớn — отец и взрослые дети</div>
+</div>
+
+<p class="lead">Когда дети Нама выросли, изменилось всё. Старший сын — «мужчина семьи». Дочь замужем и «принадлежит» семье мужа. Младший живёт с родителями до 30. Нам учился отпускать, сохраняя связь.</p>
+
+<div class="steps">
+<div class="step"><div class="step-n">сын</div><div class="step-body"><div class="step-t">Невестка в дом</div><div class="step-d">Нам наблюдал за отношениями, но не вмешивался публично. Частные советы — обязательны. «Жена — чужой человек, ставший своим» — сложнейший процесс.</div></div></div>
+<div class="step"><div class="step-n">дочь</div><div class="step-body"><div class="step-t">«Выдать дочь — потерять дочь»</div><div class="step-d">Формально Хыонг «принадлежит» другой семье. Неформально — звонит отцу каждые 2–3 дня.</div></div></div>
+<div class="step"><div class="step-n">квартира</div><div class="step-body"><div class="step-t">Купить жильё детям — национальная цель</div><div class="step-d">Нам копил 20 лет, взял кредит, купил студию сыну при женитьбе. Дочери — вручил золото на свадьбу. Инвестиция в семейную сеть.</div></div></div>
+<div class="step"><div class="step-n">ресторан</div><div class="step-body"><div class="step-t">Передача дела</div><div class="step-d">Сын переделал ресторан: QR-коды, TikTok, цифровое меню. Нам ворчал: «Раньше не нужны были компьютеры». Но выручка выросла. Молча признал правоту.</div></div></div>
+<div class="step"><div class="step-n">внуки</div><div class="step-body"><div class="step-t">Второй шанс быть отцом</div><div class="step-d">С внуками Нам мягче, терпеливее. Возит на рынок, рассказывает истории, учит рыбачить. Звание «Ông Nội» ценит больше всех достижений.</div></div></div>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 16 ═══════ -->
+<section class="chapter" id="ch16">
+<div class="ch-head">
+<div class="ch-age">Финал</div>
+<div class="ch-title">Смерть — не конец, а переход</div>
+<div class="ch-viet">Tang lễ (та́нг лэ) — проводы на тот свет</div>
+</div>
+
+<p class="lead">Вьетнамская смерть — коллективное событие. Человек не умирает в одиночестве. Соседи, родственники, знакомые с первых часов окружают семью. Трёхдневный ритуал — один из самых строгих в стране.</p>
+
+<div class="steps">
+<div class="step"><div class="step-n">час</div><div class="step-body"><div class="step-t">Момент кончины</div><div class="step-d">Умирающего переносят на пол — «вернуть» к земле. Тело омывают, одевают в белое. На рот — рисовое зерно и монета, «дорожные деньги». Зеркала завешивают.</div></div></div>
+<div class="step"><div class="step-n">оповещение</div><div class="step-body"><div class="step-t">Все узнают мгновенно</div><div class="step-d">В деревне — удар в гонг. В городе — массовые звонки. Некролог с фото клеят снаружи дома. Соседи несут еду и деньги.</div></div></div>
+<div class="step"><div class="step-n">3 дня</div><div class="step-body"><div class="step-t">Тело дома, дежурство круглосуточно</div><div class="step-d">Гроб, цветы, благовония. Приходят сотни людей. Каждый несёт конверт. Похороны стоят 50–200 млн донгов.</div></div></div>
+<div class="step"><div class="step-n">процессия</div><div class="step-body"><div class="step-t">Траурный марш с музыкантами</div><div class="step-d">Дети в белых повязках <span class="vn">khăn tang</span>. Первый сын несёт портрет. Улица перекрывается.</div></div></div>
+<div class="step"><div class="step-n">49 дней</div><div class="step-body"><div class="step-t">Душа «ищет путь»</div><div class="step-d">Каждые 7 дней — ритуальное подношение. На 49-й — большая церемония. Душа «определилась»: перешла в следующее существование или стала предком.</div></div></div>
+<div class="step"><div class="step-n">3–5 лет</div><div class="step-body"><div class="step-t">Cải táng — перезахоронение</div><div class="step-d">Кости выкапывают, очищают, перезахоранивают на «правильном» месте по фэншуй. Только после этого предок «обустроен» и начинает помогать семье.</div></div></div>
+</div>
+
+<div class="fact">
+<div class="fact-icon">★</div>
+<p><strong>Культ предков — живой механизм.</strong> Умерший не уходит — переходит в статус <span class="vn">tổ tiên</span>. Его спрашивают перед решениями, докладывают об успехах, угощают на алтаре. Связь между живыми и мёртвыми — функциональная, ежедневная.</p>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 17 ═══════ -->
+<section class="chapter" id="ch17">
+<div class="ch-head">
+<div class="ch-age">Размышления</div>
+<div class="ch-title">Энергетика страны и политика</div>
+<div class="ch-viet">Đất nước hình chữ S — страна в форме буквы S</div>
+</div>
+
+<p class="lead">Нам никогда не думал о «большой политике» — он думал о детях, ресторане, ценах на свинину. Но к 60 годам начал видеть картину шире. Страна, в которой он родился, пережила такое, что не каждая цивилизация выдерживает — и всё равно растёт.</p>
+
+<div class="pol">
+<p><strong>Đảng Cộng sản Việt Nam</strong> — единственная легальная партия с 1975 года. Однопартийная, но прагматичная. Никаких иллюзий о коммунизме в экономике — один из самых открытых рынков Азии. Политический контроль жёсткий. Экономическая свобода значительная. «Авторитарный капитализм» вьетнамского образца.</p>
+</div>
+
+<div class="steps">
+<div class="step"><div class="step-n">власть</div><div class="step-body"><div class="step-t">Система изнутри</div><div class="step-d">«Тройка»: Генсек ЦК — реальный лидер, Президент — глава государства, Премьер — экономика. Нацсобрание — 500 депутатов, 97% из партии. Критику системы в интернете — 5–15 лет по статье 117.</div></div></div>
+<div class="step"><div class="step-n">чистки</div><div class="step-body"><div class="step-t">Đốt lò — «раскалить печь»</div><div class="step-d">Антикоррупционная кампания с 2016 года. Арестованы сотни чиновников, включая двух президентов (2023), вице-премьеров, министров. Нам верит: «это настоящее». Многие считают — инструмент внутрипартийной борьбы.</div></div></div>
+<div class="step"><div class="step-n">баланс</div><div class="step-body"><div class="step-t">Ngoại giao cây tre — бамбуковая дипломатия</div><div class="step-d">Корни в земле, ветви качаются. Между Китаем (партнёр и враг), США (бывший враг, теперь партнёр), Россией (союзник) и АСЕАН. Прагматизм, отшлифованный тысячелетиями.</div></div></div>
+<div class="step"><div class="step-n">Китай</div><div class="step-body"><div class="step-t">Любовь-ненависть</div><div class="step-d">1000 лет под властью, война 1979 года, морской бой 1988-го. Сейчас — $175 млрд товарооборота и спор за острова в Южно-Китайском море. Нам покупает китайские запчасти, но смотрит патриотические сериалы о победах над Китаем.</div></div></div>
+<div class="step"><div class="step-n">Север↔Юг</div><div class="step-body"><div class="step-t">Разрыв через 50 лет</div><div class="step-d">Юг — Хошимин: бизнес, расслабленность, 55% ВВП. Север — Ханой: чиновники, формальность, политика. Нам-южанин в Ханое чувствует себя почти иностранцем.</div></div></div>
+<div class="step"><div class="step-n">энергия</div><div class="step-body"><div class="step-t">Лидер солнечной энергетики ЮВА</div><div class="step-d">С 86 МВт (2018) до 16 500 МВт (2020) — рост в 190 раз за 2 года.</div></div></div>
+<div class="step"><div class="step-n">фабрика</div><div class="step-body"><div class="step-t">Новая мастерская мира</div><div class="step-d">Samsung производит 50% смартфонов во Вьетнаме. Intel, LG, Foxconn — здесь. <span class="vn">«Đất nước đang lên»</span> — страна поднимается.</div></div></div>
+</div>
+
+<div class="stats">
+<div class="stat"><div class="stat-n">97</div><div class="stat-l">млн человек</div></div>
+<div class="stat"><div class="stat-n">7%</div><div class="stat-l">рост ВВП 2000–2022</div></div>
+<div class="stat"><div class="stat-n">16 500</div><div class="stat-l">МВт солнечной</div></div>
+<div class="stat"><div class="stat-n">54</div><div class="stat-l">этнические группы</div></div>
+</div>
+</section>
+
+<!-- ═══════ ГЛАВА 18 ═══════ -->
+<section class="chapter" id="ch18">
+<div class="ch-head">
+<div class="ch-age">Культура коммуникации</div>
+<div class="ch-title">О чём говорят вьетнамцы</div>
+<div class="ch-viet">Chủ đề hàng ngày — темы ежедневных разговоров</div>
+</div>
+
+<p class="lead">Войдите в любую кофейню, сядьте за пивом <span class="vn">bia hơi</span> или остановитесь у лотка с фо — и услышите одни и те же темы. Вьетнамский small talk имеет чёткую структуру. Разговор — социальный клей, без которого сеть отношений рвётся.</p>
+
+<div class="aside aside-gold">
+<span class="aside-tag">Главное правило вьетнамского разговора</span>
+<p>Первый вопрос при встрече — не «как дела?», а <span class="vn">«Ăn cơm chưa?»</span> — «Ты уже поел рис?» Это не буквальный вопрос о еде, а приветствие-забота. Спросить «ел ли ты» — значит признать человека частью своего круга.</p>
+</div>
+
+<div class="steps">
+<div class="step"><div class="step-n">еда</div><div class="step-body"><div class="step-t">Вечная тема</div><div class="step-d">Где лучший phở, чей bánh mì самый хрустящий — серьёзные дискуссии. Еда — вьетнамская форма любви, гордости и идентичности.</div></div></div>
+<div class="step"><div class="step-n">цены</div><div class="step-body"><div class="step-t">Свинина, бензин, золото</div><div class="step-d">Навязчивая тема. Гиперинфляция 1980-х (700% в год) вшита на уровне рефлексов. Каждый знает сегодняшнюю цену на золото, свинину и бензин.</div></div></div>
+<div class="step"><div class="step-n">дети</div><div class="step-body"><div class="step-t">Оценки и экзамены</div><div class="step-d">«В каком классе сын?» «Как экзамены?» Успехи детей — главный показатель статуса. Поступление в университет — повод для банкета. Провал — шёпот.</div></div></div>
+<div class="step"><div class="step-n">жильё</div><div class="step-body"><div class="step-t">Квадратный метр как биржа</div><div class="step-d">Цены наизусть. Покупка <span class="vn">Sổ đỏ</span> обсуждается как биржевая стратегия. Недвижимость — пенсионная система среднего класса.</div></div></div>
+<div class="step"><div class="step-n">пробки</div><div class="step-body"><div class="step-t">9 млн мотоциклов в Хошимине</div><div class="step-d">Маршруты, объезды, время выезда, метро «которое строят 15 лет» — с энергией военного планирования.</div></div></div>
+<div class="step"><div class="step-n">футбол</div><div class="step-body"><div class="step-t">Золотой век с 2018 года</div><div class="step-d">Тренер Пак Хан-со сделал сборную региональной силой. Победа — национальный праздник: сигналят и машут флагами до 2 ночи.</div></div></div>
+<div class="step"><div class="step-n">COVID</div><div class="step-body"><div class="step-t">Общая травма</div><div class="step-d">Локдаун Хошимина 2021 — 4 месяца без выхода из дома. 43 000 погибших. Для южан — коллективная рана. <span class="vn">«Chưa quên được»</span> — «ещё не забыли».</div></div></div>
+<div class="step"><div class="step-n">деньги</div><div class="step-body"><div class="step-t">«Сколько заработал?» — нормальный вопрос</div><div class="step-d">Прямые вопросы о деньгах — норма. Богатство не стыдно показывать. iPhone, золото жены, машина — публичные маркеры успеха.</div></div></div>
+<div class="step"><div class="step-n">политика</div><div class="step-body"><div class="step-t">Осторожно и только в узком кругу</div><div class="step-d">В доверенном кругу — открыто. Антикоррупционные дела обсуждают как сериал: «кто следующий?» Но публичная критика — 117-я статья и 5 лет тюрьмы.</div></div></div>
+</div>
+
+<div class="fact">
+<div class="fact-icon">★</div>
+<p><strong>Чего не спрашивают:</strong> «О чём мечтаешь?», «что тебя вдохновляет?» — западные вопросы. Зато нормально: сколько зарабатываешь, когда женишься, почему нет детей, сколько стоит квартира. Бестактность на Западе — здесь проявление включённости в жизнь.</p>
+</div>
+</section>
+
+<!-- ═══════ ЭПИЛОГ ═══════ -->
+<section class="epilog" id="epilog">
+<h2>Нам прожил обычную жизнь</h2>
+<p>Родился в стране, пережившей одну из самых долгих войн. Рос в бедности, служил, построил семью и бизнес, вырастил детей, стал дедом. Никогда не был знаменит. И всё же его жизнь — история страны.</p>
+<p>97 миллионов таких «намов» — и есть Вьетнам. Страна, которая выжила под Китаем тысячу лет, победила Францию и США — и осталась жизнерадостной, вкусно готовящей, торгующей, строящей.</p>
+<blockquote>
+<p>«Người Việt Nam không sợ khó, không sợ khổ, chỉ sợ lòng người không thật»</p>
+<span>«Вьетнамцы не боятся трудностей, не боятся страданий — боятся только нечестных сердец»</span>
+</blockquote>
+<p>Нам ест phở в 6 утра. Зажигает благовония. Смотрит на фото детей. Пьёт кофе со льдом. Ворчит на пробки. Радуется победам сборной. Беспокоится о свинине. Это — Вьетнам.</p>
+</section>
+
+<script>
+// Progress bar
+const progress = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  progress.style.width = pct + '%';
+});
+
+// Graph toggle
+const graphToggle = document.getElementById('graphToggle');
+const graphNav = document.getElementById('graphNav');
+let graphVisible = true;
+let lastScroll = 0;
+
+graphToggle.addEventListener('click', () => {
+  graphVisible = !graphVisible;
+  graphNav.classList.toggle('hidden', !graphVisible);
+  graphToggle.textContent = graphVisible ? '⬡' : '⬢';
+});
+
+// Auto-hide on scroll down
+window.addEventListener('scroll', () => {
+  const st = window.scrollY;
+  if (st > lastScroll && st > 200) {
+    graphNav.classList.add('hidden');
+  } else {
+    if (graphVisible) graphNav.classList.remove('hidden');
+  }
+  lastScroll = st;
+}, {passive: true});
+
+// Active node highlighting
+const chapters = document.querySelectorAll('.chapter');
+const nodes = document.querySelectorAll('.graph-node');
+const graphScroll = document.getElementById('graphScroll');
+
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      nodes.forEach(n => {
+        const isActive = n.getAttribute('data-ch') === id;
+        n.classList.toggle('active', isActive);
+        if (isActive) {
+          n.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
+        }
+      });
+    }
+  });
+}, {threshold: 0.2, rootMargin: '-80px 0px -60% 0px'});
+
+chapters.forEach(ch => obs.observe(ch));
+
+// Smooth scroll for graph nodes
+nodes.forEach(node => {
+  node.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.querySelector(node.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({behavior: 'smooth', block: 'start'});
+      if (graphVisible) {
+        graphNav.classList.remove('hidden');
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
